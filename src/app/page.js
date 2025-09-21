@@ -24,9 +24,9 @@ export default function HomePage() {
 آفاق التعريب          </h2>
           <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-8 leading-tight">أفق لم تستكشف بعد</h3>
           <p className="text-lg lg:text-xl text-gray-700 leading-relaxed mb-8" >
-            شكّلت العقود الماضية صورةً باهتة مظلمة لدى المواطن العربي عن "مفهوم الصحافة". 
-            نعتقد في ثمانية أنّ الصحافة تساهم في بناء الأوطان، وتزيد من المعرفة للإنسان. 
-            نؤمن أنّ المواطن العربي ينقصه الوصول إلى المعرفة التي هي كل ما يحتاجه الإنسان 
+            شكّلت العقود الماضية صورةً باهتة مظلمة لدى المواطن العربي عن مفهوم الصحافة.
+            نعتقد في ثمانية أنّ الصحافة تساهم في بناء الأوطان، وتزيد من المعرفة للإنسان.
+            نؤمن أنّ المواطن العربي ينقصه الوصول إلى المعرفة التي هي كل ما يحتاجه الإنسان
             لاتخاذ قرارات تحسّن جودة حياته، وتعزز من مساهمته في ازدهار مجتمعه ووطنه.
           </p>
           <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
