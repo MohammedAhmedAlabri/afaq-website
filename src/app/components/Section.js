@@ -7,6 +7,7 @@ const Section = ({
   containerClassName = '',
   background = 'default',
   padding = 'default',
+  rounded = false,
   as: Component = 'section',
   ...props 
 }) => {
@@ -36,8 +37,9 @@ const Section = ({
   return (
     <Component className={sectionClasses} {...props}>
       <Container 
-        size={containerSize}  // Pass the containerSize directly
+        size={containerSize}
         className={containerClassName}
+        rounded={rounded}
       >
         {children}
       </Container>

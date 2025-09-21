@@ -4,50 +4,142 @@ import Link from 'next/link';
 import { Container } from './components/Container';
 import Section from './components/Section';
 import Footer from './components/Footer';
+import MinimalNavbar from "./components/navigation";
+import Image from 'next/image';
+import logo from '../../public/pics/logo.png';
 export default function HomePage() {
   const [isVisible, setIsVisible] = useState(false);
-
   useEffect(() => {
     setIsVisible(true);
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 font-main" dir="rtl">
+    <div className="min-h-screen scroll-smooth bg-[#E1DCCC] font-main" dir="rtl">
 
   {/* Hero Section */}
-      <Section id="home" background="transparent" padding="sm" containerSize='full'>
-    <section className="relative 0 lg:py-32 bg-[#E1DCCC]">
-      <div className="">
+      <Section id="home" background="transparent" padding="sm" containerSize='fluid'>
+        <div className='rounded-3xl overflow-hidden'>
+                  <MinimalNavbar />
+    <section className="relative 0 lg:py-32 bg-[#061826]">
+      <div className="flex flex-row">
+        <Image
+          src={logo}
+          alt="Eight Logo"
+          className="mx-auto"
+          width={250}
+          height={150}
+        />
         <div className="text-center max-w-4xl mx-auto">
-          <h2 className="text-4xl lg:text-6xl font-bold text-gray-900 mb-8 leading-tight" >
+          <h2 className="text-4xl lg:text-6xl font-bold text-white mb-8 leading-tight" >
 
 آفاق التعريب          </h2>
-          <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-8 leading-tight">أفق لم تستكشف بعد</h3>
-          <p className="text-lg lg:text-xl text-gray-700 leading-relaxed mb-8" >
-            شكّلت العقود الماضية صورةً باهتة مظلمة لدى المواطن العربي عن مفهوم الصحافة.
-            نعتقد في ثمانية أنّ الصحافة تساهم في بناء الأوطان، وتزيد من المعرفة للإنسان.
-            نؤمن أنّ المواطن العربي ينقصه الوصول إلى المعرفة التي هي كل ما يحتاجه الإنسان
-            لاتخاذ قرارات تحسّن جودة حياته، وتعزز من مساهمته في ازدهار مجتمعه ووطنه.
-          </p>
-          <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
-            اقرأ المزيد
+          <h3 className="text-xl lg:text-2xl font-bold text-white mb-8 leading-tight">أفق لم تستكشف بعد</h3>
+                    <p className="text-lg lg:text-xl text-gray-200 leading-relaxed mb-8" >
+              نحن فريق من المترجمين والمعربين يساهم في تعزيز المحتوى العربي الرقمي.
+            </p>
+          <button className="bg-blue-600 hover:bg-blue-700  text-white font-semibold py-4 px-8 rounded-lg transition-all duration-300 transform shadow-lg hover:shadow-xl">
+            تعرف علينا
           </button>
         </div>
       </div>
     </section>
+        </div>
       </Section>
 
       {/* Portfolio Section */}
-      <Section id="portfolio" background="default">
-        <div className=''>
-        <div className="text-center mb-24 ">
-          <h2 className="text-6xl font-black text-gray-900 mb-8 tracking-tight">مشاريعنا المميزة</h2>
-          <p className="text-xl text-gray-600 font-light max-w-2xl mx-auto">عينة من أعمالنا في التعريب المجتمعي والمستقل</p>
+      <Section id="portfolio" padding="sm" background="transparent">
+  <div className=''>
+    <div className="text-center mb-24">
+      <h2 className="text-6xl font-black text-gray-900 mb-8 tracking-tight">مشاريعنا المميزة</h2>
+      <p className="text-xl text-gray-600 font-light max-w-2xl mx-auto">عينة من أعمالنا في التعريب المجتمعي والمستقل</p>
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-4 auto-rows-[300px] gap-4 h-full">
+      {/* Max Payne 2 - Large Card */}
+      <div className="row-span-2 col-span-1 relative rounded-2xl overflow-hidden group">
+        <Image
+          src="/pics/maxpayne.jpg"
+          alt="Max Payne 2"
+          fill
+          className="object-cover transition-transform duration-300 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+          <div className="absolute bottom-0 p-6">
+            <h3 className="text-2xl font-bold text-white mb-2">Max Payne 2</h3>
+            <p className="text-gray-200">تعريب كامل للعبة الأكشن الشهيرة</p>
+          </div>
         </div>
-        <div className="text-center mt-20">
+      </div>
+
+      {/* The Wolf Among Us */}
+      <div className="row-span-1 relative rounded-2xl overflow-hidden group">
+        <Image
+          src="/pics/wolf.jpg"
+          alt="The Wolf Among Us"
+          fill
+          className="object-cover transition-transform duration-300 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+          <div className="absolute bottom-0 p-4">
+            <h3 className="text-lg font-bold text-white">The Wolf Among Us</h3>
+            <p className="text-sm text-gray-200">تعريب اللعبة القصصية</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Bully */}
+      <div className="row-span-1 col-span-2 relative rounded-2xl overflow-hidden group">
+        <Image
+          src="/pics/bully.jpg"
+          alt="Bully"
+          fill
+          className="object-cover transition-transform duration-300 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+          <div className="absolute bottom-0 p-4">
+            <h3 className="text-lg font-bold text-white">Bully</h3>
+            <p className="text-sm text-gray-200">تعريب لعبة المغامرات الكلاسيكية</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Portal */}
+      <div className="row-span-1 col-span-2 relative rounded-2xl overflow-hidden group">
+        <Image
+          src="/pics/portal.jpg"
+          alt="Portal"
+          fill
+          className="object-cover transition-transform duration-300 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+          <div className="absolute bottom-0 p-6">
+            <h3 className="text-xl font-bold text-white">Portal</h3>
+            <p className="text-gray-200">تعريب لعبة الألغاز الشهيرة</p>
+          </div>
+        </div>
+      </div>
+      {/* Devil May Cry */}
+
+            <div className="row-span-1 col-span-1 relative rounded-2xl overflow-hidden group">
+        <Image
+          src="/pics/portal.jpg"
+          alt="Portal"
+          fill
+          className="object-cover transition-transform duration-300 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+          <div className="absolute bottom-0 p-6">
+            <h3 className="text-xl font-bold text-white">Devil May Cry</h3>
+            <p className="text-gray-200">تعريب لعبة الأكشن الشهيرة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div className="text-center mt-20">
           <Link 
             href="#contact" 
-            className="inline-flex items-center bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-10 py-5 rounded-full hover:shadow-xl hover:shadow-blue-500/25 transition-all duration-300 font-semibold text-lg transform hover:-translate-y-1 hover:scale-105"
+            className="inline-flex items-center bg-blue-600 text-white px-10 py-5 rounded-lg  hover:shadow-xl hover:shadow-blue-500/25 transition-all duration-300 font-semibold text-lg transform hover:-translate-y-1 hover:scale-105"
           >
             <span>شاهد المزيد من أعمالنا</span>
             <svg className="mr-3 w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
@@ -55,11 +147,16 @@ export default function HomePage() {
             </svg>
           </Link>
           </div>
-        </div>
-      </Section>
+  </div>
+
+
+
+
+  
+</Section>
 
       {/* About Section */}
-      <Section id="about" background="white" containerSize="lg">
+      <Section id="about" containerSize="lg" padding="sm" background="transparent" >
         <div className="grid lg:grid-cols-2 gap-24 items-center">
           <div>
             <h2 className="text-6xl font-black text-gray-900 mb-10 tracking-tight">من نحن</h2>
@@ -79,7 +176,7 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-          
+
           <div className="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-12 rounded-3xl border border-gray-100 shadow-lg">
             <div className="grid grid-cols-2 gap-10">
               {[
@@ -99,7 +196,7 @@ export default function HomePage() {
       </Section>
 
       {/* Footer */}
-<Footer />
+      <Footer />
     </div>
   );
 }
