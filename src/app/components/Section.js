@@ -35,7 +35,10 @@ const Section = ({
 
   return (
     <Component className={sectionClasses} {...props}>
-      <Container size={containerSize} className={containerClassName}>
+      <Container 
+        size={containerSize}  // Pass the containerSize directly
+        className={containerClassName}
+      >
         {children}
       </Container>
     </Component>
