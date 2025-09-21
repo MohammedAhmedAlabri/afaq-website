@@ -1,0 +1,45 @@
+import { Container } from './Container';
+
+const Section = ({ 
+  children, 
+  containerSize = 'lg',
+  className = '',
+  containerClassName = '',
+  background = 'default',
+  padding = 'default',
+  as: Component = 'section',
+  ...props 
+}) => {
+  // Background variants
+  const backgroundVariants = {
+    default: 'bg-gray-50',
+    white: 'bg-white',
+    dark: 'bg-gray-900',
+    transparent: 'bg-transparent'
+  };
+
+  // Padding variants
+  const paddingVariants = {
+    none: '',
+    sm: 'py-12',
+    default: 'py-20',
+    lg: 'py-24',
+    xl: 'py-32'
+  };
+
+  const sectionClasses = [
+    backgroundVariants[background],
+    paddingVariants[padding],
+    className
+  ].filter(Boolean).join(' ');
+
+  return (
+    <Component className={sectionClasses} {...props}>
+      <Container size={containerSize} className={containerClassName}>
+        {children}
+      </Container>
+    </Component>
+  );
+};
+
+export default Section;
