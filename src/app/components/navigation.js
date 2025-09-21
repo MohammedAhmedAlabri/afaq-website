@@ -29,7 +29,7 @@ export default function MinimalNavbar() {
             href="/contact"
             className="absolute left-0 text-blue-600 font-medium hover:text-blue-800 transition-colors"
           >
-            تواصل معنا
+Contact Us
           </Link>
         </div>
       </div>
