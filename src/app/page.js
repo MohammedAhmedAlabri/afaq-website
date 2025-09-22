@@ -15,15 +15,15 @@ export default function HomePage() {
           <section className="relative py-12 sm:py-16 lg:py-32 bg-[#061826]">
             <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 px-4 sm:px-6 lg:px-8 ">
               <div className="flex-shrink-0">
-                <Image
-                  src={logo}
-                  alt="Eight Logo"
-                  className="mx-auto"
-                  width={150}
-                  height={100}
-                  sizes="(max-width: 640px) 150px, (max-width: 1024px) 200px, 250px"
-                  className="w-[150px] h-auto sm:w-[200px] lg:w-[250px] lg:mr-64"
-                />
+<Image
+  src={logo}
+  alt="Eight Logo"
+  className="w-[150px] h-auto sm:w-[200px] lg:w-[250px] lg:mr-64 mx-auto"
+  width={250}
+  height={150}
+  sizes="(max-width: 640px) 150px, (max-width: 1024px) 200px, 250px"
+/>
+
               </div>
               <div className="text-center sm:text-right max-w-4xl mx-auto">
                 <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 lg:mb-8 leading-tight px-4">
