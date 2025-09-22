@@ -15,7 +15,7 @@ const Section = ({
   const backgroundVariants = {
     default: 'bg-gray-50',
     white: 'bg-white',
-    dark: 'bg-gray-900',
+    blue: 'bg-[#061826]',
     transparent: 'bg-transparent'
   };
 

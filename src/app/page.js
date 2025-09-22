@@ -1,201 +1,222 @@
-'use client';
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Container } from './components/Container';
 import Section from './components/Section';
 import Footer from './components/Footer';
 import MinimalNavbar from "./components/navigation";
 import Image from 'next/image';
 import logo from '../../public/pics/logo.png';
-export default function HomePage() {
-  const [isVisible, setIsVisible] = useState(false);
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
 
+export default function HomePage() {
   return (
     <div className="min-h-screen scroll-smooth bg-[#E1DCCC] font-main" dir="rtl">
-
-  {/* Hero Section */}
+      {/* Hero Section */}
       <Section id="home" background="transparent" padding="sm" containerSize='fluid'>
         <div className='rounded-3xl overflow-hidden'>
-                  <MinimalNavbar />
-    <section className="relative 0 lg:py-32 bg-[#061826]">
-      <div className="flex flex-row">
-        <Image
-          src={logo}
-          alt="Eight Logo"
-          className="mx-auto"
-          width={250}
-          height={150}
-        />
-        <div className="text-center max-w-4xl mx-auto">
-          <h2 className="text-4xl lg:text-6xl font-bold text-white mb-8 leading-tight" >
-
-آفاق التعريب          </h2>
-          <h3 className="text-xl lg:text-2xl font-bold text-white mb-8 leading-tight">أفق لم تستكشف بعد</h3>
-                    <p className="text-lg lg:text-xl text-gray-200 leading-relaxed mb-8" >
-              نحن فريق من المترجمين والمعربين يساهم في تعزيز المحتوى العربي الرقمي.
-            </p>
-          <button className="bg-blue-600 hover:bg-blue-700  text-white font-semibold py-4 px-8 rounded-lg transition-all duration-300 transform shadow-lg hover:shadow-xl">
-            تعرف علينا
-          </button>
-        </div>
-      </div>
-    </section>
+          <MinimalNavbar />
+          <section className="relative py-12 sm:py-16 lg:py-32 bg-[#061826]">
+            <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 px-4 sm:px-6 lg:px-8 ">
+              <div className="flex-shrink-0">
+                <Image
+                  src={logo}
+                  alt="Eight Logo"
+                  className="mx-auto"
+                  width={150}
+                  height={100}
+                  sizes="(max-width: 640px) 150px, (max-width: 1024px) 200px, 250px"
+                  className="w-[150px] h-auto sm:w-[200px] lg:w-[250px] lg:mr-64"
+                />
+              </div>
+              <div className="text-center sm:text-right max-w-4xl mx-auto">
+                <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 lg:mb-8 leading-tight px-4">
+                  آفاق التعريب
+                </h2>
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-4 sm:mb-6 lg:mb-8 leading-tight px-4">
+                  أفق لم تستكشف بعد
+                </h3>
+                <p className="text-base sm:text-lg lg:text-xl text-gray-200 leading-relaxed mb-6 sm:mb-8 px-4 max-w-2xl mx-auto">
+                  نحن فريق من المترجمين والمعربين يساهم في تعزيز المحتوى العربي الرقمي.
+                </p>
+                <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 sm:py-4 sm:px-8 rounded-lg transition-all duration-300 transform shadow-lg hover:shadow-xl text-sm sm:text-base">
+                  تعرف علينا
+                </button>
+              </div>
+            </div>
+          </section>
         </div>
       </Section>
 
       {/* Portfolio Section */}
-      <Section id="portfolio" padding="sm" background="transparent">
-  <div className=''>
-    <div className="text-center mb-24">
-      <h2 className="text-6xl font-black text-gray-900 mb-8 tracking-tight">مشاريعنا المميزة</h2>
-      <p className="text-xl text-gray-600 font-light max-w-2xl mx-auto">عينة من أعمالنا في التعريب المجتمعي والمستقل</p>
-    </div>
-
-    <div className="grid grid-cols-1 md:grid-cols-4 auto-rows-[300px] gap-4 h-full">
-      {/* Max Payne 2 - Large Card */}
-      <div className="row-span-2 col-span-1 relative rounded-2xl overflow-hidden group">
-        <Image
-          src="/pics/maxpayne.jpg"
-          alt="Max Payne 2"
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
-          <div className="absolute bottom-0 p-6">
-            <h3 className="text-2xl font-bold text-white mb-2">Max Payne 2</h3>
-            <p className="text-gray-200">تعريب كامل للعبة الأكشن الشهيرة</p>
-          </div>
-        </div>
-      </div>
-
-      {/* The Wolf Among Us */}
-      <div className="row-span-1 relative rounded-2xl overflow-hidden group">
-        <Image
-          src="/pics/wolf.jpg"
-          alt="The Wolf Among Us"
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
-          <div className="absolute bottom-0 p-4">
-            <h3 className="text-lg font-bold text-white">The Wolf Among Us</h3>
-            <p className="text-sm text-gray-200">تعريب اللعبة القصصية</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Bully */}
-      <div className="row-span-1 col-span-2 relative rounded-2xl overflow-hidden group">
-        <Image
-          src="/pics/bully.jpg"
-          alt="Bully"
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
-          <div className="absolute bottom-0 p-4">
-            <h3 className="text-lg font-bold text-white">Bully</h3>
-            <p className="text-sm text-gray-200">تعريب لعبة المغامرات الكلاسيكية</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Portal */}
-      <div className="row-span-1 col-span-2 relative rounded-2xl overflow-hidden group">
-        <Image
-          src="/pics/portal.jpg"
-          alt="Portal"
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
-          <div className="absolute bottom-0 p-6">
-            <h3 className="text-xl font-bold text-white">Portal</h3>
-            <p className="text-gray-200">تعريب لعبة الألغاز الشهيرة</p>
-          </div>
-        </div>
-      </div>
-      {/* Devil May Cry */}
-
-            <div className="row-span-1 col-span-1 relative rounded-2xl overflow-hidden group">
-        <Image
-          src="/pics/portal.jpg"
-          alt="Portal"
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
-          <div className="absolute bottom-0 p-6">
-            <h3 className="text-xl font-bold text-white">Devil May Cry</h3>
-            <p className="text-gray-200">تعريب لعبة الأكشن الشهيرة</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <div className="text-center mt-20">
-          <Link 
-            href="#contact" 
-            className="inline-flex items-center bg-blue-600 text-white px-10 py-5 rounded-lg  hover:shadow-xl hover:shadow-blue-500/25 transition-all duration-300 font-semibold text-lg transform hover:-translate-y-1 hover:scale-105"
-          >
-            <span>شاهد المزيد من أعمالنا</span>
-            <svg className="mr-3 w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
-            </svg>
-          </Link>
-          </div>
-  </div>
-
-
-
-
-  
-</Section>
-
-      {/* About Section */}
-      <Section id="about" containerSize="lg" padding="sm" background="transparent" >
-        <div className="grid lg:grid-cols-2 gap-24 items-center">
-          <div>
-            <h2 className="text-6xl font-black text-gray-900 mb-10 tracking-tight">من نحن</h2>
-            <p className="text-xl text-gray-600 mb-12 leading-relaxed font-light">
-              فريق من المترجمين والمعربين يساهم في تعزيز المحتوى العربي الرقمي.
+      <Section id="portfolio" padding="sm" containerSize="fluid" background="transparent">
+        <div className="px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12 sm:mb-16 lg:mb-24">
+            <h2 className="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900 mb-4 sm:mb-6 lg:mb-8 tracking-tight px-4">
+              مشاريعنا المميزة
+            </h2>
+            <p className="text-base sm:text-lg lg:text-xl text-gray-600 font-medium max-w-2xl mx-auto px-4">
+              عينة من أعمالنا في التعريب المجتمعي والمستقل
             </p>
-            <div className="space-y-8">
-              {[
-                { color: "from-blue-600 to-indigo-600", text: "أكثر من 5 سنوات من الخبرة في التعريب التقني" },
-                { color: "from-emerald-600 to-green-600", text: "شراكات مع مطورين مستقلين حول العالم" },
-                { color: "from-purple-600 to-pink-600", text: "التزام بمعايير الجودة والمواعيد المحددة" }
-              ].map((item, index) => (
-                <div key={index} className="flex items-center space-x-5 space-x-reverse group">
-                  <div className={`w-4 h-4 bg-gradient-to-r ${item.color} rounded-full group-hover:scale-125 transition-transform duration-300`}></div>
-                  <span className="text-gray-700 text-xl font-medium">{item.text}</span>
-                </div>
-              ))}
-            </div>
           </div>
 
-          <div className="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-12 rounded-3xl border border-gray-100 shadow-lg">
-            <div className="grid grid-cols-2 gap-10">
-              {[
-                { number: "50+", label: "مشروع مكتمل", gradient: "from-blue-600 to-indigo-600" },
-                { number: "100K+", label: "كلمة مترجمة", gradient: "from-emerald-600 to-green-600" }
-              ].map((stat, index) => (
-                <div key={index} className="text-center group cursor-pointer">
-                  <div className={`text-5xl font-black bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                    {stat.number}
-                  </div>
-                  <div className="text-gray-600 font-semibold text-lg">{stat.label}</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[300px] sm:auto-rows-[350px] lg:auto-rows-[400px] gap-3 sm:gap-4 h-full">
+            {/* Max Payne 2 - Large Card */}
+            <div className="row-span-2 sm:col-span-1 lg:col-span-1 relative rounded-2xl overflow-hidden group">
+              <Image
+                src="https://8upload.com/image/68d12fd5155aa/ar1.png"
+                alt="Max Payne 2"
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+                <div className="absolute bottom-0 p-4 sm:p-6">
+                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">Max Payne 2</h3>
+                  <p className="text-sm sm:text-base text-gray-200">تعريب كامل للعبة الأكشن الشهيرة</p>
                 </div>
-              ))}
+              </div>
             </div>
+
+            {/* Portal */}
+            <div className="row-span-1 relative rounded-2xl overflow-hidden group">
+              <Image
+                src="https://8upload.com/image/68d12fd750dde/Untitled-1-1.png"
+                alt="Portal"
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+                <div className="absolute bottom-0 p-3 sm:p-4">
+                  <h3 className="text-base sm:text-lg font-bold text-white">Portal</h3>
+                  <p className="text-xs sm:text-sm text-gray-200">تعريب اللعبة القصصية</p>
+                </div>
+              </div>
+            </div>
+
+            {/* The Walking Dead */}
+            <div className="row-span-1 sm:col-span-2 lg:col-span-2 relative rounded-2xl overflow-hidden group">
+              <Image
+                src="https://8upload.com/image/68d12fd5393d8/1-2.png"
+                alt="The Walking Dead"
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+                <div className="absolute bottom-0 p-3 sm:p-4">
+                  <h3 className="text-base sm:text-lg font-bold text-white">The Walking Dead</h3>
+                  <p className="text-xs sm:text-sm text-gray-200">تعريب لعبة المغامرات الكلاسيكية</p>
+                </div>
+              </div>
+            </div>
+
+            {/* The Wolf Among Us */}
+            <div className="row-span-1 sm:col-span-2 lg:col-span-2 relative rounded-2xl overflow-hidden group">
+              <Image
+                src="https://8upload.com/image/68d12e2ab98b3/ar.png"
+                alt="The Wolf Among Us"
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+                <div className="absolute bottom-0 p-4 sm:p-6">
+                  <h3 className="text-lg sm:text-xl font-bold text-white">The Wolf Among Us</h3>
+                  <p className="text-sm sm:text-base text-gray-200">تعريب لعبة الألغاز الشهيرة</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Devil May Cry */}
+            <div className="row-span-1 sm:col-span-1 lg:col-span-1 relative rounded-2xl overflow-hidden group">
+              <Image
+                src="https://8upload.com/image/68d12fd70a29b/0.png"
+                alt="Devil May Cry"
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+                <div className="absolute bottom-0 p-4 sm:p-6">
+                  <h3 className="text-lg sm:text-xl font-bold text-white">Devil May Cry</h3>
+                  <p className="text-sm sm:text-base text-gray-200">تعريب لعبة الأكشن الشهيرة</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="text-center mt-12 sm:mt-16 lg:mt-20">
+            <Link 
+              href="#contact" 
+              className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 sm:px-8 sm:py-4 lg:px-10 lg:py-5 rounded-lg transition-all duration-300 transform shadow-lg hover:shadow-xl hover:shadow-blue-500/25 font-semibold text-sm sm:text-base lg:text-lg"
+            >
+              <span>شاهد المزيد من أعمالنا</span>
+              <svg className="mr-2 sm:mr-3 w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
+              </svg>
+            </Link>
           </div>
         </div>
       </Section>
 
-      {/* Footer */}
+      {/* About Section */}
+<Section id="about" containerSize="lg" padding="sm" background="transparent">
+  <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center rounded-3xl overflow-hidden bg-[#061826] p-8 sm:p-12 lg:p-20 xl:p-32 mx-4 sm:mx-6 lg:mx-8">
+    <div className="order-1 lg:order-1">
+      <h2 className="text-3xl sm:text-4xl lg:text-6xl text-white mb-6 lg:mb-10 tracking-tight">من نحن</h2>
+      <p className="text-base sm:text-lg lg:text-xl mb-8 lg:mb-12 leading-relaxed font-light text-white">
+        فريق من المترجمين والمعربين يساهم في تعزيز المحتوى العربي الرقمي.
+      </p>
+      <div className="space-y-4 sm:space-y-6 lg:space-y-8">
+        {[
+          { color: "bg-blue-600", text: "أكثر من 3 سنوات من الخبرة في التعريب التقني" },
+          { color: "bg-blue-600", text: "شراكات مع مطورين مستقلين حول العالم" },
+          { color: "bg-blue-600", text: "التزام بمعايير الجودة والمواعيد المحددة" }
+        ].map((item, index) => (
+          <div key={index} className="flex items-center space-x-3 sm:space-x-5 space-x-reverse group">
+            <div className={`w-3 h-3 sm:w-4 sm:h-4 ${item.color} rounded-full group-hover:scale-125 transition-transform duration-300`}></div>
+            <span className="text-base sm:text-lg lg:text-xl font-medium text-white">{item.text}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div className="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-6 sm:p-8 lg:p-12 rounded-3xl border border-gray-100 shadow-lg order-2 lg:order-2">
+      <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:gap-10">
+        {[
+          { number: "50+", label: "مشروع مكتمل", gradient: "bg-blue-600" },
+          { number: "100K+", label: "كلمة مترجمة", gradient: "bg-blue-600" }
+        ].map((stat, index) => (
+          <div key={index} className="text-center group cursor-pointer">
+            <div className={`text-3xl sm:text-4xl lg:text-5xl font-black ${stat.gradient} bg-clip-text text-transparent mb-2 sm:mb-3 lg:mb-4 group-hover:scale-110 transition-transform duration-300`}>
+              {stat.number}
+            </div>
+            <div className="text-gray-600 font-semibold text-sm sm:text-base lg:text-lg">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>
+
+
+      {/* Contact Section */}
+      <Section id="contact" containerSize="lg" padding="md" background="transparent">
+        <div className="text-center rounded-3xl overflow-hidden p-8 sm:p-12 lg:p-20 xl:p-32 mx-4 sm:mx-6 lg:mx-8">
+          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-black mb-6 lg:mb-10 tracking-tight">تواصل معنا</h2>
+          <p className="text-base sm:text-lg lg:text-xl mb-8 lg:mb-12 leading-relaxed font-medium text-gray-600 max-w-3xl mx-auto">
+            لديك مشروع تعريب ترغب في مناقشته؟ تود الإنضمام؟ صانع محتوى وتود التعاون معنا؟ نحن هنا للمساعدة!
+          </p>
+          <Link 
+            href="/contactus"
+            className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 sm:px-8 sm:py-4 lg:px-10 lg:py-5 rounded-lg transition-all duration-300 transform shadow-lg hover:shadow-xl hover:shadow-blue-500/25 font-semibold text-sm sm:text-base lg:text-lg"
+          >
+            <span>تواصل معنا</span>
+            <svg className="mr-2 sm:mr-3 w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
+            </svg>
+          </Link>
+        </div>
+      </Section>
+      
       <Footer />
     </div>
   );

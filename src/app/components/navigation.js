@@ -1,101 +1,112 @@
+'use client'
 import { useState } from 'react'
-import { Dialog } from '@headlessui/react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import logo from '../../../public/pics/logo.png'
 import Image from 'next/image'
 
 const navigation = [
-  { name: 'الصفحة الرئيسية', href: '#' },
-  { name: 'المشاريع', href: '#' },
-  { name: 'من نحن', href: '#' },
+  { name: 'الصفحة الرئيسية', href: '#home' },
+  { name: 'المشاريع', href: '#portfolio' },
+  { name: 'من نحن', href: '#about' },
 ]
 
 export default function MinimalNavbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <header className="bg-[#061826]">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8" aria-label="Global">
-        <div className="flex flex-1">
-          <div className="hidden lg:flex lg:gap-x-12">
+    <header className="bg-[#061826] relative z-50">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 sm:p-6 lg:px-8" aria-label="Global">
+        {/* Right side - Navigation Links (Desktop) */}
+        <div className="flex flex-1 justify-start">
+          <div className="hidden lg:flex lg:gap-x-8">
             {navigation.map((item) => (
-              <a key={item.name} href={item.href} className="text-lg font-semibold leading-6 text-white">
+              <a 
+                key={item.name} 
+                href={item.href} 
+                className="text-base lg:text-lg font-semibold leading-6 text-white hover:text-blue-300 transition-colors"
+              >
                 {item.name}
               </a>
             ))}
           </div>
+          
+          {/* Mobile Menu Button */}
           <div className="flex lg:hidden">
             <button
               type="button"
-              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
-              onClick={() => setMobileMenuOpen(true)}
+              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-white hover:bg-white/10 transition-colors"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              <Bars3Icon className="h-6 w-6" aria-hidden="true" />
+              <span className="sr-only">فتح القائمة الرئيسية</span>
+              {mobileMenuOpen ? (
+                <XMarkIcon className="h-6 w-6" aria-hidden="true" />
+              ) : (
+                <Bars3Icon className="h-6 w-6" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
-        <a href="#" className="-m-1.5 p-1.5">
-          <Image
-            className="h-8 w-auto"
-            src={logo}
-            alt=""
-          />
-        </a>
-        <div className="flex flex-1 justify-end">
-          <a href="#" className="text-sm font-semibold leading-6 text-white">
-            تواصل معنا <span aria-hidden="true">&rarr;</span>
+
+        {/* Center - Logo */}
+        <div className="flex justify-center">
+          <a href="#home" className="-m-1.5 p-1.5">
+            <Image
+              className="h-10 w-auto sm:h-12"
+              src={logo}
+              alt="شعار الشركة"
+              priority
+            />
           </a>
         </div>
-      </nav>
-      <Dialog as="div" className="lg:hidden" open={mobileMenuOpen} onClose={setMobileMenuOpen}>
-        <div className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm" aria-hidden="true" />
-        <Dialog.Panel className="fixed inset-y-0 right-0 z-50 w-full max-w-xs overflow-y-auto bg-[#061826] px-6 py-6 shadow-xl transition-transform duration-300 ease-in-out">
-          <div className="flex items-center justify-between mb-8">
-            <button
-              type="button"
-              className="rounded-md p-2.5 text-white hover:bg-white/10 transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span className="sr-only">Close menu</span>
-              <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-            </button>
-            <a href="#" className="block">
-              <Image
-                className="h-8 w-auto"
-                src={logo}
-                alt="آفاق التعريب"
-                priority
-              />
-            </a>
-          </div>
-          
-          <nav className="space-y-6">
-            <div className="space-y-1">
-              {navigation.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className="block w-full rounded-lg px-4 py-3 text-lg font-medium text-white hover:bg-white/10 transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.name}
-                </a>
-              ))}
-            </div>
 
-            <div className="border-t border-white/10 pt-6">
-              <a
-                href="#contact"
-                className="flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 text-base font-semibold text-[#061826] hover:bg-white/90 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                تواصل معنا
-                <span aria-hidden="true">←</span>
-              </a>
+        {/* Left side - Contact Link (Desktop) */}
+        <div className="flex flex-1 justify-end">
+          <a 
+            href="#contact" 
+            className="hidden sm:block text-sm lg:text-base font-semibold leading-6 text-white hover:text-blue-300 transition-colors"
+          >
+            تواصل معنا <span aria-hidden="true">&larr;</span>
+          </a>
+        </div>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <>
+            {/* Backdrop */}
+            <div 
+              className="fixed inset-0 bg-black bg-opacity-25 lg:hidden z-40"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            
+            {/* Menu */}
+            <div className="absolute top-full left-4 right-4 mt-2 lg:hidden z-50">
+              <div className="rounded-lg shadow-xl bg-[#061826] border border-white/10 overflow-hidden">
+                <div className="py-2">
+                  {navigation.map((item) => (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      className="block px-4 py-3 text-base font-medium text-white hover:bg-white/10 transition-colors border-b border-white/5 last:border-b-0"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.name}
+                    </a>
+                  ))}
+                  <div className="border-t border-white/10 mt-2 pt-2">
+                    <a
+                      href="#contact"
+                      className="block px-4 py-3 text-base font-medium text-blue-300 hover:bg-white/10 transition-colors"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      تواصل معنا
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
-          </nav>
-        </Dialog.Panel>
-      </Dialog>
+          </>
+        )}
+      </nav>
     </header>
   )
 }
