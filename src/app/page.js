@@ -128,12 +128,24 @@ export default function HomePage() {
             {/* Devil May Cry */}
             <div className="row-span-1 sm:col-span-1 lg:col-span-1 relative rounded-2xl overflow-hidden group">
               <Image
-                src="https://8upload.com/image/68d12fd70a29b/0.png"
+                src="https://8upload.com/image/68d171b250ab2/main_img012.jpg"
                 alt="Devil May Cry"
                 fill
-                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                className="object-cover"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
+                                    <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="transform transition-transform duration-300 group-hover:scale-125">
+                          <Image
+                src="https://8upload.com/image/68d1711cc8a49/7975b25ea615ca52.png"
+                            width={250}
+                            height={125}
+                            alt="Logo"
+                            className="z-10"
+                            priority
+                          />
+                        </div>
+                      </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
                 <div className="absolute bottom-0 p-4 sm:p-6">
                   <h3 className="text-lg sm:text-xl font-bold text-white">Devil May Cry</h3>
