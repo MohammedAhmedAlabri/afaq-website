@@ -4,51 +4,63 @@ import Footer from './components/Footer';
 import MinimalNavbar from "./components/navigation";
 import Image from 'next/image';
 import logo from '../../public/pics/logo.png';
-
+import GradientBackgroundWithSpatter from './components/Gradient';
 export default function HomePage() {
   return (
-    <div className="min-h-screen scroll-smooth bg-[#E1DCCC] font-main" dir="rtl">
-      {/* Hero Section */}
-      <Section id="home" background="transparent" padding="sm" containerSize='fluid'>
-        <div className='rounded-3xl overflow-hidden'>
+    <div className="min-h-screen scroll-smooth bg-[#061826] font-main" dir="rtl">
           <MinimalNavbar />
-          <section className="relative py-12 sm:py-16 lg:py-32 bg-[#061826]">
-            <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 px-4 sm:px-6 lg:px-8 ">
-              <div className="flex-shrink-0">
-<Image
-  src={logo}
-  alt="Eight Logo"
-  className="w-[150px] h-auto sm:w-[200px] lg:w-[250px] lg:mr-64 mx-auto"
-  width={250}
-  height={150}
-  sizes="(max-width: 640px) 150px, (max-width: 1024px) 200px, 250px"
-/>
 
-              </div>
-              <div className="text-center sm:text-right max-w-4xl mx-auto">
-                <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 lg:mb-8 leading-tight px-4">
-                  آفاق التعريب
-                </h2>
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-4 sm:mb-6 lg:mb-8 leading-tight px-4">
-                  أفق لم تستكشف بعد
-                </h3>
-                <p className="text-base sm:text-lg lg:text-xl text-gray-200 leading-relaxed mb-6 sm:mb-8 px-4 max-w-2xl mx-auto">
-                  نحن فريق من المترجمين والمعربين يساهم في تعزيز المحتوى العربي الرقمي.
-                </p>
-                <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 sm:py-4 sm:px-8 rounded-lg transition-all duration-300 transform shadow-lg hover:shadow-xl text-sm sm:text-base">
-                  تعرف علينا
-                </button>
-              </div>
-            </div>
-          </section>
+      {/* Hero Section */}
+<Section id="home" background="transparent" padding="sm" containerSize="fluid">
+  <div className="rounded-3xl overflow-hidden relative">
+
+    <section className="relative py-12 sm:py-16 lg:py-32">
+      {/* Gradient Layer */}
+      <div className="absolute inset-0 bg-gradient-to-r z-0" />
+
+      {/* Spatter Layer (above gradient) */}
+      <GradientBackgroundWithSpatter
+        count={12}
+        className="absolute inset-0 z-10 pointer-events-none"
+      />
+
+      {/* Content Layer (above everything) */}
+      <div className="relative z-20 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 px-4 sm:px-6 lg:px-8">
+        <div className="flex-shrink-0">
+          <Image
+            src={logo}
+            alt="Eight Logo"
+            className="w-[150px] h-auto sm:w-[200px] lg:w-[250px] lg:mr-64 mx-auto"
+            width={250}
+            height={150}
+            sizes="(max-width: 640px) 150px, (max-width: 1024px) 200px, 250px"
+          />
         </div>
-      </Section>
+        <div className="text-center sm:text-right max-w-4xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 lg:mb-8 leading-tight px-4">
+            آفاق التعريب
+          </h2>
+          <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-4 sm:mb-6 lg:mb-8 leading-tight px-4">
+            أفق لم تستكشف بعد
+          </h3>
+          <p className="text-base sm:text-lg lg:text-xl text-gray-200 leading-relaxed mb-6 sm:mb-8 px-4 max-w-2xl mx-auto">
+            نحن فريق من المترجمين والمعربين يساهم في تعزيز المحتوى العربي الرقمي.
+          </p>
+          <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 sm:py-4 sm:px-8 rounded-lg transition-all duration-300 transform shadow-lg hover:shadow-xl text-sm sm:text-base">
+            تعرف علينا
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</Section>
+
 
       {/* Portfolio Section */}
       <Section id="portfolio" padding="sm" containerSize="fluid" background="transparent">
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16 lg:mb-24">
-            <h2 className="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900 mb-4 sm:mb-6 lg:mb-8 tracking-tight px-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-6xl font-black text-white mb-4 sm:mb-6 lg:mb-8 tracking-tight px-4">
               مشاريعنا المميزة
             </h2>
             <p className="text-base sm:text-lg lg:text-xl text-gray-600 font-medium max-w-2xl mx-auto px-4">
@@ -149,7 +161,7 @@ export default function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
                 <div className="absolute bottom-0 p-4 sm:p-6">
                   <h3 className="text-lg sm:text-xl font-bold text-white">Devil May Cry</h3>
-                  <p className="text-sm sm:text-base text-gray-200">تعريب لعبة الأكشن الشهيرة</p>
+                  <p className="text-sm sm:text-base text-gray-200">20 من يونيو 2025</p>
                 </div>
               </div>
             </div>
@@ -171,7 +183,7 @@ export default function HomePage() {
 
       {/* About Section */}
 <Section id="about" containerSize="lg" padding="sm" background="transparent">
-  <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center rounded-3xl overflow-hidden bg-[#061826] p-8 sm:p-12 lg:p-20 xl:p-32 mx-4 sm:mx-6 lg:mx-8">
+  <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center rounded-3xl overflow-hidden bg-[#E1DCCC] p-8 sm:p-12 lg:p-20 xl:p-32 mx-4 sm:mx-6 lg:mx-8">
     <div className="order-1 lg:order-1">
       <h2 className="text-3xl sm:text-4xl lg:text-6xl text-white mb-6 lg:mb-10 tracking-tight">من نحن</h2>
       <p className="text-base sm:text-lg lg:text-xl mb-8 lg:mb-12 leading-relaxed font-light text-white">
@@ -213,7 +225,7 @@ export default function HomePage() {
       {/* Contact Section */}
       <Section id="contact" containerSize="lg" padding="md" background="transparent">
         <div className="text-center rounded-3xl overflow-hidden p-8 sm:p-12 lg:p-20 xl:p-32 mx-4 sm:mx-6 lg:mx-8">
-          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-black mb-6 lg:mb-10 tracking-tight">تواصل معنا</h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white mb-6 lg:mb-10 tracking-tight">تواصل معنا</h2>
           <p className="text-base sm:text-lg lg:text-xl mb-8 lg:mb-12 leading-relaxed font-medium text-gray-600 max-w-3xl mx-auto">
             لديك مشروع تعريب ترغب في مناقشته؟ تود الإنضمام؟ صانع محتوى وتود التعاون معنا؟ نحن هنا للمساعدة!
           </p>
