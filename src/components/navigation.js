@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
-import logo from '../../../public/pics/logo.png'
+import logo from '../../public/pics/logo.png'
 import Image from 'next/image'
 import Section from './Section'
 
@@ -69,7 +69,7 @@ export default function MinimalNavbar() {
           <div className="flex justify-center">
             <a href="#home" className="-m-1.5">
               <Image
-                className={`w-auto transition-all duration-300 ${
+                className={`w-auto transition-all duration-300  ${
                   isScrolled ? 'h-6 sm:h-10' : 'h-10 sm:h-14'
                 }`}
                 src={logo}

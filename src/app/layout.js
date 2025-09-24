@@ -5,12 +5,14 @@ const navigationLinks = [
   { name: 'من نحن', href: '/', current: false },
   { name: 'تواصل معنا', href: '/', current: false }
 ]
-
+import Splashscreen from "@/components/Splashscreen";
 export default function Layout({ children }) {
   return (
     <html>
       <body className="">
-          {children}
+        <Splashscreen>
+                    {children}
+        </Splashscreen>
       </body>
     </html>
   );

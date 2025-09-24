@@ -1,17 +1,19 @@
 import Link from 'next/link';
-import Section from './components/Section';
-import Footer from './components/Footer';
-import MinimalNavbar from "./components/navigation";
+import Section from '@/components/Section';
+import Footer from '@/components/Footer';
+import MinimalNavbar from "@/components/navigation";
 import Image from 'next/image';
 import logo from '../../public/pics/logo.png';
-import GradientBackgroundWithSpatter from './components/Gradient';
+import GradientBackgroundWithSpatter from '@/components/Gradient';
+import FadeIn from '@/components/Fadein';
 export default function HomePage() {
-  return (
-    <div className="min-h-screen scroll-smooth bg-[#061826] font-main" dir="rtl">
-          <MinimalNavbar />
 
+  return (
+    
+    <div className="min-h-screen scroll-smooth bg-[#061826] font-main" dir="rtl">
       {/* Hero Section */}
 <Section id="home" background="transparent" padding="sm" containerSize="fluid">
+            <MinimalNavbar />
   <div className="rounded-3xl overflow-hidden relative">
 
     <section className="relative py-12 sm:py-16 lg:py-32">
@@ -23,10 +25,10 @@ export default function HomePage() {
         count={12}
         className="absolute inset-0 z-10 pointer-events-none"
       />
-
       {/* Content Layer (above everything) */}
-      <div className="relative z-20 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 px-4 sm:px-6 lg:px-8">
+              <div className="relative z-20 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 px-4 sm:px-6 lg:px-8">
         <div className="flex-shrink-0">
+                                <FadeIn>
           <Image
             src={logo}
             alt="Eight Logo"
@@ -35,8 +37,10 @@ export default function HomePage() {
             height={150}
             sizes="(max-width: 640px) 150px, (max-width: 1024px) 200px, 250px"
           />
+              </FadeIn>
         </div>
         <div className="text-center sm:text-right max-w-4xl mx-auto">
+          <FadeIn initial = {{ opacity: 0, x: 20 }} animate = {{ opacity: 1, x: 0 }}>
           <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 lg:mb-8 leading-tight px-4">
             آفاق التعريب
           </h2>
@@ -49,6 +53,7 @@ export default function HomePage() {
           <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 sm:py-4 sm:px-8 rounded-lg transition-all duration-300 transform shadow-lg hover:shadow-xl text-sm sm:text-base">
             تعرف علينا
           </button>
+                        </FadeIn>
         </div>
       </div>
     </section>
