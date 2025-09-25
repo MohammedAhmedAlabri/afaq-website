@@ -77,19 +77,31 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[300px] sm:auto-rows-[350px] lg:auto-rows-[400px] gap-3 sm:gap-4 h-full">
-            {/* Max Payne 2 - Large Card */}
+            {/* Large Card */}
             <div className="row-span-2 sm:col-span-1 lg:col-span-1 relative rounded-2xl overflow-hidden group">
-              <Image
-                src="https://8upload.com/image/68d12fd5155aa/ar1.png"
-                alt="Max Payne 2"
+ <Image
+                src="https://8upload.com/image/68d4fdd584b7f/red-dead-redemption-2_cMylixL.jpg"
+                alt="Red Dead Redemption"
                 fill
-                className="object-cover"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover "
+                sizes="(max-width: 1080px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+                                    <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div className="transform transition-transform duration-300 group-hover:scale-125">
+                          <Image
+                src="https://8upload.com/image/68d4e7abc80b6/RDR1_AR_White.png"
+                            width={250}
+                            height={125}
+                            alt="Logo"
+                            className="z-10"
+                            priority
+                          />
+                        </div>
+                      </div>
+              <div className="absolute inset-0">
                 <div className="absolute bottom-0 p-4 sm:p-6">
-                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">Max Payne 2</h3>
-                  <p className="text-sm sm:text-base text-gray-200">تعريب كامل للعبة الأكشن الشهيرة</p>
+                  <h3 className="text-lg sm:text-xl font-bold text-white">Red Dead Redemption</h3>
+                  <p className="text-sm sm:text-base text-gray-200">8 من أغسطس 2025</p>
                 </div>
               </div>
             </div>
@@ -97,16 +109,28 @@ export default function HomePage() {
             {/* Portal */}
             <div className="row-span-1 relative rounded-2xl overflow-hidden group">
               <Image
-                src="https://8upload.com/image/68d12fd750dde/Untitled-1-1.png"
-                alt="Portal"
+                src="https://8upload.com/image/68d4fdd5d56cc/1076165.png"
+                alt="Devil May Cry"
                 fill
-                className="object-cover"
+                className="object-cover "
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
-                <div className="absolute bottom-0 p-3 sm:p-4">
-                  <h3 className="text-base sm:text-lg font-bold text-white">Portal</h3>
-                  <p className="text-xs sm:text-sm text-gray-200">تعريب اللعبة القصصية</p>
+                                    <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div className="transform transition-transform duration-300 group-hover:scale-125">
+                          <Image
+                src="https://8upload.com/image/68d4e1a0a2f0e/MAX_PAYNE2_White.png"
+                            width={250}
+                            height={125}
+                            alt="Logo"
+                            className="z-10"
+                            priority
+                          />
+                        </div>
+                      </div>
+              <div className="absolute inset-0">
+                <div className="absolute bottom-0 p-4 sm:p-6">
+                  <h3 className="text-lg sm:text-xl font-bold text-white">Max Payne 2: The Fall of Max Payne</h3>
+                  <p className="text-sm sm:text-base text-gray-200">24 من أبريل 2025</p>
                 </div>
               </div>
             </div>
@@ -114,16 +138,28 @@ export default function HomePage() {
             {/* The Walking Dead */}
             <div className="row-span-1 sm:col-span-2 lg:col-span-2 relative rounded-2xl overflow-hidden group">
               <Image
-                src="https://8upload.com/image/68d12fd5393d8/1-2.png"
-                alt="The Walking Dead"
+                src="https://8upload.com/image/68d4fdd457a74/9679615-new-report-with-rockstar-games-shares.jpg"
+                alt="Devil May Cry"
                 fill
-                className="object-cover"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
+                className="object-cover "
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
-                <div className="absolute bottom-0 p-3 sm:p-4">
-                  <h3 className="text-base sm:text-lg font-bold text-white">The Walking Dead</h3>
-                  <p className="text-xs sm:text-sm text-gray-200">تعريب لعبة المغامرات الكلاسيكية</p>
+                                    <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div className="transform transition-transform duration-300 group-hover:scale-125">
+                          <Image
+                src="https://8upload.com/image/68d4e7ab5ea57/Bully.png"
+                            width={250}
+                            height={125}
+                            alt="Logo"
+                            className="z-10"
+                            priority
+                          />
+                        </div>
+                      </div>
+              <div className="absolute inset-0">
+                <div className="absolute bottom-0 p-4 sm:p-6">
+                  <h3 className="text-lg sm:text-xl font-bold text-white">Bully</h3>
+                  <p className="text-sm sm:text-base text-gray-200">25 من يوليو 2025</p>
                 </div>
               </div>
             </div>
@@ -131,16 +167,28 @@ export default function HomePage() {
             {/* The Wolf Among Us */}
             <div className="row-span-1 sm:col-span-2 lg:col-span-2 relative rounded-2xl overflow-hidden group">
               <Image
-                src="https://8upload.com/image/68d12e2ab98b3/ar.png"
+                src="https://8upload.com/image/68d4e7abe2997/wolf.jpg"
                 alt="The Wolf Among Us"
                 fill
-                className="object-cover"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
+                className="object-cover "
+                sizes="(max-width: 1080px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+                                    <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div className="transform transition-transform duration-300 group-hover:scale-125">
+                          <Image
+                src="https://8upload.com/image/68d4e1a274736/logo.png"
+                            width={250}
+                            height={125}
+                            alt="Logo"
+                            className="z-10"
+                            priority
+                          />
+                        </div>
+                      </div>
+              <div className="absolute inset-0">
                 <div className="absolute bottom-0 p-4 sm:p-6">
                   <h3 className="text-lg sm:text-xl font-bold text-white">The Wolf Among Us</h3>
-                  <p className="text-sm sm:text-base text-gray-200">تعريب لعبة الألغاز الشهيرة</p>
+                  <p className="text-sm sm:text-base text-gray-200">31 من أكتوبر 2023</p>
                 </div>
               </div>
             </div>
@@ -154,7 +202,7 @@ export default function HomePage() {
                 className="object-cover "
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
-                                    <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         <div className="transform transition-transform duration-300 group-hover:scale-125">
                           <Image
                 src="https://8upload.com/image/68d1711cc8a49/7975b25ea615ca52.png"
@@ -180,7 +228,7 @@ export default function HomePage() {
               href="#contact" 
               className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 sm:px-8 sm:py-4 lg:px-10 lg:py-5 rounded-lg transition-all duration-300 transform shadow-lg hover:shadow-xl hover:shadow-blue-500/25 font-semibold text-sm sm:text-base lg:text-lg"
             >
-              <span>شاهد المزيد من أعمالنا</span>
+              <span>توجه للمزيد من أعمالنا</span>
               <svg className="mr-2 sm:mr-3 w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
               </svg>
