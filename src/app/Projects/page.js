@@ -1,0 +1,145 @@
+'use client'
+import Link from 'next/link';
+import { useState, useEffect } from 'react';
+import Section from '@/components/Section';
+import Footer from '@/components/Footer';
+import MinimalNavbar from "@/components/navigation";
+import Image from 'next/image';
+import GradientBackgroundWithSpatter from '@/components/Gradient';
+import FadeIn from '@/components/animations/Fadein';
+import SlideIn from '@/components/animations/Slidein';
+
+// Sample projects data - replace with your actual data source
+const allProjects = [
+  {
+    id: 1,
+    title: "Red Dead Redemption",
+    date: "8 من أغسطس 2025",
+    image: "https://8upload.com/image/68d4fdd584b7f/red-dead-redemption-2_cMylixL.jpg",
+    logo: "https://8upload.com/image/68d4e7abc80b6/RDR1_AR_White.png",
+    category: "آكشن",
+    featured: true
+  },
+  {
+    id: 2,
+    title: "Max Payne 2: The Fall of Max Payne",
+    date: "24 من أبريل 2025",
+    image: "https://8upload.com/image/68d4fdd5d56cc/1076165.png",
+    logo: "https://8upload.com/image/68d4e1a0a2f0e/MAX_PAYNE2_White.png",
+    category: "آكشن",
+    featured: true
+  },
+  {
+    id: 3,
+    title: "Bully",
+    date: "25 من يوليو 2025",
+    image: "https://8upload.com/image/68d4fdd457a74/9679615-new-report-with-rockstar-games-shares.jpg",
+    logo: "https://8upload.com/image/68d4e7ab5ea57/Bully.png",
+    category: "مغامرات",
+    featured: true
+  },
+  {
+    id: 4,
+    title: "The Wolf Among Us",
+    date: "31 من أكتوبر 2023",
+    image: "https://8upload.com/image/68d4e7abe2997/wolf.jpg",
+    logo: "https://8upload.com/image/68d4e1a274736/logo.png",
+    category: "قصصي",
+    featured: false
+  },
+  {
+    id: 5,
+    title: "Devil May Cry",
+    date: "20 من يونيو 2025",
+    image: "https://8upload.com/image/68d171b250ab2/main_img012.jpg",
+    logo: "https://8upload.com/image/68d1711cc8a49/7975b25ea615ca52.png",
+    category: "آكشن",
+    featured: false
+  }
+];
+
+export default function ProjectsPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filteredProjects, setFilteredProjects] = useState(allProjects);
+  const [selectedCategory, setSelectedCategory] = useState('الكل');
+
+  const categories = ['الكل', 'آكشن', 'مغامرات', 'قصصي'];
+  const featuredProjects = allProjects.filter(project => project.featured);
+
+  useEffect(() => {
+    let filtered = allProjects;
+
+    if (selectedCategory !== 'الكل') {
+      filtered = filtered.filter(project => project.category === selectedCategory);
+    }
+
+    if (searchTerm) {
+      filtered = filtered.filter(project =>
+        project.title.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+
+    setFilteredProjects(filtered);
+  }, [searchTerm, selectedCategory]);
+
+  return (
+    <div className="min-h-screen scroll-smooth bg-gradient-to-bl from-[#061826] via-[#0d2a42] via-[#1e4a6b] to-[#2563eb]/20 font-main" dir="rtl">
+      
+      <MinimalNavbar />
+      {/* Search and Filter Section */}
+      <Section id="search" background="transparent" padding="sm" containerSize="lg">
+        <div className="px-4 sm:px-6 lg:px-8">
+          <FadeIn>
+            <div className="bg-slate-800/30 backdrop-blur-md rounded-2xl p-6 mb-12 border border-slate-700/50">
+              <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+                {/* Search Bar */}
+                <div className="flex-1 w-full md:max-w-md">
+                  <div className="relative">
+                    <input
+                      type="text"
+                      placeholder="ابحث عن مشروع..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="w-full px-4 py-3 pr-12 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                    <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                      <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Category Filter */}
+                <div className="flex gap-2 flex-wrap">
+                  {categories.map((category) => (
+                    <button
+                      key={category}
+                      onClick={() => setSelectedCategory(category)}
+                      className={`px-4 py-2 rounded-lg transition-all duration-300 text-sm font-medium ${
+                        selectedCategory === category
+                          ? 'bg-blue-600 text-white shadow-lg'
+                          : 'bg-slate-700/50 text-gray-300 hover:bg-slate-600/50 hover:text-white'
+                      }`}
+                    >
+                      {category}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Results Count */}
+              <div className="mt-4 text-sm text-gray-400">
+                عرض {filteredProjects.length} من {allProjects.length} مشروع
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </Section>
+
+
+
+      <Footer />
+    </div>
+  );
+}

@@ -225,7 +225,7 @@ export default function HomePage() {
           
           <div className="text-center mt-12 sm:mt-16 lg:mt-20">
 <Link 
-  href="#contact" 
+  href="/Projects" 
   className="relative inline-flex items-center overflow-hidden bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-3 sm:px-8 sm:py-4 lg:px-10 lg:py-5 rounded-xl font-semibold text-sm sm:text-base lg:text-lg border border-blue-500/20 min-h-[48px] group transition-all duration-1000 ease-in-out transform shadow-lg hover:shadow-2xl active:scale-95"
 >
   {/* Elegant overlay that slides in */}

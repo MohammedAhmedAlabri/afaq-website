@@ -4,11 +4,11 @@ import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import logo from '../../public/pics/logo.png'
 import Image from 'next/image'
 import Section from './Section'
-
+import Link from 'next/link'
 const navigation = [
-  { name: 'الصفحة الرئيسية', href: '#home' },
-  { name: 'المشاريع', href: '#portfolio' },
-  { name: 'من نحن', href: '#about' },
+  { name: 'الصفحة الرئيسية', href: '/' },
+  { name: 'المشاريع', href: '/Projects' },
+  { name: 'من نحن', href: '/Aboutus' },
 ]
 
 export default function MinimalNavbar() {
@@ -35,17 +35,17 @@ export default function MinimalNavbar() {
           {/* Right side - Navigation Links (Desktop) */}
           <div className="flex flex-1 justify-start">
             <div className="hidden lg:flex lg:gap-x-8">
-              {navigation.map((item) => (
-                <a 
-                  key={item.name} 
-                  href={item.href} 
-                  className={`font-semibold leading-6 text-white hover:text-blue-300 transition-all duration-300 ${
-                    isScrolled ? 'text-sm lg:text-base' : 'text-lg lg:text-lg'
-                  }`}
-                >
-                  {item.name}
-                </a>
-              ))}
+{navigation.map((item) => (
+  <Link 
+    key={item.name} 
+    href={item.href} 
+    className={`font-semibold leading-6 text-white hover:text-blue-300 transition-all duration-300 ${
+      isScrolled ? 'text-sm lg:text-base' : 'text-lg lg:text-lg'
+    }`}
+  >
+    {item.name}
+  </Link>
+))}
             </div>
             
             {/* Mobile Menu Button */}
@@ -67,16 +67,16 @@ export default function MinimalNavbar() {
 
           {/* Center - Logo */}
           <div className="flex justify-center">
-            <a href="#home" className="-m-1.5">
+            <Link href="/" className="-m-1.5">
               <Image
-                className={`w-auto transition-all duration-300  ${
+                className={`w-auto transition-all duration-300 hover:scale-140  ${
                   isScrolled ? 'h-6 sm:h-10' : 'h-10 sm:h-14'
                 }`}
                 src={logo}
                 alt="شعار الشركة"
                 priority
               />
-            </a>
+            </Link>
           </div>
 
           {/* Left side - Contact Link (Desktop) */}
