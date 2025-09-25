@@ -47,8 +47,8 @@ const navigation = [
   
   export default function Footer() {
     return (
-      <footer className="bg-[#061826]">
-        <div className="mx-auto max-w-7xl px-6 py-12 md:flex md:items-center md:justify-between lg:px-8">
+      <footer className="backdrop-blur-xl bg-gradient-to-r from-white/20 via-white/10 to-white/20 ">
+        <div className="mx-auto max-w-7xl px-6 py-8 md:flex md:items-center md:justify-between lg:px-8">
           <div className="flex justify-center space-x-6 space-x-reverse md:order-2">
             {navigation.map((item) => (
               <a 
