@@ -162,7 +162,6 @@ export default function ProjectsPage() {
           </AnimatePresence>
         </div>
               {/* Search and Filter Section */}
-      <Section id="search" background="transparent" padding="none" containerSize="fluid">
         <div className="px-4 sm:px-6 lg:px-8 mt-8">
           
           <FadeIn>
@@ -203,17 +202,9 @@ export default function ProjectsPage() {
                   ))}
                 </div>
               </div>
-
-              {/* Results Count */}
-              <div className="mt-4 text-sm text-gray-400">
-                عرض {filteredProjects.length} من {allProjects.length} مشروع
-              </div>
             </div>
           </FadeIn>
         </div>
-      </Section>
-
-
         <Section id="featured" background="transparent" padding="none" containerSize="fluid">
         <ProjectCard items={filteredProjects} />
       </Section>
