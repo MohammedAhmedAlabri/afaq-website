@@ -60,53 +60,46 @@ const allProjects = [
     date: "20 من يونيو 2025",
     image: "https://8upload.com/image/68d171b250ab2/main_img012.jpg",
     logo: "https://8upload.com/image/68d1711cc8a49/7975b25ea615ca52.png",
+        keywords: ["الشيطان", "may", "cry", "devil", "dmc", "الشيطان ممكن يعيط"],
     category: "آكشن",
     featured: false
   }
 ];
 
 export default function ProjectsPage() {
-  const [searchTerm, setSearchTerm] = useState('')
-  const [filteredProjects, setFilteredProjects] = useState(allProjects)
-  const [selectedCategory, setSelectedCategory] = useState('الكل')
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filteredProjects, setFilteredProjects] = useState(allProjects);
+  const [selectedCategory, setSelectedCategory] = useState('الكل');
 
-  const categories = ['الكل', 'آكشن', 'مغامرات', 'قصصي']
+  const categories = ['الكل', 'آكشن', 'مغامرات', 'قصصي'];
 
-  // Get top 2 featured projects for landing
-  const importantProjects = allProjects.filter(p => p.featured).slice(0, 3)
-  const [current, setCurrent] = useState(0)
-
-  const goToNext = () => {
-    setCurrent((prev) => (prev + 1) % importantProjects.length)
-  }
-
-  const goToPrev = () => {
-    setCurrent((prev) => (prev - 1 + importantProjects.length) % importantProjects.length)
-  }
-
+  const importantProjects = allProjects.filter(p => p.featured).slice(0, 3);
+  const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    let filtered = allProjects
+    let filtered = allProjects;
 
     if (selectedCategory !== 'الكل') {
-      filtered = filtered.filter(project => project.category === selectedCategory)
+      filtered = filtered.filter(project => project.category === selectedCategory);
     }
 
-    if (searchTerm) {
+    if (searchTerm.trim()) {
+      const term = searchTerm.toLowerCase();
       filtered = filtered.filter(project =>
-        project.title.toLowerCase().includes(searchTerm.toLowerCase())
-      )
+        (project.title && project.title.toLowerCase().includes(term)) ||
+        (project.keywords && Array.isArray(project.keywords) && project.keywords.some(k => k.toLowerCase().includes(term)))
+      );
     }
 
-    setFilteredProjects(filtered)
-  }, [searchTerm, selectedCategory])
+    setFilteredProjects(filtered);
+  }, [searchTerm, selectedCategory]);
 
   useEffect(() => {
-    if (importantProjects.length <= 1) return
+    if (importantProjects.length <= 1) return;
     const id = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % importantProjects.length)
-    }, 6000)
-    return () => clearInterval(id)
+      setCurrent((prev) => (prev + 1) % importantProjects.length);
+    }, 6000);
+    return () => clearInterval(id);
   }, [importantProjects.length])
 
   return (

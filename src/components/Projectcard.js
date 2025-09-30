@@ -45,10 +45,10 @@ export default function ProjectCard({ items = [], limit = null }) {
             {/* Bottom Content */}
             <div className="space-y-3">
               <div className="text-right">
-                <h3 className="text-xl font-bold text-white mb-2 transition-colors duration-300">
+                <h3 className="text-xl font-bold text-white mb-2 transition-colors duration-300 truncate text-center" dir="ltr">
                   {item.title}
                 </h3>
-                <p className="text-blue-100 text-sm leading-relaxed">
+                <p className="text-blue-100 text-sm leading-relaxed text-center" >
                   {item.description}
                 </p>
               </div>
