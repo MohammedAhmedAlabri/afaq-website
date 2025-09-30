@@ -8,6 +8,9 @@ import Image from 'next/image';
 import GradientBackgroundWithSpatter from '@/components/Gradient';
 import FadeIn from '@/components/animations/Fadein';
 import SlideIn from '@/components/animations/Slidein';
+import ProjectCard from '@/components/Projectcard';
+import { Description } from '@headlessui/react';
+import { AnimatePresence, motion } from 'framer-motion'
 
 // Sample projects data - replace with your actual data source
 const allProjects = [
@@ -17,8 +20,10 @@ const allProjects = [
     date: "8 من أغسطس 2025",
     image: "https://8upload.com/image/68d4fdd584b7f/red-dead-redemption-2_cMylixL.jpg",
     logo: "https://8upload.com/image/68d4e7abc80b6/RDR1_AR_White.png",
+    description: "منتقم في الغرب المتوحش",
     category: "آكشن",
-    featured: true
+    featured: true,
+    isNew: true
   },
   {
     id: 2,
@@ -26,6 +31,7 @@ const allProjects = [
     date: "24 من أبريل 2025",
     image: "https://8upload.com/image/68d4fdd5d56cc/1076165.png",
     logo: "https://8upload.com/image/68d4e1a0a2f0e/MAX_PAYNE2_White.png",
+        description: "محقق نيويورك يعود",
     category: "آكشن",
     featured: true
   },
@@ -35,6 +41,7 @@ const allProjects = [
     date: "25 من يوليو 2025",
     image: "https://8upload.com/image/68d4fdd457a74/9679615-new-report-with-rockstar-games-shares.jpg",
     logo: "https://8upload.com/image/68d4e7ab5ea57/Bully.png",
+    
     category: "مغامرات",
     featured: true
   },
@@ -59,36 +66,105 @@ const allProjects = [
 ];
 
 export default function ProjectsPage() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filteredProjects, setFilteredProjects] = useState(allProjects);
-  const [selectedCategory, setSelectedCategory] = useState('الكل');
+  const [searchTerm, setSearchTerm] = useState('')
+  const [filteredProjects, setFilteredProjects] = useState(allProjects)
+  const [selectedCategory, setSelectedCategory] = useState('الكل')
 
-  const categories = ['الكل', 'آكشن', 'مغامرات', 'قصصي'];
-  const featuredProjects = allProjects.filter(project => project.featured);
+  const categories = ['الكل', 'آكشن', 'مغامرات', 'قصصي']
+
+  // Get top 2 featured projects for landing
+  const importantProjects = allProjects.filter(p => p.featured).slice(0, 2)
+  const [current, setCurrent] = useState(0)
+
 
   useEffect(() => {
-    let filtered = allProjects;
+    let filtered = allProjects
 
     if (selectedCategory !== 'الكل') {
-      filtered = filtered.filter(project => project.category === selectedCategory);
+      filtered = filtered.filter(project => project.category === selectedCategory)
     }
 
     if (searchTerm) {
       filtered = filtered.filter(project =>
         project.title.toLowerCase().includes(searchTerm.toLowerCase())
-      );
+      )
     }
 
-    setFilteredProjects(filtered);
-  }, [searchTerm, selectedCategory]);
+    setFilteredProjects(filtered)
+  }, [searchTerm, selectedCategory])
 
   return (
     <div className="min-h-screen scroll-smooth bg-gradient-to-bl from-[#061826] via-[#0d2a42] via-[#1e4a6b] to-[#2563eb]/20 font-main" dir="rtl">
-      
       <MinimalNavbar />
-      {/* Search and Filter Section */}
-      <Section id="search" background="transparent" padding="sm" containerSize="lg">
-        <div className="px-4 sm:px-6 lg:px-8">
+
+      {/* Landing Section: Most Important Projects as Slider */}
+      <Section id="landing-featured" background="transparent" padding="sm" containerSize="full">
+
+        <div className="relative w-full min-h-[600px] md:min-h-[800px] lg:min-h-[600px]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={importantProjects[current].id}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+              transition={{ duration: 0.6, ease: "easeInOut" }}
+              className="absolute inset-0 rounded-none md:rounded-3xl overflow-hidden shadow-2xl group bg-gradient-to-br from-blue-900 via-blue-800 to-blue-950 flex flex-col"
+              style={{ minHeight: "100%", height: "100%" }}
+            >
+              {/* Background Image */}
+              <div className="absolute inset-0">
+                <Image
+                  src={importantProjects[current].image}
+                  alt={importantProjects[current].title}
+                  fill
+                  className="object-cover opacity-70 group-hover:opacity-90 transition-opacity duration-500"
+                  sizes="100vw"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-900/80 via-transparent to-blue-900/40"></div>
+              </div>
+              {/* Content */}
+              <div className="relative z-10 flex flex-col h-full justify-between p-8 md:p-16 min-h-[340px]">
+                <div className="flex items-center gap-4 mb-6">
+                  <Image
+                    src={importantProjects[current].logo}
+                    alt={`${importantProjects[current].title} Logo`}
+                    width={64}
+                    height={40}
+                    className="h-10 w-auto rounded bg-white/80 p-1 shadow"
+                  />
+                  {importantProjects[current].featured && (
+                    <span className="bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold animate-pulse shadow">
+                      مميز
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-2 drop-shadow-lg">
+                    {importantProjects[current].title}
+                  </h2>
+                  <p className="text-blue-100 text-lg md:text-2xl mb-4">{importantProjects[current].description}</p>
+                  <div className="flex flex-wrap gap-3 items-center text-sm">
+                    <span className="bg-blue-700 text-white px-3 py-1 rounded text-xs">{importantProjects[current].category}</span>
+                    <span className="text-blue-200 font-mono">{importantProjects[current].date}</span>
+                  </div>
+                </div>
+                <div className="mt-6">
+                  <Link
+                    href={`#project-${importantProjects[current].id}`}
+                    className="inline-block bg-white text-blue-700 font-bold px-6 py-2 rounded-lg shadow hover:bg-blue-600 hover:text-white transition"
+                  >
+                    تفاصيل المشروع
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+              {/* Search and Filter Section */}
+      <Section id="search" background="transparent" padding="none" containerSize="fluid">
+        <div className="px-4 sm:px-6 lg:px-8 mt-8">
+          
           <FadeIn>
             <div className="bg-slate-800/30 backdrop-blur-md rounded-2xl p-6 mb-12 border border-slate-700/50">
               <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
@@ -135,6 +211,12 @@ export default function ProjectsPage() {
             </div>
           </FadeIn>
         </div>
+      </Section>
+
+
+        <Section id="featured" background="transparent" padding="none" containerSize="fluid">
+        <ProjectCard items={filteredProjects} />
+      </Section>
       </Section>
 
 
