@@ -73,8 +73,16 @@ export default function ProjectsPage() {
   const categories = ['الكل', 'آكشن', 'مغامرات', 'قصصي']
 
   // Get top 2 featured projects for landing
-  const importantProjects = allProjects.filter(p => p.featured).slice(0, 2)
+  const importantProjects = allProjects.filter(p => p.featured).slice(0, 3)
   const [current, setCurrent] = useState(0)
+
+  const goToNext = () => {
+    setCurrent((prev) => (prev + 1) % importantProjects.length)
+  }
+
+  const goToPrev = () => {
+    setCurrent((prev) => (prev - 1 + importantProjects.length) % importantProjects.length)
+  }
 
 
   useEffect(() => {
@@ -93,6 +101,14 @@ export default function ProjectsPage() {
     setFilteredProjects(filtered)
   }, [searchTerm, selectedCategory])
 
+  useEffect(() => {
+    if (importantProjects.length <= 1) return
+    const id = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % importantProjects.length)
+    }, 6000)
+    return () => clearInterval(id)
+  }, [importantProjects.length])
+
   return (
     <div className="min-h-screen scroll-smooth bg-gradient-to-bl from-[#061826] via-[#0d2a42] via-[#1e4a6b] to-[#2563eb]/20 font-main" dir="rtl">
       <MinimalNavbar />
@@ -100,7 +116,7 @@ export default function ProjectsPage() {
       {/* Landing Section: Most Important Projects as Slider */}
       <Section id="landing-featured" background="transparent" padding="sm" containerSize="full">
 
-        <div className="relative w-full min-h-[600px] md:min-h-[800px] lg:min-h-[600px]">
+        <div className="relative w-full min-h-[600px] md:min-h-[800px] lg:min-h-[600px]  overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={importantProjects[current].id}
@@ -149,17 +165,29 @@ export default function ProjectsPage() {
                     <span className="text-blue-200 font-mono">{importantProjects[current].date}</span>
                   </div>
                 </div>
-                <div className="mt-6">
+                <div className="mt-6 flex items-center gap-3">
                   <Link
                     href={`#project-${importantProjects[current].id}`}
                     className="inline-block bg-white text-blue-700 font-bold px-6 py-2 rounded-lg shadow hover:bg-blue-600 hover:text-white transition"
                   >
-                    تفاصيل المشروع
+                    توجه للمشروع
                   </Link>
                 </div>
               </div>
             </motion.div>
           </AnimatePresence>
+
+          {/* Indicators */}
+          <div className="pointer-events-auto absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+            {importantProjects.map((p, idx) => (
+              <button
+                key={p.id}
+                aria-label={`اذهب إلى الشريحة ${idx + 1}`}
+                onClick={() => setCurrent(idx)}
+                className={`h-2.5 rounded-full transition-all ${idx === current ? 'w-8 bg-white' : 'w-2.5 bg-white/50 hover:bg-white/80'}`}
+              />
+            ))}
+          </div>
         </div>
               {/* Search and Filter Section */}
         <div className="px-4 sm:px-6 lg:px-8 mt-8">
