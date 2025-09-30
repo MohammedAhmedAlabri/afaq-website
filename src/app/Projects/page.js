@@ -190,7 +190,7 @@ export default function ProjectsPage() {
           </div>
         </div>
               {/* Search and Filter Section */}
-        <div className="px-4 sm:px-6 lg:px-8 mt-8">
+        <div className="px-4 sm:px-6 lg:px-8 mt-8 sticky top-15 sm:top-19 z-40">
           
           <FadeIn>
             <div className="bg-slate-800/30 backdrop-blur-md rounded-2xl p-6 mb-12 border border-slate-700/50">
