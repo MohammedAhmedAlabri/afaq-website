@@ -10,9 +10,7 @@ export default function Layout({ children }) {
   return (
     <html>
       <body className="">
-        <Splashscreen>
                     {children}
-        </Splashscreen>
       </body>
     </html>
   );

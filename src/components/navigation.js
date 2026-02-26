@@ -11,7 +11,7 @@ const navigation = [
   { name: 'من نحن', href: '/Aboutus' },
 ]
 
-export default function MinimalNavbar() {
+export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
 
@@ -28,7 +28,7 @@ export default function MinimalNavbar() {
 
   return (
     <Section id="navigation" background="transparent" padding="sm" containerSize="full" className="relative z-50">
-      <header className={`backdrop-blur-xl bg-gradient-to-r from-white/20 via-white/10 to-white/20 fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      <header className={`backdrop-blur-xl bg-black fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isScrolled ? 'py-0' : 'py-2'
       }`}>
         <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 sm:p-6 lg:px-8" aria-label="Global">
