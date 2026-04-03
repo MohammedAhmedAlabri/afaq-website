@@ -1,8 +1,8 @@
 'use client';
-import React, { useState, useRef, useEffect } from "react";
+import React from "react";
 import Navbar from '@/components/navigation';
 import Section from '@/components/Section';
-import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import ProjectsGallery from "@/components/Gallery";
 const GAMES = [
   {
     title: "Cyberpunk 2077",
@@ -96,17 +96,11 @@ const GAMES = [
 
 
 export default function Homepage() {
-  const containerRef = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"]
-  })
 
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-75%"])
   return (
     <>
-      <div className="bm bg-white w-full overflow-y-hidden" dir="rtl" lang="ar">
-        <div className="h-screen flex flex-col overflow-hidden px-4 sm:px-8 py-6">
+<div className="bm bg-white w-full" dir="rtl" lang="ar">
+  <div className="flex flex-col px-4 sm:px-8 py-6">
           <Navbar />
           <Section id="featured" background="transparent" padding="sm" containerSize="full" className="">
             <h1 className="text-4xl font-bold text-black text-center">تعريباتنا</h1>
@@ -132,34 +126,13 @@ export default function Homepage() {
               </div>
             </div>
           </Section>
-          {/* Posters Grid  */}
-          <div ref={containerRef} className="overflow-x-auto overflow-x-hidden h-full">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                  <Section id="featured" background="transparent" padding="none" containerSize="full" className="">  
+<ProjectsGallery />
+          </Section>
 
-              {GAMES.map((game, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ y: 60, opacity: 0 }}        // ← changed x to y
-                  animate={{ y: 0, opacity: 1 }}          // ← changed x to y
-                  transition={{ delay: i * 0.15, duration: 0.7, ease: "easeOut" }}
-                  whileHover={{ scale: 1.04 }}
-                  style={{ x, display: "flex", gap: 20 }}
-                  className="relative rounded-2xl overflow-hidden aspect-[4/4]"  // ← fixed aspect ratio instead of h-full
-                >
-                  <img src={game.image} alt={game.title} className="w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute bottom-6 left-4 right-4">
-                    <h2 className="text-white text-xl md:text-2xl font-bold leading-tight">
-                      {game.title}
-                    </h2>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
           </div>
 
         </div>
-      </div>
     </>
   );
 }

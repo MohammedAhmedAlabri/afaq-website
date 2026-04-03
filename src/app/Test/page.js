@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/navigation';
-import PromoCards from '@/components/animations/Promocards';
+import PromoCards from '@/components/Promocards';
 const css = `
   @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
   .bm * { font-family:'Tajawal',sans-serif; box-sizing:border-box; }
