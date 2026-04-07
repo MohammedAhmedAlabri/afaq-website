@@ -27,7 +27,7 @@ export default function Navbar() {
   }, [])
 
   return (
-    <Section id="navigation" background="transparent" padding="sm" containerSize="full" className="relative z-50">
+    <Section id="navigation" background="transparent" padding="sm" containerSize="full" className="relative z-50" dir="rtl"> 
       <header className={`backdrop-blur-xl bg-black fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isScrolled ? 'py-0' : 'py-2'
       }`}>

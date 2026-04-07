@@ -5,3 +5,17 @@
 @theme  {
   --font-main: "IBM Plex Sans Arabic", sans-serif;
 }
+
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
+
+.overflow-y-auto {
+  scrollbar-width: none;
+  scrollbar-color: rgba(0,0,0,0.1) transparent;
+}
