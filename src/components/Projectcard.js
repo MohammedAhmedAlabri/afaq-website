@@ -1,70 +1,63 @@
-import Image from "next/image";
+'use client'
+import React from "react";
 
-export default function ProjectCard({ items = [], limit = null }) {
-  const displayItems = limit ? items.slice(0, limit) : items;
-
+export default function CardLayout() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      {displayItems.map((item, idx) => (
+    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      {/* Container */}
+      <div className="relative h-[505px] w-[512px] overflow-hidden rounded-2xl bg-white shadow-lg">
+
+        {/* Card 1 */}
         <div
-          key={item.id || idx}
-          className="group relative overflow-hidden rounded-lg bg-gradient-to-br from-blue-900 via-blue-800 to-blue-950 shadow-2xl transform transition-all duration-500 hover:scale-105 hover:shadow-3xl"
+          className="absolute top-0 left-0 h-[300px] w-full rounded-2xl flex items-center justify-center text-white font-bold text-xl transition-all duration-500 bg-cover bg-center shadow-md hover:h-[512px] hover:w-[512px] hover:top-0 hover:left-0 hover:z-10 hover:shadow-xl"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80')",
+          }}
         >
-          {/* Background Image with Overlay */}
-          <div className="absolute inset-0">
-            <Image
-              src={item.backgroundImage || item.image}
-              alt={item.title}
-              fill
-              className="object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              priority={idx === 0}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-blue-900 via-transparent to-blue-900/50"></div>
-          </div>
-
-          {/* Content Layer */}
-          <div className="relative z-10 p-6 h-96 flex flex-col justify-between">
-            {/* Header with Logo and Featured Badge */}
-            <div className="flex justify-between items-start">
-              <Image
-                src={item.logo}
-                alt={`${item.title} Logo`}
-                width={100}
-                height={64}
-                className="w-auto opacity-90 group-hover:opacity-100 transition-opacity duration-300"
-                priority={idx === 0}
-              />
-              {item.featured && (
-                <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold animate-pulse">
-                  مميز
-                </span>
-              )}
-            </div>
-
-            {/* Bottom Content */}
-            <div className="space-y-3">
-              <div className="text-right">
-                <h3 className="text-xl font-bold text-white mb-2 transition-colors duration-300 truncate text-center" dir="ltr">
-                  {item.title}
-                </h3>
-                <p className="text-blue-100 text-sm leading-relaxed text-center" >
-                  {item.description}
-                </p>
-              </div>
-
-              <div className="flex justify-between items-center text-sm">
-                <span className="bg-blue-700 text-white px-2 py-1 rounded text-xs">
-                  {item.category}
-                </span>
-                <span className="text-blue-200 font-mono">
-                  {item.date}
-                </span>
-              </div>
+          <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent transition-all duration-300 hover:pb-10">
+            <div className="text-lg font-bold mb-1">Mountain View</div>
+            <div className="text-sm opacity-0 max-h-0 transition-all duration-300 group-hover:opacity-100 group-hover:max-h-[100px]">
+              Explore the breathtaking heights of natural wonders. These
+              majestic mountains offer spectacular views and unforgettable
+              experiences.
             </div>
           </div>
         </div>
-      ))}
+
+        {/* Card 2 */}
+        <div
+          className="absolute top-[305px] left-0 h-[200px] w-[200px] rounded-2xl flex items-center justify-center text-white font-bold text-xl transition-all duration-500 bg-cover bg-center shadow-md hover:h-[512px] hover:w-[512px] hover:top-0 hover:left-0 hover:z-10 hover:shadow-xl"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80')",
+          }}
+        >
+          <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent transition-all duration-300 hover:pb-10">
+            <div className="text-lg font-bold mb-1">Calm Waters</div>
+            <div className="text-sm opacity-0 max-h-0 transition-all duration-300 hover:opacity-100 hover:max-h-[100px]">
+              Experience the serene beauty of this peaceful lake destination.
+            </div>
+          </div>
+        </div>
+
+        {/* Card 3 (special bottom-right hover behavior) */}
+        <div
+          className="absolute right-0 bottom-0 h-[280px] w-[305px] rounded-2xl flex items-center justify-center text-white font-bold text-xl transition-all duration-500 bg-cover bg-center shadow-md border-4 border-white hover:border-0 hover:h-[512px] hover:w-[512px] hover:right-0 hover:bottom-0 hover:z-10 hover:shadow-xl"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=800&q=80')",
+          }}
+        >
+          <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent transition-all duration-300 hover:pb-10">
+            <div className="text-lg font-bold mb-1">Forest Journey</div>
+            <div className="text-sm opacity-0 max-h-0 transition-all duration-300 hover:opacity-100 hover:max-h-[100px]">
+              Discover the mysteries hidden within ancient forests.
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   );
 }

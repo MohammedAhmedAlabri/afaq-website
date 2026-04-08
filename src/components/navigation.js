@@ -81,14 +81,14 @@ export default function Navbar() {
 
           {/* Left side - Contact Link (Desktop) */}
           <div className="flex flex-1 justify-end">
-            <a 
-              href="#contact" 
+            <Link 
+                        href="Aboutus#contact"
               className={`hidden sm:block font-semibold leading-6 text-white hover:text-blue-300 transition-all duration-300 ${
                 isScrolled ? 'text-sm lg:text-base' : 'text-sm lg:text-lg'
               }`}
             >
               تواصل معنا <span aria-hidden="true">&larr;</span>
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Dropdown Menu */}
@@ -115,13 +115,13 @@ export default function Navbar() {
                       </a>
                     ))}
                     <div className="border-t border-white/10 mt-2 pt-2">
-                      <a
-                        href="#contact"
+                      <Link
+                        href="Aboutus#contact"
                         className="block px-4 py-3 text-base font-medium text-blue-300 hover:bg-white/10 transition-colors"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         تواصل معنا
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
