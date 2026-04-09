@@ -229,8 +229,8 @@ function PayBtn({ href, bg, children }) {
 
 function TeamCard() {
   const NAV_ITEMS = [
-    { label: "من نحن", href: "/about" },
-    { label: "تواصل معنا", href: "/contact" },
+    { label: "من نحن", href: "/Aboutus" },
+    { label: "تواصل معنا", href: "/Aboutus#contact" },
   ];
 
   return (
