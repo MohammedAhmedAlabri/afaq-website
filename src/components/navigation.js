@@ -28,7 +28,7 @@ export default function Navbar() {
 
   return (
     <Section id="navigation" background="transparent" padding="sm" containerSize="full" className="relative z-50" dir="rtl"> 
-      <header className={`backdrop-blur-xl bg-black fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      <header className={`backdrop-blur-xl bg-[#234C6A] fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isScrolled ? 'py-0' : 'py-2'
       }`}>
         <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 sm:p-6 lg:px-8" aria-label="Global">
@@ -39,7 +39,7 @@ export default function Navbar() {
   <Link 
     key={item.name} 
     href={item.href} 
-    className={`font-semibold leading-6 text-white hover:text-blue-300 transition-all duration-300 ${
+    className={`font-semibold leading-6 text-white hover:text-[#D2C1B6] transition-all duration-300 ${
       isScrolled ? 'text-sm lg:text-base' : 'text-lg lg:text-lg'
     }`}
   >
@@ -83,7 +83,7 @@ export default function Navbar() {
           <div className="flex flex-1 justify-end">
             <Link 
                         href="Aboutus#contact"
-              className={`hidden sm:block font-semibold leading-6 text-white hover:text-blue-300 transition-all duration-300 ${
+              className={`hidden sm:block font-semibold leading-6 text-white hover:text-[#D2C1B6] transition-all duration-300 ${
                 isScrolled ? 'text-sm lg:text-base' : 'text-sm lg:text-lg'
               }`}
             >
@@ -117,7 +117,7 @@ export default function Navbar() {
                     <div className="border-t border-white/10 mt-2 pt-2">
                       <Link
                         href="Aboutus#contact"
-                        className="block px-4 py-3 text-base font-medium text-blue-300 hover:bg-white/10 transition-colors"
+                        className="block px-4 py-3 text-base font-medium text-[#D2C1B6] hover:bg-white/10 transition-colors"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         تواصل معنا

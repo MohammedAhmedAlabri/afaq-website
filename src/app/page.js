@@ -128,7 +128,7 @@ function useCardToggle() {
 const LINKS = [
   {
     sub: 'تعريبات', label: 'رسمية', href: '/Projects?filter=رسمي',
-    color: '#D2C1B6', bg: '#456882',
+    color: '#D2C1B6', bg: '#1B3C53',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
         <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 0 0 1.946-.806 3.42 3.42 0 0 1 4.438 0 3.42 3.42 0 0 0 1.946.806 3.42 3.42 0 0 1 3.138 3.138 3.42 3.42 0 0 0 .806 1.946 3.42 3.42 0 0 1 0 4.438 3.42 3.42 0 0 0-.806 1.946 3.42 3.42 0 0 1-3.138 3.138 3.42 3.42 0 0 0-1.946.806 3.42 3.42 0 0 1-4.438 0 3.42 3.42 0 0 0-1.946-.806 3.42 3.42 0 0 1-3.138-3.138 3.42 3.42 0 0 0-.806-1.946 3.42 3.42 0 0 1 0-4.438 3.42 3.42 0 0 0 .806-1.946 3.42 3.42 0 0 1 3.138-3.138z" />
@@ -137,7 +137,7 @@ const LINKS = [
   },
   {
     sub: 'تعريبات', label: 'كلاسيكية', href: '/Projects?filter=كلاسيكي',
-    color: '#D2C1B6', bg: '#456882',
+    color: '#D2C1B6', bg: '#1B3C53',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
@@ -146,7 +146,7 @@ const LINKS = [
   },
   {
     sub: 'تعريبات', label: 'هاوية', href: '/Projects?filter=هاوي',
-    color: '#D2C1B6', bg: '#456882',
+    color: '#D2C1B6', bg: '#1B3C53',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
         <path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09zM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456z" />
@@ -155,7 +155,7 @@ const LINKS = [
   },
   {
     sub: 'كل', label: 'التعريبات', href: '/Projects',
-    color: '#D2C1B6', bg: '#456882',
+    color: '#D2C1B6', bg: '#1B3C53',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
@@ -586,36 +586,6 @@ function BentoCard({ img, logo, title, date, className = '' }) {
             {date}
           </p>
         </div>
-
-        {/* ── Corner indicator ── */}
-        <div
-          className="absolute top-3 left-3"
-          style={{
-            opacity: hovered ? 1 : 0,
-            transform: hovered ? 'translate(0,0)' : 'translate(-5px,5px)',
-            transition: 'opacity 280ms ease 40ms, transform 320ms cubic-bezier(0.34,1.4,0.64,1) 40ms',
-          }}
-        >
-          <div
-            className="w-7 h-7 rounded-full flex items-center justify-center"
-            style={{
-              background: `${C.border}30`,
-              backdropFilter: 'blur(10px)',
-              border: `1px solid ${C.border}60`,
-            }}
-          >
-            <svg
-              className="w-3.5 h-3.5"
-              style={{ color: C.sand }}
-              viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth={2.5}
-              strokeLinecap="round" strokeLinejoin="round"
-            >
-              <path d="M7 17L17 7M17 7H7M17 7v10" />
-            </svg>
-          </div>
-        </div>
-
       </Link>
     </div>
   );

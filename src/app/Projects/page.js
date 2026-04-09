@@ -3,39 +3,22 @@ import { useState, useEffect, Suspense } from "react";
 import Navbar from "@/components/navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
-import {
-  motion,
-  AnimatePresence,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSearchParams } from 'next/navigation';
+import { createClient } from '@/utils/Superbase/client';
+
+// ─── Palette ─────────────────────────────────────────────────────────────────
+const C = {
+  bg:     '#1B3C53',
+  card:   '#234C6A',
+  border: '#456882',
+  sand:   '#D2C1B6',
+};
 
 const FILTERS = ["All", "هاوي", "كلاسيكي", "رسمي"];
 const ITEMS_PER_PAGE = 12;
-const GAMES = [
-  { 
-    id: 1, 
-    title: "ريد ديد ريدمبشن", 
-    genre: "هاوي", 
-    year: "2023", 
-    rating: "9.1",
-    img: "https://8upload.com/image/68d4fdd584b7f/red-dead-redemption-2_cMylixL.jpg",
-    logo: "https://8upload.com/image/68d4e7abc80b6/RDR1_AR_White.png" 
-  },
-  { 
-    id: 2, 
-    title: "ماكس بين 2", 
-    genre: "كلاسيكي", 
-    year: "2022", 
-    rating: "8.4",
-    img: "https://8upload.com/image/68d4fdd5d56cc/1076165.png",
-    logo: "https://8upload.com/image/68d4e1a0a2f0e/MAX_PAYNE2_White.png"
-  },
-  // ... rest of your games
-];
 
-// ─── Variants ──────────────────────────────────────────────────────────────────
-
+// ─── Variants ─────────────────────────────────────────────────────────────────
 const pageVariants = {
   hidden: { opacity: 0 },
   show: {
@@ -80,7 +63,7 @@ const chipVariant = {
 const gridVariants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.05, delayChildren: 0.02 } },
-  exit:  { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
+  exit: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
 };
 
 const cardVariant = {
@@ -107,15 +90,61 @@ const paginationVariant = {
   exit: { opacity: 0, y: 6, transition: { duration: 0.15 } },
 };
 
-// ─── Inner Content (isolated so Suspense can wrap it) ──────────────────────────
+// ─── Skeleton Card ─────────────────────────────────────────────────────────────
+function SkeletonCard() {
+  return (
+    <div
+      className="w-full h-full rounded-2xl overflow-hidden animate-pulse"
+      style={{ background: C.card, border: `1px solid ${C.border}35` }}
+    >
+      <div className="w-full h-3/4" style={{ background: `${C.border}30` }} />
+      <div className="p-3 flex flex-col gap-2">
+        <div className="h-3 rounded-full w-2/3" style={{ background: `${C.border}40` }} />
+        <div className="h-2 rounded-full w-1/3" style={{ background: `${C.border}30` }} />
+      </div>
+    </div>
+  );
+}
 
+// ─── Inner Content ─────────────────────────────────────────────────────────────
 function GamesPageContent() {
   const [search, setSearch] = useState("");
+  const [games, setGames] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const searchParams = useSearchParams();
   const [activeFilter, setActiveFilter] = useState("All");
   const [page, setPage] = useState(1);
   const shouldReduceMotion = useReducedMotion();
 
+  // ── Fetch from Supabase ──
+useEffect(() => {
+  const fetchProjects = async () => {
+    setLoading(true);
+    const supabase = createClient();
+
+    const { data, error, status, statusText } = await supabase
+      .from("Projects")
+      .select("*");
+
+    // Log everything to the browser console
+    console.log("data:",       data);
+    console.log("error:",      error);
+    console.log("status:",     status);
+    console.log("statusText:", statusText);
+
+    if (error) {
+      setError(error.message);
+    } else {
+      setGames(data ?? []);
+    }
+    setLoading(false);
+  };
+
+  fetchProjects();
+}, []);
+
+  // ── Sync filter from URL param ──
   useEffect(() => {
     const filter = searchParams.get("filter");
     if (filter) {
@@ -124,9 +153,11 @@ function GamesPageContent() {
     }
   }, [searchParams]);
 
-  const filteredGames = GAMES.filter((game) => {
-    const matchesSearch = game.title.toLowerCase().includes(search.toLowerCase());
-    const matchesFilter = activeFilter === "All" || game.genre === activeFilter;
+  const filteredGames = games.filter((game) => {
+    const matchesSearch =
+      game.ArName?.toLowerCase().includes(search.toLowerCase()) ||
+      game.EnName?.toLowerCase().includes(search.toLowerCase());
+    const matchesFilter = activeFilter === "All" || game.Genre === activeFilter;
     return matchesSearch && matchesFilter;
   });
 
@@ -156,7 +187,8 @@ function GamesPageContent() {
         {/* ── Search Bar ── */}
         <motion.div className="relative shrink-0" variants={slideDown}>
           <svg
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black/40"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4"
+            style={{ color: `${C.border}` }}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -173,8 +205,15 @@ function GamesPageContent() {
             placeholder="ابحث عن الألعاب..."
             value={search}
             onChange={handleSearchChange}
-            className="w-full pr-10 pl-4 py-3 text-sm outline-none transition-all border-2 border-black rounded-xl bg-white text-black placeholder:text-black/30 focus:ring-2 focus:ring-black/5"
+            className="w-full pr-10 pl-4 py-3 text-black/80 text-sm outline-none transition-all rounded-xl bg-[#D2C1B6]"
+            style={{
+              border: `2px solid ${C.border}50`,
+              caretColor: C.sand,
+            }}
+            onFocus={(e) => (e.currentTarget.style.borderColor = `${C.border}AA`)}
+            onBlur={(e)  => (e.currentTarget.style.borderColor = `${C.border}50`)}
           />
+          <style>{`input::placeholder { color: ${C.border}; opacity: 0.7; }`}</style>
         </motion.div>
 
         {/* ── Filter Buttons ── */}
@@ -184,7 +223,7 @@ function GamesPageContent() {
         >
           <motion.span
             variants={chipVariant}
-            className="text-[10px] font-bold text-black/40 tracking-widest uppercase ml-2"
+            className="text-[16px] font-bold tracking-widest uppercase ml-2 text-white/80"
           >
             تصفية:
           </motion.span>
@@ -196,29 +235,49 @@ function GamesPageContent() {
               whileHover={shouldReduceMotion ? {} : { scale: 1.06 }}
               whileTap={shouldReduceMotion  ? {} : { scale: 0.94 }}
               onClick={() => { setActiveFilter(f); setPage(1); }}
-              className={`px-5 py-1.5 rounded-full text-[10px] font-bold transition-all border-2 ${
-                activeFilter === f
-                  ? "bg-black text-white border-black"
-                  : "bg-transparent border-black/10 text-black hover:border-black"
-              }`}
+              className="px-5 py-1.5 rounded-full text-[12px] font-bold transition-all"
+              style={{
+                background: activeFilter === f ? C.sand : 'transparent',
+                color:      activeFilter === f ? C.bg   : C.sand,
+                border:     `2px solid ${activeFilter === f ? C.sand : C.border + '55'}`,
+              }}
+              onMouseEnter={(e) => { if (activeFilter !== f) e.currentTarget.style.borderColor = `${C.border}CC`; }}
+              onMouseLeave={(e) => { if (activeFilter !== f) e.currentTarget.style.borderColor = `${C.border}55`; }}
             >
               {f}
             </motion.button>
           ))}
         </motion.div>
 
+        {/* ── Error State ── */}
+        {error && (
+          <div
+            className="text-center text-sm py-4 rounded-xl"
+            style={{ color: '#e57373', background: `${C.card}`, border: `1px solid #e5737340` }}
+          >
+            حدث خطأ أثناء تحميل البيانات: {error}
+          </div>
+        )}
+
         {/* ── Card Grid ── */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={gridKey}
-            className="grid grid-cols-4 gap-3 flex-1 min-h-0 overflow-hidden"
-            style={{ gridTemplateRows: "repeat(3, 1fr)" }}
+            key={loading ? "loading" : gridKey}
+  className="grid gap-3 overflow-y-auto justify-items-center" // ← justify-items-center
+  style={{ gridTemplateColumns: "repeat(auto-fill, 300px)" }} // ← matches card width
             variants={gridVariants}
             initial="hidden"
             animate="show"
             exit="exit"
           >
-            {paginatedGames.length > 0 ? (
+            {loading ? (
+              // ── Skeleton placeholders ──
+              Array.from({ length: 12 }).map((_, i) => (
+                <motion.div key={i} variants={cardVariant} className="w-full h-full">
+                  <SkeletonCard />
+                </motion.div>
+              ))
+            ) : paginatedGames.length > 0 ? (
               paginatedGames.map((game, index) => (
                 <motion.div
                   key={`${game.id}-${index}`}
@@ -230,7 +289,8 @@ function GamesPageContent() {
               ))
             ) : (
               <motion.p
-                className="col-span-4 text-center text-black/40 mt-10 text-sm"
+                className="col-span-4 text-center mt-10 text-sm"
+                style={{ color: `${C.border}` }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -257,7 +317,10 @@ function GamesPageContent() {
                 whileTap={shouldReduceMotion  ? {} : { scale: 0.88 }}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="w-8 h-8 flex items-center justify-center rounded-full border-2 border-black/10 text-black hover:border-black transition-all disabled:opacity-30 disabled:cursor-not-allowed text-sm font-bold"
+                className="w-8 h-8 flex items-center justify-center rounded-full text-sm font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                style={{ color: C.sand, border: `2px solid ${C.border}55`, background: 'transparent' }}
+                onMouseEnter={(e) => { if (page !== 1) e.currentTarget.style.borderColor = `${C.border}CC`; }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = `${C.border}55`; }}
               >
                 ‹
               </motion.button>
@@ -268,11 +331,14 @@ function GamesPageContent() {
                   whileHover={shouldReduceMotion ? {} : { scale: 1.12 }}
                   whileTap={shouldReduceMotion  ? {} : { scale: 0.88 }}
                   onClick={() => setPage(p)}
-                  className={`w-8 h-8 flex items-center justify-center rounded-full text-[11px] font-bold transition-all border-2 ${
-                    page === p
-                      ? "bg-black text-white border-black"
-                      : "bg-transparent border-black/10 text-black hover:border-black"
-                  }`}
+                  className="w-8 h-8 flex items-center justify-center rounded-full text-[11px] font-bold transition-all"
+                  style={{
+                    background: page === p ? C.sand : 'transparent',
+                    color:      page === p ? C.bg   : C.sand,
+                    border:     `2px solid ${page === p ? C.sand : C.border + '55'}`,
+                  }}
+                  onMouseEnter={(e) => { if (page !== p) e.currentTarget.style.borderColor = `${C.border}CC`; }}
+                  onMouseLeave={(e) => { if (page !== p) e.currentTarget.style.borderColor = `${C.border}55`; }}
                 >
                   {p}
                 </motion.button>
@@ -283,7 +349,10 @@ function GamesPageContent() {
                 whileTap={shouldReduceMotion  ? {} : { scale: 0.88 }}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="w-8 h-8 flex items-center justify-center rounded-full border-2 border-black/10 text-black hover:border-black transition-all disabled:opacity-30 disabled:cursor-not-allowed text-sm font-bold"
+                className="w-8 h-8 flex items-center justify-center rounded-full text-sm font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                style={{ color: C.sand, border: `2px solid ${C.border}55`, background: 'transparent' }}
+                onMouseEnter={(e) => { if (page !== totalPages) e.currentTarget.style.borderColor = `${C.border}CC`; }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = `${C.border}55`; }}
               >
                 ›
               </motion.button>
@@ -295,16 +364,20 @@ function GamesPageContent() {
   );
 }
 
-// ─── Page Export (thin Suspense shell) ────────────────────────────────────────
-
+// ─── Page Export ──────────────────────────────────────────────────────────────
 export default function GamesPage() {
   return (
-    <div className="h-screen w-screen overflow-hidden flex flex-col font-main bg-white text-black">
+    <div
+      className="h-screen w-screen overflow-hidden flex flex-col font-main"
+      style={{ background: C.bg, color: C.sand }}
+    >
       <Navbar />
       <Suspense
         fallback={
           <main className="flex flex-1 items-center justify-center">
-            <span className="text-black/30 text-sm animate-pulse">جاري التحميل...</span>
+            <span className="text-sm animate-pulse" style={{ color: C.border }}>
+              جاري التحميل...
+            </span>
           </main>
         }
       >
@@ -315,35 +388,53 @@ export default function GamesPage() {
   );
 }
 
-// ─── GameCard ──────────────────────────────────────────────────────────────────
-
+// ─── GameCard ─────────────────────────────────────────────────────────────────
 function GameCard({ game }) {
   const [hovered, setHovered] = useState(false);
 
   return (
     <motion.div
-      className="relative w-full h-full rounded-2xl overflow-hidden cursor-pointer group bg-white border border-black/5"
-      whileHover={{ y: -5, boxShadow: "0 20px 40px rgba(0,0,0,0.12)" }}
+      className="relative w-full aspect-square rounded-2xl overflow-hidden cursor-pointer group" // ← added aspect-square, removed h-full
+      style={{
+        background: C.card,
+        border: `1px solid ${hovered ? C.border + '80' : C.border + '35'}`,
+        transition: 'border-color 300ms ease',
+      }}
+      whileHover={{
+        y: -5,
+        boxShadow: `0 20px 40px rgba(27,60,83,0.55), 0 0 0 1px ${C.border}40`,
+      }}
       transition={{ type: "spring", damping: 25, stiffness: 300 }}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
     >
-      <Link href="/Test3">
+      <Link href="/Test3" className="absolute inset-0"> {/* ← inset-0 so Link fills the square */}
+        {/* Background Image */}
         <img
-          src={game.img}
-          alt={game.title}
-          className="absolute inset-0 w-full h-fit object-cover grayscale-[0.3] group-hover:grayscale-0 transition-all duration-700"
+          src={game.Cardbackground}
+          alt={game.EnName}
+          className="absolute inset-0 w-full h-full object-cover grayscale-[0.4] group-hover:grayscale-0 transition-all duration-700" // ← h-full instead of h-fit
+        />
+
+        {/* Navy tint overlay */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `linear-gradient(to top, ${C.bg}CC 0%, ${C.bg}44 50%, transparent 100%)`,
+            transition: 'opacity 400ms ease',
+          }}
         />
 
         {/* Logo Overlay */}
         <motion.div
-          className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[2px]"
+          className="absolute inset-0 flex items-center justify-center backdrop-blur-[2px]"
+          style={{ background: `${C.bg}70` }}
           initial={false}
           animate={{ opacity: hovered ? 1 : 0 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         >
           <motion.img
-            src={game.logo}
+            src={game.Logo}
             className="w-2/3 object-contain"
             alt="logo"
             initial={false}
@@ -357,22 +448,32 @@ function GameCard({ game }) {
               stiffness: 200,
               delay:     hovered ? 0.06 : 0,
             }}
+            style={{ filter: 'drop-shadow(0 4px 16px rgba(0,0,0,0.5))' }}
           />
         </motion.div>
 
-        {/* Bottom Info */}
+        {/* Bottom Info Panel */}
         <motion.div
-          className="absolute bottom-0 inset-x-0 bg-white p-3 flex flex-col"
+          className="absolute bottom-0 inset-x-0 p-3 flex flex-col"
+          style={{
+            background: `linear-gradient(to top, ${C.card} 0%, ${C.card}EE 60%, transparent 100%)`,
+          }}
           initial={false}
           animate={{ y: hovered ? "100%" : "0%" }}
           transition={{ type: "spring", damping: 30, stiffness: 260 }}
         >
-          <h3 className="text-sm font-black text-black leading-tight truncate">
-            {game.title}
+                    <h3
+            className="text-sm font-black leading-tight truncate mt-1"
+            style={{ color: C.sand }}
+          >
+            {game.EnName}
           </h3>
           <div className="flex justify-between items-center mt-1">
-            <span className="text-[9px] font-bold uppercase text-black/40">
+            <span className="text-[12px] font-bold uppercase text-white/80">
               {game.genre}
+            </span>
+            <span className="text-[12px] font-bold text-white/80">
+              {game.ReleaseDate}
             </span>
           </div>
         </motion.div>
