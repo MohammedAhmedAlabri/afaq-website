@@ -37,7 +37,7 @@ export default function Footer() {
   return (
     <footer
       dir="rtl"
-      className="mt-auto border-t border-gray-200 bg-black"
+      className="mt-auto bg-[#1B3C53]"
     >
       <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-10">
         {/* Single compact row */}
@@ -52,7 +52,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-400 transition hover:bg-[#234C6A] hover:text-[#D2C1B6] focus:outline-none focus:ring-2 focus:ring-gray-300"
               >
                 {s.icon}
               </a>
@@ -66,7 +66,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-xs text-gray-400 transition hover:text-gray-700"
+                    className="text-xs text-gray-400 transition hover:text-[#D2C1B6]"
                   >
                     {link.label}
                   </Link>
