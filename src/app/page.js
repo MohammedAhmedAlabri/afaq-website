@@ -1,66 +1,554 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
-import Navbar from '@/components/navigation';
-import PromoCards from '@/components/Promocards';
+import { motion } from 'framer-motion';
 import Footer from '@/components/Footer';
+import Logo from '../../public/pics/logo.png';
+import Image from 'next/image';
+
+// ─── Page-level variants ───────────────────────────────────────────────────────
+
+const pageVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
+};
+
+const sectionVariant = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { type: 'spring', damping: 28, stiffness: 180 },
+  },
+};
+
+// ─── Homepage ──────────────────────────────────────────────────────────────────
+
+export default function Homepage() {
+  return (
+    <div className="bg-white w-full font-main h-screen flex flex-col overflow-hidden" dir="rtl" lang="ar">
+
+      <motion.main
+        className="flex flex-1 min-h-0 gap-3 p-3"
+        style={{ direction: 'ltr' }}   // flips layout to LTR inside RTL page
+        variants={pageVariants}
+        initial="hidden"
+        animate="visible"
+      >
+        {/* ══ LEFT PANEL ══ */}
+        <motion.div variants={sectionVariant} className="flex-[3] flex flex-col gap-3 min-w-0 min-h-0 p-4 pr-2">
+
+          <div
+            className="grid grid-cols-2 gap-2 flex-1 min-h-0"
+            style={{ gridTemplateRows: '1fr 1fr 1fr 1fr' }}
+          >
+            <BentoCard
+              className="row-span-2"
+              img="https://8upload.com/image/68d4fdd584b7f/red-dead-redemption-2_cMylixL.jpg"
+              logo="https://8upload.com/image/68d4e7abc80b6/RDR1_AR_White.png"
+              title="Red Dead Redemption"
+              date="8 من أغسطس 2025"
+            />
+            <BentoCard
+              img="https://8upload.com/image/68d4fdd5d56cc/1076165.png"
+              logo="https://8upload.com/image/68d4e1a0a2f0e/MAX_PAYNE2_White.png"
+              title="Max Payne 2"
+              date="24 من أبريل 2025"
+            />
+            <BentoCard
+              img="https://8upload.com/image/68d171b250ab2/main_img012.jpg"
+              logo="https://8upload.com/image/68d1711cc8a49/7975b25ea615ca52.png"
+              title="Devil May Cry"
+              date="20 من يونيو 2025"
+            />
+            <BentoCard
+              className="col-span-2"
+              img="https://8upload.com/image/68d4fdd457a74/9679615-new-report-with-rockstar-games-shares.jpg"
+              logo="https://8upload.com/image/68d4e7ab5ea57/Bully.png"
+              title="Bully"
+              date="25 من يوليو 2025"
+            />
+            <BentoCard
+              className="col-span-2"
+              img="https://8upload.com/image/68d4e7abe2997/wolf.jpg"
+              logo="https://8upload.com/image/68d4e1a274736/logo.png"
+              title="The Wolf Among Us"
+              date="31 من أكتوبر 2023"
+            />
+          </div>
+
+          {/* Browse strip */}
+          <div className="shrink-0 h-[120px]">
+            <BrowseCard />
+          </div>
+
+        </motion.div>
+
+        {/* ══ RIGHT PANEL ══ */}
+        <motion.div
+          variants={sectionVariant}
+          className="flex-[2] flex flex-col gap-3 min-h-0 min-w-0 p-4 pr-2"
+          style={{ direction: 'rtl' }}
+        >
+
+          {/* Team card — fills remaining space */}
+          <div className="flex-1 min-h-0">
+            <TeamCard />
+          </div>
+
+          {/* Support strip */}
+          <div className="shrink-0 h-[120px]">
+            <SupportCard />
+          </div>
+
+        </motion.div>
+      </motion.main>
+
+      <Footer />
+    </div>
+  );
+}
+
+// ─── useCardToggle ─────────────────────────────────────────────────────────────
+
+function useCardToggle() {
+  const [active, setActive] = useState(null);
+  const bind = (id) => ({
+    onMouseEnter: () => setActive(id),
+    onMouseLeave: () => setActive(null),
+    onTouchStart: (e) => {
+      if (active !== id) { e.preventDefault(); setActive(id); }
+    },
+  });
+  return { bind, isActive: (id) => active === id };
+}
 
 
-
-const SLIDES = [
-  { bg: 'linear-gradient(135deg,#e8e0d5,#d4c9bc 50%,#c8bba8)', text: <><span className="text-blue-600">Max</span> Payne 2</>, cls: 'text-3xl sm:text-4xl md:text-5xl xl:text-6xl fi' },
-  { bg: 'linear-gradient(135deg,#f5f0eb,#e8ddd0)', text: <><span>Red Dead </span><span className="text-blue-600">Redemption</span></>, cls: 'text-3xl sm:text-4xl md:text-5xl' },
-  { bg: 'linear-gradient(135deg,#ede8e3,#d9cfc4)', text: <><span></span><span className="text-blue-600">Bully</span></>, cls: 'text-3xl sm:text-4xl md:text-5xl' },
+const LINKS = [
+  {
+    sub: 'تعريبات', label: 'رسمية', href: '/Projects?filter=رسمي',
+    color: '#3b82f6', bg: 'rgba(59,130,246,0.13)',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 0 0 1.946-.806 3.42 3.42 0 0 1 4.438 0 3.42 3.42 0 0 0 1.946.806 3.42 3.42 0 0 1 3.138 3.138 3.42 3.42 0 0 0 .806 1.946 3.42 3.42 0 0 1 0 4.438 3.42 3.42 0 0 0-.806 1.946 3.42 3.42 0 0 1-3.138 3.138 3.42 3.42 0 0 0-1.946.806 3.42 3.42 0 0 1-4.438 0 3.42 3.42 0 0 0-1.946-.806 3.42 3.42 0 0 1-3.138-3.138 3.42 3.42 0 0 0-.806-1.946 3.42 3.42 0 0 1 0-4.438 3.42 3.42 0 0 0 .806-1.946 3.42 3.42 0 0 1 3.138-3.138z" />
+      </svg>
+    ),
+  },
+  {
+    sub: 'تعريبات', label: 'كلاسيكية', href: '/Projects?filter=كلاسيكي',
+    color: '#a78bfa', bg: 'rgba(167,139,250,0.13)',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+      </svg>
+    ),
+  },
+  {
+    sub: 'تعريبات', label: 'هاوية', href: '/Projects?filter=هاوي',
+    color: '#34d399', bg: 'rgba(52,211,153,0.13)',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09zM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456z" />
+      </svg>
+    ),
+  },
+  {
+    sub: 'كل', label: 'التعريبات', href: '/Projects',
+    color: '#fb923c', bg: 'rgba(251,146,60,0.13)',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+      </svg>
+    ),
+  },
 ];
 
-function HeroSlider() {
-  const [s, setS] = useState(0);
-  useEffect(() => { const t = setInterval(() => setS(x => (x + 1) % 3), 4000); return () => clearInterval(t); }, []);
+
+// ─── Helpers ───────────────────────────────────────────────────────────────────
+
+function Layer({ visible, children, style = {} }) {
   return (
-    <div className="relative overflow-hidden w-full" style={{ aspectRatio: '42 / 9' }}>
-      {SLIDES.map(({ bg, text, cls, extra }, i) => (
-        <div key={i} className="absolute inset-0 transition-opacity duration-700" style={{ opacity: s === i ? 1 : 0 }}>
-          <div className="w-full h-full relative overflow-hidden" style={{ background: bg }}>
-            {extra && <>
-              <div className="absolute inset-0" style={{ background: 'linear-gradient(to right,rgba(200,190,180,.6),transparent)' }}>
-                <div className="relative h-full w-2/5 sm:w-1/3">
-                  {[[24, 'h-72', 16], [20, 'h-60', 36], [20, 'h-64', 52]].map(([w, h, l], j) => (
-                    <div key={j} className={`w-${w} ${h} bg-gradient-to-t from-gray-700 to-gray-500 rounded-t-full opacity-20 absolute bottom-0`} style={{ left: `${l * 4}px` }} />
-                  ))}
-                </div>
-              </div>
-              <div className="hero-bg absolute inset-0" />
-              <div className="absolute top-0 left-0 right-0 h-24 opacity-20" style={{ backgroundImage: 'repeating-linear-gradient(0deg,transparent,transparent 19px,rgba(100,80,60,.3) 20px),repeating-linear-gradient(90deg,transparent,transparent 19px,rgba(100,80,60,.3) 20px)' }} />
-            </>}
-            <div className="absolute inset-0 flex items-center justify-end px-6 sm:px-12 lg:px-20 xl:px-28">
-              <h1 className={`${cls} font-bold text-gray-900 leading-tight text-right max-w-xl`}>{text}</h1>
-            </div>
-          </div>
+    <div
+      className={`absolute inset-0 flex flex-col items-center justify-center
+        gap-[clamp(6px,3cqi,14px)] p-[clamp(10px,3cqi,20px)]
+        transition-all duration-[260ms] ease-in-out
+        ${visible
+          ? 'opacity-100 scale-100 pointer-events-auto'
+          : 'opacity-0 scale-[0.94] pointer-events-none'
+        }`}
+      style={style}
+    >
+      {children}
+    </div>
+  );
+}
+
+function IconCircle({ color, children, alpha = '0.55', bgAlpha = '0.08' }) {
+  return (
+    <div
+      className="w-[clamp(36px,8cqi,56px)] aspect-square rounded-full shrink-0 flex items-center justify-center"
+      style={{
+        border: `1.5px solid ${color}${Math.round(parseFloat(alpha) * 255).toString(16).padStart(2, '0')}`,
+        background: `${color}${Math.round(parseFloat(bgAlpha) * 255).toString(16).padStart(2, '0')}`,
+        color,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function PayBtn({ href, bg, children }) {
+  const [pressed, setPressed] = useState(false);
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center justify-center gap-1.5 rounded-full text-white font-extrabold no-underline
+        text-[clamp(0.7rem,2cqi,1rem)] px-[clamp(12px,3cqi,18px)] py-[clamp(6px,1.5cqi,12px)]
+        min-h-[40px] whitespace-nowrap transition-[filter,transform] duration-150"
+      style={{
+        background: bg,
+        WebkitTapHighlightColor: 'transparent',
+        filter: pressed ? 'brightness(1.2)' : 'brightness(1)',
+        transform: pressed ? 'scale(1.05)' : 'scale(1)',
+      }}
+      onMouseEnter={() => setPressed(true)}
+      onMouseLeave={() => setPressed(false)}
+      onTouchStart={() => setPressed(true)}
+      onTouchEnd={() => setTimeout(() => setPressed(false), 260)}
+    >
+      {children}
+    </a>
+  );
+}
+
+// ─── TeamCard ─────────────────────────────────────────────────────────────────
+
+function TeamCard() {
+  const NAV_ITEMS = [
+    { label: "من نحن", href: "/about" },
+    { label: "تواصل معنا", href: "/contact" },
+  ];
+
+  return (
+    <div className="group relative rounded-xl overflow-hidden bg-black h-full w-full flex flex-col items-center justify-center">
+
+      {/* ── Background glow ── */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_70%)]" />
+
+      {/* ── Center Content ── */}
+      <div className="relative z-10 flex flex-col items-center gap-5">
+
+<motion.div
+  className="relative w-[clamp(80px,20cqi,140px)] aspect-square"
+  animate={{ y: [0, -6, 0] }}
+  transition={{
+    duration: 3,
+    repeat: Infinity,
+    ease: "easeInOut",
+  }}
+  whileHover={{
+    scale: 1.08,
+    rotate: 2,
+  }}
+>
+  <Image src={Logo} alt="Logo" fill className="object-contain" />
+</motion.div>
+
+        <div className="text-center">
+          <p className="text-4xl font-extrabold text-white">
+            فريق آفاق التعريب
+          </p>
+          <p className="text-xl text-gray-500 mt-4 mb-2">
+            حيث تتحدث الألعاب لغتك
+          </p>
         </div>
-      ))}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
-        {[0, 1, 2].map(i => <button key={i} onClick={() => setS(i)} className="dot" style={{ background: s === i ? '#2563eb' : '#9ca3af' }} />)}
+
+        {/* ── Navigation (below text, reveal on hover) ── */}
+        <div
+          className="flex gap-2.5
+            opacity-0 translate-y-2 pointer-events-none
+            group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto
+            transition-all duration-300 ease-out"
+        >
+          {NAV_ITEMS.map((item, i) => (
+            <Link
+              key={i}
+              href={item.href}
+              className="px-4 py-2 rounded-full text-white text-[18px] font-bold
+                bg-white/10 backdrop-blur-md border border-white/10
+                hover:bg-white/20 transition-all duration-200 hover:scale-110"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
+// ─── BrowseCard ───────────────────────────────────────────────────────────────
+
+function BrowseCard() {
+  const { bind, isActive } = useCardToggle();
+
+  return (
+    <div
+      className="relative rounded-xl overflow-hidden bg-black h-full w-full cursor-pointer"
+      style={{ WebkitTapHighlightColor: 'transparent' }}
+      {...bind('browse')}
+      dir='rtl'
+    >
+      {/* Default face */}
+      <Layer visible={!isActive('browse')}>
+        <div className="flex items-center gap-[clamp(10px,3cqi,20px)]">
+          <IconCircle color="#fb923c">
+            <svg className="w-[55%] h-[55%]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+          </IconCircle>
+          <p className="text-[clamp(0.9rem,2.6cqi,1.4rem)] font-extrabold text-white">
+            تصفح تعريباتنا
+          </p>
+        </div>
+      </Layer>
+
+      {/* Hover face — 4 links in a row */}
+      <div className={`absolute inset-0 grid grid-cols-4 transition-all duration-[260ms] ease-in-out
+        ${isActive('browse')
+          ? 'opacity-100 scale-100 pointer-events-auto'
+          : 'opacity-0 scale-[0.94] pointer-events-none'
+        }`}
+      >
+        {LINKS.map((item, idx) => (
+          <Link
+            key={idx}
+            href={item.href}
+            className="flex flex-col items-center justify-center no-underline relative overflow-hidden
+              gap-[clamp(2px,0.8cqi,5px)] p-[clamp(4px,1.5cqi,10px)] transition-[background] duration-200"
+            style={{
+              borderRight: idx < 3 ? '1px solid rgba(255,255,255,0.07)' : 'none',
+              WebkitTapHighlightColor: 'transparent',
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.background = item.bg)}
+            onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+            onTouchStart={(e) => (e.currentTarget.style.background = item.bg)}
+            onTouchEnd={(e) => setTimeout(() => { e.currentTarget.style.background = 'transparent'; }, 300)}
+          >
+            {/* coloured top bar */}
+            <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: item.color }} />
+
+            {/* label */}
+            <div className="text-center leading-tight">
+              <p className="text-[clamp(0.5rem,1.1cqi,1rem)] text-gray-500">{item.sub}</p>
+              <p className="text-[clamp(0.55rem,1.4cqi,1rem)] font-extrabold text-white mt-0.5">{item.label}</p>
+            </div>
+          </Link>
+        ))}
       </div>
     </div>
   );
 }
 
+// ─── SupportCard ──────────────────────────────────────────────────────────────
 
+function SupportCard() {
+  const { bind, isActive } = useCardToggle();
 
-
-
-export default function Homepage() {
   return (
-    <>
-      <div className=" bg-white w-full  font-main" dir="rtl" lang="ar">
-        <Navbar />
-        <main className="flex flex-col flex-1 w-full">
-          <HeroSlider />
-          <PromoCards />
-        </main>
-      </div>
-              <Footer />
+    <div
+      className="relative rounded-xl overflow-hidden bg-black h-full w-full cursor-pointer"
+      style={{ WebkitTapHighlightColor: 'transparent' }}
+      {...bind('support')}
+    >
+      {/* Default face */}
+      <Layer visible={!isActive('support')}>
+        <div className="flex items-center gap-[clamp(10px,3cqi,20px)]">
+          <IconCircle color="#f472b6" alpha="0.55" bgAlpha="0.08">
+            <svg className="w-[55%] h-[55%]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </IconCircle>
+          <div className="text-right">
+            <p className="text-[clamp(0.9rem,2.6cqi,1.4rem)] font-extrabold text-white">
+              ادعم الفريق
+            </p>
+            <p className="text-[clamp(0.5rem,1.4cqi,0.75rem)] text-gray-500 mt-0.5 font-medium">
+              دعمك يساعدنا على الاستمرار
+            </p>
+          </div>
+        </div>
+      </Layer>
 
-    </>
+      {/* Hover face */}
+      <Layer visible={isActive('support')} style={{ background: 'linear-gradient(135deg,#1a0010,#000)' }}>
+        <div className="flex items-center gap-[clamp(12px,3cqi,22px)]">
+          {/* icon */}
+          <div
+            className="w-[clamp(32px,8cqi,46px)] aspect-square rounded-full shrink-0 flex items-center justify-center"
+            style={{
+              border: '2px solid rgba(236,72,153,0.45)',
+              background: 'rgba(236,72,153,0.1)',
+            }}
+          >
+            <svg className="w-1/2 h-1/2 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+
+          {/* buttons */}
+          <div className="flex gap-[clamp(6px,2cqi,12px)]">
+            <PayBtn href="https://ko-fi.com" bg="#ff5e5b">
+              <svg className="w-[1.1em] h-[1.1em] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.218-2.448-4.011-3.335-.791-.887-1.02-2.479-.166-3.641.853-1.162 2.653-1.183 3.911-.265l.358.304.358-.304c1.258-.918 3.059-.897 3.911.265.855 1.162.626 2.754-.932 3.267z" />
+              </svg>
+              Ko-fi
+            </PayBtn>
+            <PayBtn href="https://paypal.com" bg="#003087">
+              <svg className="w-[1.1em] h-[1.1em] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z" />
+              </svg>
+              PayPal
+            </PayBtn>
+          </div>
+        </div>
+      </Layer>
+    </div>
+  );
+}
+
+// ─── BentoCard ────────────────────────────────────────────────────────────────
+
+function BentoCard({ img, logo, title, date, className = '' }) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <div
+      className={`relative rounded-2xl overflow-hidden cursor-pointer ${className}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        // Card lifts on hover — everything driven by one state source
+        transform: hovered ? 'scale(1)' : 'scale(1)',
+        transition: 'transform 420ms cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 420ms ease',
+        boxShadow: hovered
+          ? '0 2px 4px rgba(0,0,0,0.12), 0 12px 40px rgba(0,0,0,0.35)'
+          : '0 1px 3px rgba(0,0,0,0.06)',
+        willChange: 'transform',
+      }}
+    >
+      <Link href="/Test3" className="block w-full h-full absolute inset-0">
+
+        {/* ── Background image — Ken Burns zoom, state-driven not CSS-hover ── */}
+        <img
+          src={img}
+          alt={title}
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{
+            transform: hovered ? 'scale(1.09)' : 'scale(1)',
+            transition: 'transform 700ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+          }}
+        />
+
+        {/* ── Gradient — always present, deepens on hover ── */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: hovered
+              ? 'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.1) 100%)'
+              : 'linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.08) 60%, transparent 100%)',
+            transition: 'background 400ms ease',
+          }}
+        />
+
+{/* ── Logo — spring bounce entrance from below ── */}
+<div
+  className="absolute inset-0 flex items-center justify-center"
+  style={{
+    opacity: hovered ? 1 : 0,
+    transform: hovered ? 'translateY(0) scale(1)' : 'translateY(10px) scale(0.88)',
+    transition: hovered
+      ? 'opacity 280ms ease, transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1)'
+      : 'opacity 200ms ease, transform 200ms ease',
+  }}
+>
+  <img
+    src={logo}
+    className="object-contain w-125"
+    alt="logo"
+    style={{
+      maxHeight: '55%',
+      height: 'auto',
+      filter: 'drop-shadow(0 6px 20px rgba(0,0,0,0.6))',
+    }}
+  />
+</div>
+
+        {/* ── Bottom text — slides up slightly + brightens ── */}
+        <div
+          className="absolute bottom-0 inset-x-0 p-4"
+          style={{
+            transform: hovered ? 'translateY(0)' : 'translateY(3px)',
+            transition: 'transform 360ms ease',
+          }}
+        >
+          <h3
+            className="text-white font-bold text-[16px] leading-snug"
+            dir="rtl"
+            style={{
+              opacity: hovered ? 1 : 0.88,
+              transition: 'opacity 300ms ease',
+            }}
+          >
+            {title}
+          </h3>
+          <p
+            className="text-[14px] font-semibold mt-0.5"
+            dir="rtl"
+            style={{
+              color: hovered ? 'rgba(255,255,255,0.72)' : 'rgba(255,255,255,0.44)',
+              transition: 'color 300ms ease',
+            }}
+          >
+            {date}
+          </p>
+        </div>
+
+        {/* ── Corner indicator — frosted glass arrow ── */}
+        <div
+          className="absolute top-3 left-3"
+          style={{
+            opacity: hovered ? 1 : 0,
+            transform: hovered ? 'translate(0,0)' : 'translate(-5px, 5px)',
+            transition: 'opacity 280ms ease 40ms, transform 320ms cubic-bezier(0.34,1.4,0.64,1) 40ms',
+          }}
+        >
+          <div
+            className="w-7 h-7 rounded-full flex items-center justify-center"
+            style={{
+              background: 'rgba(255,255,255,0.12)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255,255,255,0.2)',
+            }}
+          >
+            <svg
+              className="w-3.5 h-3.5 text-white"
+              viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth={2.5}
+              strokeLinecap="round" strokeLinejoin="round"
+            >
+              <path d="M7 17L17 7M17 7H7M17 7v10" />
+            </svg>
+          </div>
+        </div>
+
+      </Link>
+    </div>
   );
 }

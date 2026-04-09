@@ -11,20 +11,15 @@ import { motion, AnimatePresence } from "framer-motion";
 const GAME = {
   name: "Red Dead Redemption",
   nameAr: "ريد ديد ريدمبشن",
-  version: "النسخة العربية 1.0",
+  version: "1.0",
   year: "2010",
   platform: "PC",
   status: "مكتمل",
+      size: "2.4 GB",
+    team: "فريق آفاق التعريب",
   description:
     "تعريب كامل للعبة Red Dead Redemption، يشمل ترجمة جميع الحوارات والقوائم والنصوص داخل اللعبة إلى اللغة العربية الفصحى مع مراعاة السياق الثقافي.",
-  infoItems: [
-    { label: "المنصة", value: "PC" },
-    { label: "الإصدار", value: "1.0.3" },
-    { label: "الحجم", value: "2.4 GB" },
-    { label: "الحالة", value: "مكتمل" },
-    { label: "السنة", value: "2010" },
-    { label: "عمل عليه", value: "فريق آفاق التعريب" },
-  ],
+
   screenshots: [
     "https://8upload.com/image/68d4e7abe2997/wolf.jpg",
     "https://8upload.com/image/68d4fdd457a74/9679615-new-report-with-rockstar-games-shares.jpg",
@@ -35,10 +30,11 @@ const GAME = {
 
 
 export default function GamePage() {
-  const [expanded, setExpanded] = useState(false);
+const [expanded, setExpanded] = useState(false);
+const [isHovered, setIsHovered] = useState(false); // ✅ new
 
-  const ease = [0.4, 0, 0.2, 1];
-  const duration = 0.6;
+const ease = [0.4, 0, 0.2, 1];
+const duration = 0.6;
 
   return (
     <div className="font-main h-screen w-screen flex flex-col overflow-hidden bg-white text-black">
@@ -57,24 +53,24 @@ export default function GamePage() {
 
       <div className="flex gap-4 px-8 flex-1 min-h-0 overflow-hidden scrollbar-hide">
 
-{/* Gallery */}
-<motion.div
-  initial={{ flexGrow: 1, maxWidth: 2100, opacity: 1 }}  
-  animate={{
-    flexGrow: expanded ? 0 : 1,
-    maxWidth: expanded ? 0 : 2100,
-    opacity: expanded ? 0 : 1,
-  }}
-  transition={{ duration, ease }}
-  className="relative flex flex-col rounded-xl overflow-hidden grain min-w-0 bg-gray-50 border border-gray-300"
->
-  <GameGallery GAME={GAME} />
-</motion.div>
+        {/* Gallery */}
+        <motion.div
+          initial={{ flexGrow: 1, maxWidth: 2100, opacity: 1 }}
+          animate={{
+            flexGrow: expanded ? 0 : 1,
+            maxWidth: expanded ? 0 : 2100,
+            opacity: expanded ? 0 : 1,
+          }}
+          transition={{ duration, ease }}
+          className="relative flex flex-col rounded-xl overflow-hidden grain min-w-0 bg-gray-50 border border-gray-300"
+        >
+          <GameGallery GAME={GAME} />
+        </motion.div>
 
 {/* Info panel */}
 <motion.div
   dir="rtl"
-  initial={{ minWidth: 340, maxWidth: 340, flexGrow: 0 }}  
+  initial={{ minWidth: 340, maxWidth: 340, flexGrow: 0 }}
   animate={{
     flexGrow: expanded ? 1 : 0,
     minWidth: expanded ? 0 : 340,
@@ -82,103 +78,110 @@ export default function GamePage() {
   }}
   transition={{ duration, ease }}
   className="relative flex flex-col rounded-xl overflow-hidden grain bg-gray-50 border border-gray-300"
-  onMouseEnter={() => setExpanded(true)}
-  onMouseLeave={() => setExpanded(false)}
+  onMouseEnter={() => setIsHovered(true)}   // ✅ track hover
+  onMouseLeave={() => setIsHovered(false)}
 >
 
-          {/* Header - always visible */}
-          <div className="px-3 py-3 shrink-0 text-center">
-            <span className="tracking-[0.2em] text-xl text-gray-700">
-              معلومات المشروع
-            </span>
-          </div>
+  {/* Header */}
+  <div className="px-3 py-3 shrink-0 text-center">
+    <span className="tracking-[0.2em] text-xl text-gray-700">
+      معلومات المشروع
+    </span>
+  </div>
 
-          {/* Scrollable body - scrollbar hidden */}
-          <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4 scrollbar-hide">
-            <p className="text-base leading-relaxed text-gray-700">
-              {GAME.description}
-            </p>
+  {/* Scrollable body */}
+  <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4 scrollbar-hide">
 
-<motion.div
-  initial={{ opacity: 0, y: 10 }}  
-  animate={{ opacity: expanded ? 1 : 0, y: expanded ? 0 : 10 }}
-  transition={{ delay: expanded ? 0.2 : 0, duration: 0.25 }}
-  className="border-t border-gray-200 pt-4 flex flex-col gap-3"
->
-              <p className="text-lg font-semibold leading-loose pr-8 pl-8 pt-4 pb-4">
-                بدأت أسطورة «فرانكنشتاين» منذ أكثر من قرنين برواية ماري شيلي، حيث قدّمت قصة عن الخوف من العبث بالحياة والتحدي الأخلاقي للمسؤولية البشرية، مع وحش يمثّل «الآخر»، مختلف عن المجتمع، ومحاط بالرفض والوحدة. 
+    {/* ✅ Description fades out when expanded */}
+    <AnimatePresence initial={false}>
+      {!expanded && (
+        <motion.p
+          key="description"
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.3, ease }}
+          className="text-base leading-relaxed text-gray-700 overflow-hidden"
+        >
+          {GAME.description}
+        </motion.p>
+      )}
+    </AnimatePresence>
 
-ظهرت بعدها مئات الأعمال المبنيّة والمقتبسة من «فرانكنشتاين»، منها ما وسّع العالم وأضاف شخصيات مثل «عروس فرانكنشتاين» امتدادًا لهذه الفكرة، حيث تجسّد مأساة إضافية، وصراعًا بين الطموح والنتائج غير المتوقعة، مثل رفضها للوحش في فِلم «Bride of Frankenstein» الصادر عام 1935. لكن غالبًا ما كان حضورها محدودًا، أو عنصرًا ثانويًّا، لكن قوّة هذه الرمزية جعلت صانعي الأفلام يعودون إليها، مع كل جيل يقدّم تفسيره المميّز لمخاوفه وأسئلته الأخلاقية. مثل ما حدث في «Frankenstein Created Woman» الصادر عام 1967، الذي أُعيد فيه إحياء امرأة بروح رجل آخر. 
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: expanded ? 1 : 0, y: expanded ? 0 : 10 }}
+      transition={{ delay: expanded ? 0.2 : 0, duration: 0.25 }}
+      className="border-t border-gray-200 pt-4 flex flex-col gap-3"
+    >
+      {/* ...your long Arabic review text... */}
+    </motion.div>
+  </div>
 
-الفكرة مقابل التنفيذ
+  {/* ✅ Bottom button — only visible on hover OR when expanded */}
+  <AnimatePresence>
+    {(isHovered || expanded) && (
+      <motion.div
+        key="btn-footer"
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 8 }}
+        transition={{ duration: 0.2, ease }}
+        className="relative shrink-0"
+      >
+        {/* Gradient fade above button */}
+        <div className="absolute -top-10 left-0 right-0 h-10 bg-gradient-to-t from-gray-50 to-transparent pointer-events-none" />
 
-ينطلق فِلم «!The Bride» من الفكرة نفسها، لكنّه أشبه بالرد على التهميش المستمر للعروس في الأعمال السابقة، وكان مركز قصته هي «إيدا بولينسكي» التي تعود من الموت لتصبح زوجة «فرانكنشتاين». «إيدا» جميلة المظهر لكنها فارغة من الداخل، وتحاول فهم نفسها والعالم من حولها، وتعيش صراعها بين ما تريده من حرية واستقلال، وتواجه مواقف تجعلها تتساءل عن هويتها وما يعنيه أن تكون «إنسانًا».
+        <div className="px-4 pb-4 pt-2 flex justify-center">
+          <motion.button
+            onClick={() => setExpanded((prev) => !prev)}
+            className="relative flex items-center gap-2.5 px-5 py-2 rounded-full border border-gray-300 overflow-hidden cursor-pointer select-none"
+            whileHover={{ scale: 1.05, borderColor: "#000" }}
+            whileTap={{ scale: 0.92 }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
+          >
+            {/* Sliding black fill */}
+            <motion.span
+  className="absolute inset-0 bg-black rounded-full"
+  initial={{ scaleX: 1 }}
+  animate={{ scaleX: expanded ? 0 : 1 }}
+  style={{ originX: expanded ? "left" : "right" }}
+  transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+            />
 
-وشعرت أن هذا المفهوم يحمل إمكانية كبيرة، لكنه تبخّر أمام تنفيذ متشتت يفقد اتجاهه سريعًا. إذ يتنقل الفِلم بين نبرات متعددة دون أن يلتزم بأيٍّ منها أو يمنحها وقتًا كافيًا للتطور؛ يبدأ بنبرة مأساويّة تحاول بناء ثِقَل نفسي، ثم يكسرها بكوميديا، وأحيانًا يتوقف ليقدم خطابات مباشرة عن الهوية. المشكلة ليست في كثرة الأفكار، بل في غياب اختيار نبرة يلتزم بها الفِلم.
+            {/* Swapping label */}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={expanded ? "less" : "more"}
+                initial={{ opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -5 }}
+                transition={{ duration: 0.15 }}
+                className="relative z-10 text-xs tracking-widest font-semibold uppercase"
+                style={{ color: expanded ? "#000" : "#fff" }}
+              >
+                {expanded ? "عرض أقل" : "عرض المزيد"}
+              </motion.span>
+            </AnimatePresence>
 
-والحوارات مثيرة للاشمئزاز! ومهما تميّزت الأداءات التمثيلية وتصاميم الشخصيات، يُضعفها تناقضها مع التشتت السردي. ويضيف الفِلم مشاهد لأحلام أو تصويرًا للاوعي شخصية «إيدا»، تظهر فيها الكاتبة ماري شيلي، التي كان من الممكن أن تعزز الجو النفسي للفِلم مثل ما هو الحال في بداية فِلم «Bride of Frankenstein». لكنها هنا مجرّد فواصل بصرية جميلة فقط، تقطع الإيقاع بدل أن تعمّقه، ما جعلني أتساءل عن مدى فهم الفِلم لماهية الأسطورة التي أراد إعادة تقديمها. لذلك كانت التجربة مُحرجة بصراحة.
+            {/* Rotating arrow */}
+            <motion.span
+              className="relative z-10 text-xs leading-none"
+              animate={{
+                rotate: expanded ? 180 : 0,
+                color: expanded ? "#000" : "#fff",
+              }}
+              transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+            >
+              ↑
+            </motion.span>
+          </motion.button>
+        </div>
+      </motion.div>
+    )}
+  </AnimatePresence>
 
-مضيعة وقت
-
-الشيء الوحيد الجدير بالملاحظة هو الجرأة البصرية، لكنها تتلاشى أمام مشاهد بحوارات وعظية، أو انفعالات جسدية مبالغ فيها، أو كوميديا باهتة تعيد شعور الإحراج. وأداء باكلي كان الأسوأ في مسيرتها، لكن حتى الدور نفسه كان محاطًا بسيناريو ضعيف. 
-
-بالنسبة إليّ الفِلم مضيعة وقت، وبمثابة تفسير يتبنّى منظور «مُراهِق» لفكرة كلاسيكية تستحق أكثر من ذلك. حتى لحظات النجاح الجزئية ضاعت وسط التناقضات، ولم تستطِع المخرجة ماقي قيلنهال تحويل الرؤية المثيرة للاهتمام إلى تجربة متماسكة.
-                              بدأت أسطورة «فرانكنشتاين» منذ أكثر من قرنين برواية ماري شيلي، حيث قدّمت قصة عن الخوف من العبث بالحياة والتحدي الأخلاقي للمسؤولية البشرية، مع وحش يمثّل «الآخر»، مختلف عن المجتمع، ومحاط بالرفض والوحدة. 
-
-ظهرت بعدها مئات الأعمال المبنيّة والمقتبسة من «فرانكنشتاين»، منها ما وسّع العالم وأضاف شخصيات مثل «عروس فرانكنشتاين» امتدادًا لهذه الفكرة، حيث تجسّد مأساة إضافية، وصراعًا بين الطموح والنتائج غير المتوقعة، مثل رفضها للوحش في فِلم «Bride of Frankenstein» الصادر عام 1935. لكن غالبًا ما كان حضورها محدودًا، أو عنصرًا ثانويًّا، لكن قوّة هذه الرمزية جعلت صانعي الأفلام يعودون إليها، مع كل جيل يقدّم تفسيره المميّز لمخاوفه وأسئلته الأخلاقية. مثل ما حدث في «Frankenstein Created Woman» الصادر عام 1967، الذي أُعيد فيه إحياء امرأة بروح رجل آخر. 
-
-الفكرة مقابل التنفيذ
-
-ينطلق فِلم «!The Bride» من الفكرة نفسها، لكنّه أشبه بالرد على التهميش المستمر للعروس في الأعمال السابقة، وكان مركز قصته هي «إيدا بولينسكي» التي تعود من الموت لتصبح زوجة «فرانكنشتاين». «إيدا» جميلة المظهر لكنها فارغة من الداخل، وتحاول فهم نفسها والعالم من حولها، وتعيش صراعها بين ما تريده من حرية واستقلال، وتواجه مواقف تجعلها تتساءل عن هويتها وما يعنيه أن تكون «إنسانًا».
-
-وشعرت أن هذا المفهوم يحمل إمكانية كبيرة، لكنه تبخّر أمام تنفيذ متشتت يفقد اتجاهه سريعًا. إذ يتنقل الفِلم بين نبرات متعددة دون أن يلتزم بأيٍّ منها أو يمنحها وقتًا كافيًا للتطور؛ يبدأ بنبرة مأساويّة تحاول بناء ثِقَل نفسي، ثم يكسرها بكوميديا، وأحيانًا يتوقف ليقدم خطابات مباشرة عن الهوية. المشكلة ليست في كثرة الأفكار، بل في غياب اختيار نبرة يلتزم بها الفِلم.
-
-والحوارات مثيرة للاشمئزاز! ومهما تميّزت الأداءات التمثيلية وتصاميم الشخصيات، يُضعفها تناقضها مع التشتت السردي. ويضيف الفِلم مشاهد لأحلام أو تصويرًا للاوعي شخصية «إيدا»، تظهر فيها الكاتبة ماري شيلي، التي كان من الممكن أن تعزز الجو النفسي للفِلم مثل ما هو الحال في بداية فِلم «Bride of Frankenstein». لكنها هنا مجرّد فواصل بصرية جميلة فقط، تقطع الإيقاع بدل أن تعمّقه، ما جعلني أتساءل عن مدى فهم الفِلم لماهية الأسطورة التي أراد إعادة تقديمها. لذلك كانت التجربة مُحرجة بصراحة.
-
-مضيعة وقت
-
-الشيء الوحيد الجدير بالملاحظة هو الجرأة البصرية، لكنها تتلاشى أمام مشاهد بحوارات وعظية، أو انفعالات جسدية مبالغ فيها، أو كوميديا باهتة تعيد شعور الإحراج. وأداء باكلي كان الأسوأ في مسيرتها، لكن حتى الدور نفسه كان محاطًا بسيناريو ضعيف. 
-
-بالنسبة إليّ الفِلم مضيعة وقت، وبمثابة تفسير يتبنّى منظور «مُراهِق» لفكرة كلاسيكية تستحق أكثر من ذلك. حتى لحظات النجاح الجزئية ضاعت وسط التناقضات، ولم تستطِع المخرجة ماقي قيلنهال تحويل الرؤية المثيرة للاهتمام إلى تجربة متماسكة.
-                              بدأت أسطورة «فرانكنشتاين» منذ أكثر من قرنين برواية ماري شيلي، حيث قدّمت قصة عن الخوف من العبث بالحياة والتحدي الأخلاقي للمسؤولية البشرية، مع وحش يمثّل «الآخر»، مختلف عن المجتمع، ومحاط بالرفض والوحدة. 
-
-ظهرت بعدها مئات الأعمال المبنيّة والمقتبسة من «فرانكنشتاين»، منها ما وسّع العالم وأضاف شخصيات مثل «عروس فرانكنشتاين» امتدادًا لهذه الفكرة، حيث تجسّد مأساة إضافية، وصراعًا بين الطموح والنتائج غير المتوقعة، مثل رفضها للوحش في فِلم «Bride of Frankenstein» الصادر عام 1935. لكن غالبًا ما كان حضورها محدودًا، أو عنصرًا ثانويًّا، لكن قوّة هذه الرمزية جعلت صانعي الأفلام يعودون إليها، مع كل جيل يقدّم تفسيره المميّز لمخاوفه وأسئلته الأخلاقية. مثل ما حدث في «Frankenstein Created Woman» الصادر عام 1967، الذي أُعيد فيه إحياء امرأة بروح رجل آخر. 
-
-الفكرة مقابل التنفيذ
-
-ينطلق فِلم «!The Bride» من الفكرة نفسها، لكنّه أشبه بالرد على التهميش المستمر للعروس في الأعمال السابقة، وكان مركز قصته هي «إيدا بولينسكي» التي تعود من الموت لتصبح زوجة «فرانكنشتاين». «إيدا» جميلة المظهر لكنها فارغة من الداخل، وتحاول فهم نفسها والعالم من حولها، وتعيش صراعها بين ما تريده من حرية واستقلال، وتواجه مواقف تجعلها تتساءل عن هويتها وما يعنيه أن تكون «إنسانًا».
-
-وشعرت أن هذا المفهوم يحمل إمكانية كبيرة، لكنه تبخّر أمام تنفيذ متشتت يفقد اتجاهه سريعًا. إذ يتنقل الفِلم بين نبرات متعددة دون أن يلتزم بأيٍّ منها أو يمنحها وقتًا كافيًا للتطور؛ يبدأ بنبرة مأساويّة تحاول بناء ثِقَل نفسي، ثم يكسرها بكوميديا، وأحيانًا يتوقف ليقدم خطابات مباشرة عن الهوية. المشكلة ليست في كثرة الأفكار، بل في غياب اختيار نبرة يلتزم بها الفِلم.
-
-والحوارات مثيرة للاشمئزاز! ومهما تميّزت الأداءات التمثيلية وتصاميم الشخصيات، يُضعفها تناقضها مع التشتت السردي. ويضيف الفِلم مشاهد لأحلام أو تصويرًا للاوعي شخصية «إيدا»، تظهر فيها الكاتبة ماري شيلي، التي كان من الممكن أن تعزز الجو النفسي للفِلم مثل ما هو الحال في بداية فِلم «Bride of Frankenstein». لكنها هنا مجرّد فواصل بصرية جميلة فقط، تقطع الإيقاع بدل أن تعمّقه، ما جعلني أتساءل عن مدى فهم الفِلم لماهية الأسطورة التي أراد إعادة تقديمها. لذلك كانت التجربة مُحرجة بصراحة.
-
-مضيعة وقت
-
-الشيء الوحيد الجدير بالملاحظة هو الجرأة البصرية، لكنها تتلاشى أمام مشاهد بحوارات وعظية، أو انفعالات جسدية مبالغ فيها، أو كوميديا باهتة تعيد شعور الإحراج. وأداء باكلي كان الأسوأ في مسيرتها، لكن حتى الدور نفسه كان محاطًا بسيناريو ضعيف. 
-
-بالنسبة إليّ الفِلم مضيعة وقت، وبمثابة تفسير يتبنّى منظور «مُراهِق» لفكرة كلاسيكية تستحق أكثر من ذلك. حتى لحظات النجاح الجزئية ضاعت وسط التناقضات، ولم تستطِع المخرجة ماقي قيلنهال تحويل الرؤية المثيرة للاهتمام إلى تجربة متماسكة.
-                              بدأت أسطورة «فرانكنشتاين» منذ أكثر من قرنين برواية ماري شيلي، حيث قدّمت قصة عن الخوف من العبث بالحياة والتحدي الأخلاقي للمسؤولية البشرية، مع وحش يمثّل «الآخر»، مختلف عن المجتمع، ومحاط بالرفض والوحدة. 
-
-ظهرت بعدها مئات الأعمال المبنيّة والمقتبسة من «فرانكنشتاين»، منها ما وسّع العالم وأضاف شخصيات مثل «عروس فرانكنشتاين» امتدادًا لهذه الفكرة، حيث تجسّد مأساة إضافية، وصراعًا بين الطموح والنتائج غير المتوقعة، مثل رفضها للوحش في فِلم «Bride of Frankenstein» الصادر عام 1935. لكن غالبًا ما كان حضورها محدودًا، أو عنصرًا ثانويًّا، لكن قوّة هذه الرمزية جعلت صانعي الأفلام يعودون إليها، مع كل جيل يقدّم تفسيره المميّز لمخاوفه وأسئلته الأخلاقية. مثل ما حدث في «Frankenstein Created Woman» الصادر عام 1967، الذي أُعيد فيه إحياء امرأة بروح رجل آخر. 
-
-الفكرة مقابل التنفيذ
-
-ينطلق فِلم «!The Bride» من الفكرة نفسها، لكنّه أشبه بالرد على التهميش المستمر للعروس في الأعمال السابقة، وكان مركز قصته هي «إيدا بولينسكي» التي تعود من الموت لتصبح زوجة «فرانكنشتاين». «إيدا» جميلة المظهر لكنها فارغة من الداخل، وتحاول فهم نفسها والعالم من حولها، وتعيش صراعها بين ما تريده من حرية واستقلال، وتواجه مواقف تجعلها تتساءل عن هويتها وما يعنيه أن تكون «إنسانًا».
-
-وشعرت أن هذا المفهوم يحمل إمكانية كبيرة، لكنه تبخّر أمام تنفيذ متشتت يفقد اتجاهه سريعًا. إذ يتنقل الفِلم بين نبرات متعددة دون أن يلتزم بأيٍّ منها أو يمنحها وقتًا كافيًا للتطور؛ يبدأ بنبرة مأساويّة تحاول بناء ثِقَل نفسي، ثم يكسرها بكوميديا، وأحيانًا يتوقف ليقدم خطابات مباشرة عن الهوية. المشكلة ليست في كثرة الأفكار، بل في غياب اختيار نبرة يلتزم بها الفِلم.
-
-والحوارات مثيرة للاشمئزاز! ومهما تميّزت الأداءات التمثيلية وتصاميم الشخصيات، يُضعفها تناقضها مع التشتت السردي. ويضيف الفِلم مشاهد لأحلام أو تصويرًا للاوعي شخصية «إيدا»، تظهر فيها الكاتبة ماري شيلي، التي كان من الممكن أن تعزز الجو النفسي للفِلم مثل ما هو الحال في بداية فِلم «Bride of Frankenstein». لكنها هنا مجرّد فواصل بصرية جميلة فقط، تقطع الإيقاع بدل أن تعمّقه، ما جعلني أتساءل عن مدى فهم الفِلم لماهية الأسطورة التي أراد إعادة تقديمها. لذلك كانت التجربة مُحرجة بصراحة.
-
-مضيعة وقت
-
-الشيء الوحيد الجدير بالملاحظة هو الجرأة البصرية، لكنها تتلاشى أمام مشاهد بحوارات وعظية، أو انفعالات جسدية مبالغ فيها، أو كوميديا باهتة تعيد شعور الإحراج. وأداء باكلي كان الأسوأ في مسيرتها، لكن حتى الدور نفسه كان محاطًا بسيناريو ضعيف. 
-
-بالنسبة إليّ الفِلم مضيعة وقت، وبمثابة تفسير يتبنّى منظور «مُراهِق» لفكرة كلاسيكية تستحق أكثر من ذلك. حتى لحظات النجاح الجزئية ضاعت وسط التناقضات، ولم تستطِع المخرجة ماقي قيلنهال تحويل الرؤية المثيرة للاهتمام إلى تجربة متماسكة.
-              
-              </p>
-            </motion.div>
-          </div>
-        </motion.div>
+</motion.div>
 
       </div>
 
@@ -192,16 +195,30 @@ export default function GamePage() {
 
           <div className="flex-1 overflow-y-auto px-6 py-3 flex flex-col justify-center" dir="rtl">
             <div className="grid grid-cols-3 gap-x-8 gap-y-4">
-              {GAME.infoItems.map(({ label, value }) => (
-                <div key={label} className="flex flex-col gap-1.5">
-                  <span className="text-xs uppercase tracking-widest text-gray-600">
-                    {label}
-                  </span>
-                  <span className="text-sm font-bold text-black">
-                    {value}
-                  </span>
-                </div>
-              ))}
+              <div className="flex flex-col gap-1.5">
+    <span className="text-xs uppercase tracking-widest text-gray-600">المنصة</span>
+    <span className="text-sm font-bold text-black">{GAME.platform}</span>
+  </div>
+  <div className="flex flex-col gap-1.5">
+    <span className="text-xs uppercase tracking-widest text-gray-600">الإصدار</span>
+    <span className="text-sm font-bold text-black">{GAME.version}</span>
+  </div>
+  <div className="flex flex-col gap-1.5">
+    <span className="text-xs uppercase tracking-widest text-gray-600">الحجم</span>
+    <span className="text-sm font-bold text-black">{GAME.size}</span>
+  </div>
+  <div className="flex flex-col gap-1.5">
+    <span className="text-xs uppercase tracking-widest text-gray-600">الحالة</span>
+    <span className="text-sm font-bold text-black">{GAME.status}</span>
+  </div>
+  <div className="flex flex-col gap-1.5">
+    <span className="text-xs uppercase tracking-widest text-gray-600">السنة</span>
+    <span className="text-sm font-bold text-black">{GAME.year}</span>
+  </div>
+  <div className="flex flex-col gap-1.5">
+    <span className="text-xs uppercase tracking-widest text-gray-600">عمل عليه</span>
+    <span className="text-sm font-bold text-black">{GAME.team}</span>
+  </div>
             </div>
           </div>
         </div>

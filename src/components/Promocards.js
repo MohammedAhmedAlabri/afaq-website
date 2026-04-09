@@ -160,7 +160,63 @@ export default function PromoCards() {
     return (
         <Section id="cards-featured" background="transparent" padding="sm" containerSize="full">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {/* ════ Card 2 – Team / Contact ════ */}
+                <div
+                    className="relative rounded-xl overflow-hidden bg-black"
+                    style={{ aspectRatio: '16/9', cursor: 'pointer', WebkitTapHighlightColor: 'transparent' }}
+                    {...bind('team')}
+                >
+                    {/* Default face */}
+                    <Layer visible={!isActive('team')}>
+                        <div style={{ position: 'relative', width: 'clamp(44px, 12cqi, 64px)', aspectRatio: '1', flexShrink: 0 }}>
+                            <Image src={Logo} alt="Logo" fill className="object-contain" />
+                        </div>
+                        <div style={{ textAlign: 'center' }}>
+                            <div style={{ fontSize: 'clamp(0.9rem, 2.6cqi, 1.3rem)', fontWeight: 800, color: '#fff' }}>فريق آفاق التعريب</div>
+                            <div style={{ fontSize: 'clamp(0.5rem, 1.4cqi, 0.75rem)', color: '#6b7280', marginTop: '4px', fontWeight: 500 }}>حيث تتحدث الألعاب لغتك</div>
+                        </div>
+                    </Layer>
 
+                    {/* Hover face */}
+                    <Layer visible={isActive('team')} style={{ background: 'linear-gradient(135deg,#0f0f1a,#000)' }}>
+                        <div style={{
+                            width: 'clamp(36px, 10cqi, 52px)', aspectRatio: '1', borderRadius: '50%', flexShrink: 0,
+                            border: '2px solid rgba(99,102,241,0.45)', background: 'rgba(99,102,241,0.1)',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#818cf8',
+                        }}>
+                            <svg style={{ width: '50%', height: '50%' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                            </svg>
+                        </div>
+
+                        <div style={{ textAlign: 'center' }}>
+                            <div style={{ fontSize: 'clamp(0.9rem, 2.6cqi, 1.3rem)', fontWeight: 800, color: '#fff' }}>تواصل معنا</div>
+                            <div style={{ fontSize: 'clamp(0.5rem, 1.3cqi, 0.7rem)', color: '#6b7280', marginTop: '4px' }}>نحن هنا للإجابة على استفساراتك</div>
+                        </div>
+
+                        {/* Social icons */}
+                        <div style={{ display: 'flex', gap: 'clamp(6px, 2cqi, 12px)' }}>
+                            {SOCIALS.map(s => (
+                                <a
+                                    key={s.label} href={s.href} aria-label={s.label}
+                                    style={{
+                                        width: 'clamp(32px, 9cqi, 44px)', aspectRatio: '1', borderRadius: '50%',
+                                        border: `1.5px solid ${s.color}55`, background: `${s.color}18`,
+                                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                        color: s.color, flexShrink: 0, textDecoration: 'none',
+                                        transition: 'transform .15s', WebkitTapHighlightColor: 'transparent',
+                                    }}
+                                    onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.12)'}
+                                    onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+                                    onTouchStart={e => e.currentTarget.style.transform = 'scale(1.1)'}
+                                    onTouchEnd={e => setTimeout(() => { e.currentTarget.style.transform = 'scale(1)'; }, 250)}
+                                >
+                                    {s.icon}
+                                </a>
+                            ))}
+                        </div>
+                    </Layer>
+                </div>
                 {/* ════ Card 1 – Browse Translations ════ */}
                 <div
                     className="relative rounded-xl overflow-hidden bg-black"
@@ -235,63 +291,7 @@ export default function PromoCards() {
                 </div>
 
 
-                {/* ════ Card 2 – Team / Contact ════ */}
-                <div
-                    className="relative rounded-xl overflow-hidden bg-black"
-                    style={{ aspectRatio: '16/9', cursor: 'pointer', WebkitTapHighlightColor: 'transparent' }}
-                    {...bind('team')}
-                >
-                    {/* Default face */}
-                    <Layer visible={!isActive('team')}>
-                        <div style={{ position: 'relative', width: 'clamp(44px, 12cqi, 64px)', aspectRatio: '1', flexShrink: 0 }}>
-                            <Image src={Logo} alt="Logo" fill className="object-contain" />
-                        </div>
-                        <div style={{ textAlign: 'center' }}>
-                            <div style={{ fontSize: 'clamp(0.9rem, 2.6cqi, 1.3rem)', fontWeight: 800, color: '#fff' }}>فريق آفاق التعريب</div>
-                            <div style={{ fontSize: 'clamp(0.5rem, 1.4cqi, 0.75rem)', color: '#6b7280', marginTop: '4px', fontWeight: 500 }}>حيث تتحدث الألعاب لغتك</div>
-                        </div>
-                    </Layer>
 
-                    {/* Hover face */}
-                    <Layer visible={isActive('team')} style={{ background: 'linear-gradient(135deg,#0f0f1a,#000)' }}>
-                        <div style={{
-                            width: 'clamp(36px, 10cqi, 52px)', aspectRatio: '1', borderRadius: '50%', flexShrink: 0,
-                            border: '2px solid rgba(99,102,241,0.45)', background: 'rgba(99,102,241,0.1)',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#818cf8',
-                        }}>
-                            <svg style={{ width: '50%', height: '50%' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
-                            </svg>
-                        </div>
-
-                        <div style={{ textAlign: 'center' }}>
-                            <div style={{ fontSize: 'clamp(0.9rem, 2.6cqi, 1.3rem)', fontWeight: 800, color: '#fff' }}>تواصل معنا</div>
-                            <div style={{ fontSize: 'clamp(0.5rem, 1.3cqi, 0.7rem)', color: '#6b7280', marginTop: '4px' }}>نحن هنا للإجابة على استفساراتك</div>
-                        </div>
-
-                        {/* Social icons */}
-                        <div style={{ display: 'flex', gap: 'clamp(6px, 2cqi, 12px)' }}>
-                            {SOCIALS.map(s => (
-                                <a
-                                    key={s.label} href={s.href} aria-label={s.label}
-                                    style={{
-                                        width: 'clamp(32px, 9cqi, 44px)', aspectRatio: '1', borderRadius: '50%',
-                                        border: `1.5px solid ${s.color}55`, background: `${s.color}18`,
-                                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                        color: s.color, flexShrink: 0, textDecoration: 'none',
-                                        transition: 'transform .15s', WebkitTapHighlightColor: 'transparent',
-                                    }}
-                                    onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.12)'}
-                                    onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
-                                    onTouchStart={e => e.currentTarget.style.transform = 'scale(1.1)'}
-                                    onTouchEnd={e => setTimeout(() => { e.currentTarget.style.transform = 'scale(1)'; }, 250)}
-                                >
-                                    {s.icon}
-                                </a>
-                            ))}
-                        </div>
-                    </Layer>
-                </div>
 
 
                 {/* ════ Card 3 – Support ════ */}
