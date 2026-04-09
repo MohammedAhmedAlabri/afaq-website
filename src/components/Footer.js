@@ -14,7 +14,7 @@ export default function Footer() {
     </div>
   );
   return (
-    <footer className="bg-black  pt-5 pb-4 w-full mt-auto"  dir="rtl">
+    <footer className="bg-black  pt-4 pb-6 w-full mt-auto"  dir="rtl">
       <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="hidden sm:flex items-center justify-between flex-wrap gap-3"><SocialRow /><LinkRow cls="justify-end" /></div>
         <div className="sm:hidden space-y-4"><div className="flex justify-center"><SocialRow /></div><LinkRow cls="justify-center" /></div>
