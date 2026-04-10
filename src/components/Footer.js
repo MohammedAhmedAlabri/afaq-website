@@ -37,7 +37,7 @@ export default function Footer() {
   return (
     <footer
       dir="rtl"
-      className="mt-auto bg-[#1B3C53]"
+      className="mt-auto bg-[#234C6A]"
     >
       <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-10">
         {/* Single compact row */}

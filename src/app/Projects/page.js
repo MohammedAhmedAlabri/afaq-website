@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSearchParams } from 'next/navigation';
 import { createClient } from '@/utils/Superbase/client';
-
+import Image from "next/image";
 // ─── Palette ─────────────────────────────────────────────────────────────────
 const C = {
   bg:     '#1B3C53',
@@ -15,7 +15,7 @@ const C = {
   sand:   '#D2C1B6',
 };
 
-const FILTERS = ["All", "هاوي", "كلاسيكي", "رسمي"];
+const FILTERS = ["الكل", "هاوي", "كلاسيكي", "رسمي"];
 const ITEMS_PER_PAGE = 12;
 
 // ─── Variants ─────────────────────────────────────────────────────────────────
@@ -113,11 +113,11 @@ function GamesPageContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const searchParams = useSearchParams();
-  const [activeFilter, setActiveFilter] = useState("All");
+  const [activeFilter, setActiveFilter] = useState("الكل");
   const [page, setPage] = useState(1);
   const shouldReduceMotion = useReducedMotion();
 
-  // ── Fetch from Supabase ──
+// ── Fetch from Supabase ──
 useEffect(() => {
   const fetchProjects = async () => {
     setLoading(true);
@@ -125,9 +125,9 @@ useEffect(() => {
 
     const { data, error, status, statusText } = await supabase
       .from("Projects")
-      .select("*");
+      .select("*")
+      .order('ReleaseDate', { ascending: false }); // ← add this line
 
-    // Log everything to the browser console
     console.log("data:",       data);
     console.log("error:",      error);
     console.log("status:",     status);
@@ -157,7 +157,7 @@ useEffect(() => {
     const matchesSearch =
       game.ArName?.toLowerCase().includes(search.toLowerCase()) ||
       game.EnName?.toLowerCase().includes(search.toLowerCase());
-    const matchesFilter = activeFilter === "All" || game.Genre === activeFilter;
+    const matchesFilter = activeFilter === "الكل" || game.Genre === activeFilter;
     return matchesSearch && matchesFilter;
   });
 
@@ -408,9 +408,9 @@ function GameCard({ game }) {
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
     >
-      <Link href="/Test3" className="absolute inset-0"> {/* ← inset-0 so Link fills the square */}
-        {/* Background Image */}
-        <img
+<Link href={`/Projects/${game.id}`} className="absolute inset-0">        <Image
+          width={500}
+          height={500}
           src={game.Cardbackground}
           alt={game.EnName}
           className="absolute inset-0 w-full h-full object-cover grayscale-[0.4] group-hover:grayscale-0 transition-all duration-700" // ← h-full instead of h-fit
