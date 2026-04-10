@@ -166,17 +166,16 @@ useEffect(() => {
                 variants={itemVariants}
                 className="flex flex-col md:flex-row md:flex-nowrap gap-4 px-4 md:px-8 flex-1 min-h-0"
               >
-                {/* Gallery — flex-1 min-h-0 so h-full propagates into GameGallery */}
-<motion.div
-  initial={{ flexGrow: 1, maxWidth: 2100, opacity: 1 }}
-  animate={{
-    flexGrow: (!isMobile && expanded) ? 0 : 1,
-    maxWidth: (!isMobile && expanded) ? 0 : "100%",
+                {/* Gallery */}
+                <motion.div
+                  initial={{ flexGrow: 1, maxWidth: 2100, opacity: 1 }}
+                  animate={{
+                    flexGrow: (!isMobile && expanded) ? 0 : 1,
+                    maxWidth: (!isMobile && expanded) ? 0 : "100%",
     opacity:  (!isMobile && expanded) ? 0 : 1,
   }}
   transition={{ duration, ease }}
   className="relative flex flex-col rounded-xl overflow-hidden grain min-w-0 min-h-0 h-full w-full"
-  style={{ background: C.card, border: `1px solid ${C.border}50` }}
 >
   <GameGallery GAME={GAME} />
 </motion.div>
@@ -239,7 +238,7 @@ animate={{
                           style={{ borderTop: `1px solid ${C.border}40` }}
                         >
                           {GAME.article
-                            ? <p className="text-sm md:text-base leading-loose whitespace-pre-wrap text-white/80">{GAME.article}</p>
+                            ? <p className="text-sm md:text-base leading-loose whitespace-pre-wrap text-white/80">{GAME.article} </p>
                             : <p className="text-sm text-white/40 text-center pt-4">لا يوجد مقال لهذا المشروع</p>
                           }
                         </motion.div>

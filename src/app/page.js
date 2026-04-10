@@ -6,15 +6,15 @@ import Footer from '@/components/Footer';
 import Logo from '../../public/pics/logo.png';
 import Image from 'next/image';
 
-// ─── Palette ────────────────────────────────────────────────────────────────────
+// ─── Palette ──────────────────────────────────────────────────────────────────
 const C = {
-  bg:     '#1B3C53',   // page background & deepest surfaces
-  card:   '#234C6A',   // elevated card / panel fill
-  border: '#456882',   // borders, dividers, muted UI
-  sand:   '#D2C1B6',   // primary text & warm highlights
+  bg:     '#1B3C53',
+  card:   '#234C6A',
+  border: '#456882',
+  sand:   '#D2C1B6',
 };
 
-// ─── Page-level variants ────────────────────────────────────────────────────────
+// ─── Page-level variants ──────────────────────────────────────────────────────
 const pageVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
@@ -29,26 +29,31 @@ const sectionVariant = {
   },
 };
 
-// ─── Homepage ───────────────────────────────────────────────────────────────────
+// ─── Homepage ──────────────────────────────────────────────────────────────────
 export default function Homepage() {
   return (
     <div
-      className="w-full font-main h-screen flex flex-col overflow-hidden"
+      className="w-full font-main min-h-screen lg:h-screen lg:overflow-hidden flex flex-col"
       style={{ background: C.bg }}
       dir="rtl"
       lang="ar"
     >
       <motion.main
-        className="flex flex-1 min-h-0 gap-3 p-3"
+        className="flex flex-1 flex-col lg:flex-row gap-3 p-3 lg:min-h-0"
         style={{ direction: 'ltr' }}
         variants={pageVariants}
         initial="hidden"
         animate="visible"
       >
-        {/* ══ LEFT PANEL ══ */}
-        <motion.div variants={sectionVariant} className="flex-[3] flex flex-col gap-3 min-w-0 min-h-0 p-4 pr-2">
+        {/* ══ LEFT PANEL (Bento + Browse) ══
+            Mobile:  order-last  → appears BELOW the team card
+            Desktop: lg:order-first → back to left side      */}
+        <motion.div
+          variants={sectionVariant}
+          className="order-last lg:order-first flex-[3] flex flex-col gap-3 min-w-0 p-2 lg:p-4 lg:pr-2 lg:min-h-0"
+        >
           <div
-            className="grid grid-cols-2 gap-2 flex-1 min-h-0"
+            className="grid grid-cols-2 gap-2 min-h-[560px] lg:flex-1 lg:min-h-0"
             style={{ gridTemplateRows: '1fr 1fr 1fr 1fr' }}
           >
             <BentoCard
@@ -86,22 +91,23 @@ export default function Homepage() {
             />
           </div>
 
-          {/* Browse strip */}
-          <div className="shrink-0 h-[120px]">
+          <div className="shrink-0 h-[130px] sm:h-[120px]">
             <BrowseCard />
           </div>
         </motion.div>
 
-        {/* ══ RIGHT PANEL ══ */}
+        {/* ══ RIGHT PANEL (Team + Support) ══
+            Mobile:  order-first → appears ABOVE the bento grid
+            Desktop: lg:order-last  → back to right side      */}
         <motion.div
           variants={sectionVariant}
-          className="flex-[2] flex flex-col gap-3 min-h-0 min-w-0 p-4 pr-2"
+          className="order-first lg:order-last flex-[2] flex flex-col gap-3 lg:min-h-0 min-w-0 p-2 lg:p-4 lg:pr-2"
           style={{ direction: 'rtl' }}
         >
-          <div className="flex-1 min-h-0">
-            <TeamCard />
-          </div>
-          <div className="shrink-0 h-[120px]">
+<div className="lg:flex-1 lg:min-h-0">
+  <TeamCard />
+</div>
+          <div className="shrink-0 h-[130px] sm:h-[120px]">
             <SupportCard />
           </div>
         </motion.div>
@@ -111,15 +117,24 @@ export default function Homepage() {
     </div>
   );
 }
-
-// ─── useCardToggle ──────────────────────────────────────────────────────────────
+// ─── useCardToggle ─────────────────────────────────────────────────────────────
 function useCardToggle() {
   const [active, setActive] = useState(null);
   const bind = (id) => ({
     onMouseEnter: () => setActive(id),
     onMouseLeave: () => setActive(null),
+    /*
+     * CHANGE 7 — Touch toggle
+     *   Before : one-way (tap to open, no way to close)
+     *   After  : tap again to close — better mobile UX
+     */
     onTouchStart: (e) => {
-      if (active !== id) { e.preventDefault(); setActive(id); }
+      if (active === id) {
+        setActive(null);
+      } else {
+        e.preventDefault();
+        setActive(id);
+      }
     },
   });
   return { bind, isActive: (id) => active === id };
@@ -165,7 +180,7 @@ const LINKS = [
   },
 ];
 
-// ─── Helpers ────────────────────────────────────────────────────────────────────
+// ─── Helpers ──────────────────────────────────────────────────────────────────
 function Layer({ visible, children, style = {} }) {
   return (
     <div
@@ -225,72 +240,63 @@ function PayBtn({ href, bg, children }) {
   );
 }
 
-// ─── TeamCard ──────────────────────────────────────────────────────────────────
+// ─── TeamCard ─────────────────────────────────────────────────────────────────
 function TeamCard() {
   const NAV_ITEMS = [
-    { label: "من نحن", href: "/Aboutus" },
-    { label: "تواصل معنا", href: "/Aboutus#contact" },
+    { label: 'من نحن', href: '/Aboutus' },
+    { label: 'تواصل معنا', href: '/Aboutus#contact' },
   ];
 
   return (
     <div
-      className="group relative rounded-xl overflow-hidden h-full w-full flex flex-col items-center justify-center"
-      style={{
+className="group relative rounded-xl overflow-hidden h-auto lg:h-full w-full flex flex-col items-center justify-center py-10 lg:py-0"      style={{
         background: `linear-gradient(145deg, ${C.card} 0%, ${C.bg} 100%)`,
         border: `1px solid ${C.border}40`,
       }}
     >
-      {/* ── Background glow ── */}
+      {/* Background glow */}
       <div
         className="absolute inset-0"
-        style={{
-          background: `radial-gradient(circle at center, ${C.border}28 0%, transparent 70%)`,
-        }}
+        style={{ background: `radial-gradient(circle at center, ${C.border}28 0%, transparent 70%)` }}
       />
 
-      {/* ── Subtle corner accents ── */}
+      {/* Top accent */}
       <div
         className="absolute top-0 left-0 right-0 h-[2px]"
         style={{ background: `linear-gradient(90deg, transparent, ${C.border}80, transparent)` }}
       />
 
-      {/* ── Center Content ── */}
-      <div className="relative z-10 flex flex-col items-center gap-5">
+      {/* Center content */}
+      <div className="relative z-10 flex flex-col items-center gap-4 px-4">
         <motion.div
-          className="relative w-[clamp(80px,20cqi,140px)] aspect-square"
+          className="relative w-[clamp(60px,16cqi,140px)] aspect-square"
           animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           whileHover={{ scale: 1.08, rotate: 2 }}
         >
           <Image src={Logo} alt="Logo" fill className="object-contain" />
         </motion.div>
 
         <div className="text-center">
-          <p
-            className="text-4xl font-extrabold"
-            style={{ color: C.sand }}
-          >
+          <p className="text-2xl sm:text-4xl font-extrabold" style={{ color: C.sand }}>
             فريق آفاق التعريب
           </p>
-          <p
-            className="text-xl mt-4 mb-2 text-white/80"
-          >
+          <p className="text-base sm:text-xl mt-2 sm:mt-4 mb-2 text-white/80">
             حيث تتحدث الألعاب لغتك
           </p>
         </div>
 
-        {/* ── Navigation ── */}
         <div
           className="flex gap-2.5
-            opacity-0 translate-y-2 pointer-events-none
-            group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto
+            lg:opacity-0 lg:translate-y-2 lg:pointer-events-none
+            lg:group-hover:opacity-100 lg:group-hover:translate-y-0 lg:group-hover:pointer-events-auto
             transition-all duration-300 ease-out"
         >
           {NAV_ITEMS.map((item, i) => (
             <Link
               key={i}
               href={item.href}
-              className="px-4 py-2 rounded-full text-[18px] font-bold
+              className="px-4 py-2 rounded-full text-base sm:text-[18px] font-bold
                 backdrop-blur-md transition-all duration-200 hover:scale-110"
               style={{
                 color: C.sand,
@@ -315,9 +321,10 @@ function TeamCard() {
   );
 }
 
-// ─── BrowseCard ────────────────────────────────────────────────────────────────
+// ─── BrowseCard ───────────────────────────────────────────────────────────────
 function BrowseCard() {
   const { bind, isActive } = useCardToggle();
+  const active = isActive('browse');
 
   return (
     <div
@@ -330,36 +337,32 @@ function BrowseCard() {
       {...bind('browse')}
       dir="rtl"
     >
-      {/* ── Top accent line ── */}
+      {/* Top accent */}
       <div
         className="absolute top-0 inset-x-0 h-[1px]"
         style={{ background: `linear-gradient(90deg, transparent, ${C.border}90, transparent)` }}
       />
-
-      {/* Default face */}
-      <Layer visible={!isActive('browse')}>
-        <div className="flex items-center gap-[clamp(10px,3cqi,20px)]">
-          <IconCircle color="#fb923c">
-            <svg className="w-[55%] h-[55%]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
-            </svg>
-          </IconCircle>
-          <p
-            className="text-[clamp(0.9rem,2.6cqi,1.4rem)] font-extrabold"
-            style={{ color: C.sand }}
-          >
-            تصفح تعريباتنا
-          </p>
-        </div>
-      </Layer>
-
-      {/* Hover face — 4 links */}
+      <div className="hidden sm:block">
+        <Layer visible={!active}>
+          <div className="flex items-center gap-[clamp(10px,3cqi,20px)]">
+            <IconCircle color="#fb923c">
+              <svg className="w-[55%] h-[55%]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </IconCircle>
+            <p className="text-[clamp(0.9rem,2.6cqi,1.4rem)] font-extrabold" style={{ color: C.sand }}>
+              تصفح تعريباتنا
+            </p>
+          </div>
+        </Layer>
+      </div>
       <div
-        className={`absolute inset-0 grid grid-cols-4 transition-all duration-[260ms] ease-in-out
-          ${isActive('browse')
-            ? 'opacity-100 scale-100 pointer-events-auto'
-            : 'opacity-0 scale-[0.94] pointer-events-none'
+        className={`absolute inset-0 grid grid-cols-2 sm:grid-cols-4 transition-all duration-[260ms] ease-in-out
+          pointer-events-auto
+          ${!active
+            ? 'opacity-100 scale-100 sm:opacity-0 sm:scale-[0.94] sm:pointer-events-none'
+            : 'opacity-100 scale-100'
           }`}
       >
         {LINKS.map((item, idx) => (
@@ -367,9 +370,11 @@ function BrowseCard() {
             key={idx}
             href={item.href}
             className="flex flex-col items-center justify-center no-underline relative overflow-hidden
-              gap-[clamp(2px,0.8cqi,5px)] p-[clamp(4px,1.5cqi,10px)] transition-[background] duration-200"
+              gap-[clamp(2px,0.8cqi,5px)] p-[clamp(6px,2cqi,10px)] transition-[background] duration-200"
             style={{
-              borderRight: idx < 3 ? `1px solid ${C.border}40` : 'none',
+
+              borderRight: idx % 2 === 0 ? `1px solid ${C.border}40` : 'none',
+              borderBottom: idx < 2 ? `1px solid ${C.border}40` : 'none',
               WebkitTapHighlightColor: 'transparent',
             }}
             onMouseEnter={(e) => (e.currentTarget.style.background = item.bg)}
@@ -377,25 +382,18 @@ function BrowseCard() {
             onTouchStart={(e) => (e.currentTarget.style.background = item.bg)}
             onTouchEnd={(e) => setTimeout(() => { e.currentTarget.style.background = 'transparent'; }, 300)}
           >
-            {/* coloured top bar */}
+            {/* Coloured top bar */}
             <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: item.color }} />
 
-            {/* icon */}
+            {/* Icon */}
             <div className="w-[clamp(22px,5cqi,32px)] aspect-square shrink-0" style={{ color: item.color }}>
               {item.icon}
             </div>
 
-            {/* label */}
+            {/* Label */}
             <div className="text-center leading-tight">
-              <p
-                className="text-[clamp(0.5rem,1.1cqi,1rem)] text-white/80"
-              >
-                {item.sub}
-              </p>
-              <p
-                className="text-[clamp(0.55rem,1.4cqi,1rem)] font-extrabold mt-0.5"
-                style={{ color: C.sand }}
-              >
+              <p className="text-[clamp(0.6rem,1.1cqi,1rem)] text-white/80">{item.sub}</p>
+              <p className="text-[clamp(0.65rem,1.4cqi,1rem)] font-extrabold mt-0.5" style={{ color: C.sand }}>
                 {item.label}
               </p>
             </div>
@@ -406,7 +404,7 @@ function BrowseCard() {
   );
 }
 
-// ─── SupportCard ───────────────────────────────────────────────────────────────
+// ─── SupportCard ──────────────────────────────────────────────────────────────
 function SupportCard() {
   const { bind, isActive } = useCardToggle();
 
@@ -420,7 +418,7 @@ function SupportCard() {
       }}
       {...bind('support')}
     >
-      {/* ── Top accent line ── */}
+      {/* Top accent */}
       <div
         className="absolute top-0 inset-x-0 h-[1px]"
         style={{ background: `linear-gradient(90deg, transparent, ${C.border}90, transparent)` }}
@@ -435,43 +433,28 @@ function SupportCard() {
             </svg>
           </IconCircle>
           <div className="text-right">
-            <p
-              className="text-[clamp(0.9rem,2.6cqi,1.4rem)] font-extrabold"
-              style={{ color: C.sand }}
-            >
+            <p className="text-[clamp(0.9rem,2.6cqi,1.4rem)] font-extrabold" style={{ color: C.sand }}>
               ادعم الفريق
             </p>
-            <p
-              className="text-sm mt-0.5 font-medium text-white/80"
-            >
-              دعمك يساعدنا على الاستمرار
-            </p>
+            <p className="text-sm mt-0.5 font-medium text-white/80">دعمك يساعدنا على الاستمرار</p>
           </div>
         </div>
       </Layer>
 
-      {/* Hover face */}
+      {/* Hover / tap face */}
       <Layer
         visible={isActive('support')}
-        style={{
-          background: `linear-gradient(135deg, ${C.bg} 0%, ${C.card} 100%)`,
-        }}
+        style={{ background: `linear-gradient(135deg, ${C.bg} 0%, ${C.card} 100%)` }}
       >
         <div className="flex items-center gap-[clamp(12px,3cqi,22px)]">
-          {/* icon */}
           <div
             className="w-[clamp(32px,8cqi,46px)] aspect-square rounded-full shrink-0 flex items-center justify-center"
-            style={{
-              border: '2px solid rgba(236,72,153,0.45)',
-              background: 'rgba(236,72,153,0.1)',
-            }}
+            style={{ border: '2px solid rgba(236,72,153,0.45)', background: 'rgba(236,72,153,0.1)' }}
           >
             <svg className="w-1/2 h-1/2 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
             </svg>
           </div>
-
-          {/* buttons */}
           <div className="flex gap-[clamp(6px,2cqi,12px)]">
             <PayBtn href="https://ko-fi.com" bg="#ff5e5b">
               <svg className="w-[1.1em] h-[1.1em] shrink-0" viewBox="0 0 24 24" fill="currentColor">
@@ -492,7 +475,7 @@ function SupportCard() {
   );
 }
 
-// ─── BentoCard ─────────────────────────────────────────────────────────────────
+// ─── BentoCard ────────────────────────────────────────────────────────────────
 function BentoCard({ img, logo, title, date, className = '' }) {
   const [hovered, setHovered] = useState(false);
 
@@ -501,6 +484,8 @@ function BentoCard({ img, logo, title, date, className = '' }) {
       className={`relative rounded-2xl overflow-hidden cursor-pointer ${className}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onTouchStart={() => setHovered(true)}
+      onTouchEnd={() => setTimeout(() => setHovered(false), 800)}
       style={{
         border: `1px solid ${hovered ? C.border + '70' : C.border + '35'}`,
         transition: 'transform 420ms cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 420ms ease, border-color 300ms ease',
@@ -511,8 +496,7 @@ function BentoCard({ img, logo, title, date, className = '' }) {
       }}
     >
       <Link href="/Test3" className="block w-full h-full absolute inset-0">
-
-        {/* ── Background image ── */}
+        {/* Background image */}
         <img
           src={img}
           alt={title}
@@ -523,7 +507,7 @@ function BentoCard({ img, logo, title, date, className = '' }) {
           }}
         />
 
-        {/* ── Gradient — navy-tinted overlay ── */}
+        {/* Gradient overlay */}
         <div
           className="absolute inset-0"
           style={{
@@ -534,7 +518,7 @@ function BentoCard({ img, logo, title, date, className = '' }) {
           }}
         />
 
-        {/* ── Logo ── */}
+        {/* Logo */}
         <div
           className="absolute inset-0 flex items-center justify-center"
           style={{
@@ -557,31 +541,24 @@ function BentoCard({ img, logo, title, date, className = '' }) {
           />
         </div>
 
-        {/* ── Bottom text ── */}
+        {/* Bottom text */}
         <div
-          className="absolute bottom-0 inset-x-0 p-4"
+          className="absolute bottom-0 inset-x-0 p-3 sm:p-4"
           style={{
             transform: hovered ? 'translateY(0)' : 'translateY(3px)',
             transition: 'transform 360ms ease',
           }}
         >
           <h3
-            className="font-bold text-[16px] leading-snug"
+            className="font-bold text-[14px] sm:text-[16px] leading-snug"
             dir="rtl"
-            style={{
-              color: C.sand,
-              opacity: hovered ? 1 : 0.88,
-              transition: 'opacity 300ms ease',
-            }}
+            style={{ color: C.sand, opacity: hovered ? 1 : 0.88, transition: 'opacity 300ms ease' }}
           >
             {title}
           </h3>
           <p
-            className="text-[14px] font-semibold mt-0.5 text-white/80"
+            className="text-[12px] sm:text-[14px] font-semibold mt-0.5 text-white/80"
             dir="rtl"
-            style={{
-              transition: 'color 300ms ease',
-            }}
           >
             {date}
           </p>
