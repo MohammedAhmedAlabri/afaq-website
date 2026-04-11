@@ -154,7 +154,7 @@ function FloatingInput({ label, type = "text", value, onChange, onFocus }) {
         placeholder=" "
         onFocus={() => { setFocused(true); onFocus?.(); }}
         onBlur={() => setFocused(false)}
-        className="peer w-full px-5 pt-6 pb-3 text-base rounded-xl outline-none transition-all duration-200"
+        className="peer w-full px-4 pt-6 pb-3 text-sm sm:text-base rounded-xl outline-none transition-all duration-200"
         style={{
           background: focused ? `${C.card}DD` : `${C.card}99`,
           border: `1.5px solid ${focused ? C.border + 'CC' : C.border + '50'}`,
@@ -166,11 +166,9 @@ function FloatingInput({ label, type = "text", value, onChange, onFocus }) {
       />
       <label
         className="absolute right-4 pointer-events-none transition-all
-          peer-placeholder-shown:top-4 peer-placeholder-shown:text-base
+          peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm sm:peer-placeholder-shown:text-base
           peer-focus:top-2 peer-focus:text-xs top-2 text-xs"
-        style={{
-          color: focused ? `${C.sand}CC` : `${C.border}`,
-        }}
+        style={{ color: focused ? `${C.sand}CC` : `${C.border}` }}
       >
         {label}
       </label>
@@ -179,7 +177,7 @@ function FloatingInput({ label, type = "text", value, onChange, onFocus }) {
 }
 
 // ─── Floating Textarea ─────────────────────────────────────────────────────────
-function FloatingTextarea({ label, onFocus }) {
+function FloatingTextarea({ label, value, onChange, onFocus }) {
   const [focused, setFocused] = useState(false);
   return (
     <motion.div
@@ -190,9 +188,11 @@ function FloatingTextarea({ label, onFocus }) {
       <textarea
         rows={4}
         placeholder=" "
+        value={value}
+        onChange={onChange}
         onFocus={() => { setFocused(true); onFocus?.(); }}
         onBlur={() => setFocused(false)}
-        className="peer w-full px-5 pt-6 pb-3 text-base rounded-xl outline-none resize-none transition-all duration-200"
+        className="peer w-full px-4 pt-6 pb-3 text-sm sm:text-base rounded-xl outline-none resize-none transition-all duration-200"
         style={{
           background: focused ? `${C.card}DD` : `${C.card}99`,
           border: `1.5px solid ${focused ? C.border + 'CC' : C.border + '50'}`,
@@ -204,7 +204,7 @@ function FloatingTextarea({ label, onFocus }) {
       />
       <label
         className="absolute right-4 pointer-events-none transition-all
-          peer-placeholder-shown:top-4 peer-placeholder-shown:text-base
+          peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm
           peer-focus:top-2 peer-focus:text-xs top-2 text-xs"
         style={{ color: focused ? `${C.sand}CC` : C.border }}
       >
@@ -226,7 +226,7 @@ function SubjectChip({ s, active, onClick }) {
       whileTap={{ scale: 0.93 }}
       transition={{ type: "spring", stiffness: 300, damping: 24 }}
       onClick={onClick}
-      className="px-4 py-2 rounded-full text-base transition-colors duration-200"
+      className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-sm sm:text-base transition-colors duration-200"
       style={{
         background: active ? C.sand : `${C.card}99`,
         color: active ? C.bg : C.sand,
@@ -245,26 +245,49 @@ function SubjectChip({ s, active, onClick }) {
    MAIN PAGE
 ══════════════════════════════════════ */
 export default function ContactAboutPage() {
+  // ── All states grouped together ──
   const [subject, setSubject]             = useState("");
   const [customSubject, setCustomSubject] = useState("");
   const [formStep, setFormStep]           = useState(0);
   const [sent, setSent]                   = useState(false);
   const [hoveredSocial, setHoveredSocial] = useState(null);
-
-  function handleSend(e) {
-    e.preventDefault();
-    setSent(true);
-  }
+  const [name, setName]                   = useState('');
+  const [email, setEmail]                 = useState('');
+  const [message, setMessage]             = useState('');
+  const [loading, setLoading]             = useState(false);
+  const [error, setError]                 = useState('');
 
   const totalSteps = 3;
 
+  // ── Single handleSend (removed the old duplicate) ──
+  async function handleSend(e) {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message }),
+      });
+      if (res.ok) {
+        setSent(true);
+      } else {
+        setError('حدث خطأ، حاول مجدداً');
+      }
+    } catch {
+      setError('تعذّر الاتصال بالخادم');
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <div
-      className="relative h-screen w-screen overflow-hidden flex flex-col font-main"
+      className="relative min-h-screen w-full flex flex-col font-main"
       style={{ background: C.bg, color: C.sand }}
       dir="rtl"
     >
-      {/* ── Subtle radial glow in the center ── */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -274,23 +297,20 @@ export default function ContactAboutPage() {
 
       <Navbar />
 
-      <main className="relative z-10 flex flex-1 min-h-0">
+      <main className="relative z-10 flex flex-1 flex-col lg:flex-row">
 
-        {/* ══════════════════════════
-            LEFT — ABOUT US
-        ══════════════════════════ */}
-        <section className="flex-[0.52] flex items-center justify-center px-12 overflow-y-auto scrollbar-hide py-6">
+        {/* ══ LEFT — ABOUT US ══ */}
+        <section className="w-full lg:flex-[0.52] flex items-center justify-center
+                            px-5 sm:px-8 lg:px-12 py-8 lg:py-6 lg:overflow-y-auto lg:scrollbar-hide">
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="flex flex-col gap-7 w-full max-w-[440px] items-center text-center"
+            className="flex flex-col gap-6 lg:gap-7 w-full max-w-[480px] lg:max-w-[440px] items-center text-center"
           >
-
-            {/* Hero Header */}
             <motion.div variants={itemVariants} className="flex flex-col items-center">
               <motion.h1
-                className="text-5xl font-black leading-tight tracking-tight"
+                className="text-4xl sm:text-5xl font-black leading-tight tracking-tight"
                 style={{ color: C.sand }}
                 initial={{ opacity: 0, y: -16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -299,7 +319,7 @@ export default function ContactAboutPage() {
                 من نحن
               </motion.h1>
               <motion.p
-                className="text-base mt-4 leading-relaxed max-w-xs text-white/80"
+                className="text-sm sm:text-base mt-3 leading-relaxed max-w-xs text-white/80"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.25, duration: 0.5 }}
@@ -308,11 +328,10 @@ export default function ContactAboutPage() {
               </motion.p>
             </motion.div>
 
-            {/* Mission Card */}
             <motion.div variants={scaleIn} className="w-full">
               <TiltCard>
                 <div
-                  className="rounded-3xl p-6 shadow-xl"
+                  className="rounded-3xl p-5 sm:p-6 shadow-xl"
                   style={{
                     background: `${C.card}CC`,
                     border: `1px solid ${C.border}50`,
@@ -320,17 +339,12 @@ export default function ContactAboutPage() {
                     boxShadow: `0 16px 40px rgba(27,60,83,0.4)`,
                   }}
                 >
-                  <div className="flex items-center justify-center gap-3 mb-4">
-                    <h2
-                      className="font-black text-lg"
-                      style={{ color: C.sand }}
-                    >
+                  <div className="flex items-center justify-center gap-3 mb-3 sm:mb-4">
+                    <h2 className="font-black text-base sm:text-lg" style={{ color: C.sand }}>
                       مهمتنا
                     </h2>
                   </div>
-                  <p
-                    className="text-base leading-relaxed text-white/80"
-                  >
+                  <p className="text-sm sm:text-base leading-relaxed text-white/80">
                     نؤمن أن كل لاعب عربي يستحق تجربة لعب كاملة بلغته الأم. نعمل على جسر الهوّة بين
                     المطورين العالميين والجمهور العربي، بترجمة تحافظ على روح اللعبة وتعكس نية المطور
                     بأمانة تامة.
@@ -339,37 +353,30 @@ export default function ContactAboutPage() {
               </TiltCard>
             </motion.div>
 
-            {/* Vision */}
             <motion.div variants={itemVariants} className="w-full">
               <motion.div
                 whileHover={{ y: -3, boxShadow: `0 12px 32px rgba(27,60,83,0.5)` }}
                 transition={{ type: "spring", stiffness: 280, damping: 24 }}
-                className="rounded-3xl p-6 text-center"
+                className="rounded-3xl p-5 sm:p-6 text-center"
                 style={{
                   background: `${C.card}99`,
                   border: `1px solid ${C.border}45`,
                   backdropFilter: 'blur(12px)',
                 }}
               >
-                <h2
-                  className="font-black text-lg mb-3"
-                  style={{ color: C.sand }}
-                >
+                <h2 className="font-black text-base sm:text-lg mb-2 sm:mb-3" style={{ color: C.sand }}>
                   رؤيتنا
                 </h2>
-                <p
-                  className="text-base leading-relaxed text-white/80"
-                >
+                <p className="text-sm sm:text-base leading-relaxed text-white/80">
                   أن يصبح اللاعب العربي مواطناً عالمياً في عالم الألعاب، لا يشعر بأنه يلعب نسخة
                   منقوصة. نسعى لأن يكون التعريب معياراً لا استثناءً في صناعة الألعاب العربية.
                 </p>
               </motion.div>
             </motion.div>
 
-            {/* Stats Row */}
             <motion.div variants={itemVariants} className="w-full">
               <motion.div
-                className="grid grid-cols-4 gap-2"
+                className="grid grid-cols-2 sm:grid-cols-4 gap-2"
                 variants={{
                   hidden: {},
                   visible: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
@@ -396,15 +403,10 @@ export default function ContactAboutPage() {
                       backdropFilter: 'blur(8px)',
                     }}
                   >
-                    <div
-                      className="text-xl font-black"
-                      style={{ color: C.sand }}
-                    >
+                    <div className="text-lg sm:text-xl font-black" style={{ color: C.sand }}>
                       <AnimatedCounter target={stat.value} suffix={stat.suffix} />
                     </div>
-                    <div
-                      className="text-sm mt-0.5 leading-tight text-white/80"
-                    >
+                    <div className="text-[10px] sm:text-sm mt-0.5 leading-tight text-white/80">
                       {stat.label}
                     </div>
                   </motion.div>
@@ -412,11 +414,10 @@ export default function ContactAboutPage() {
               </motion.div>
             </motion.div>
 
-            {/* Services Grid */}
             <motion.div variants={itemVariants} className="w-full">
               <motion.h2
-                className="text-lg font-black uppercase tracking-widest mb-3 text-center"
-                      style={{ color: C.sand }}
+                className="text-base sm:text-lg font-black uppercase tracking-widest mb-3 text-center"
+                style={{ color: C.sand }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5, duration: 0.4 }}
@@ -424,7 +425,7 @@ export default function ContactAboutPage() {
                 خدماتنا
               </motion.h2>
               <motion.div
-                className="grid grid-cols-2 gap-2.5"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
                 variants={{
                   hidden: {},
                   visible: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
@@ -451,15 +452,10 @@ export default function ContactAboutPage() {
                       backdropFilter: 'blur(8px)',
                     }}
                   >
-                    <span
-                      className="text-base font-bold"
-                      style={{ color: C.sand }}
-                    >
+                    <span className="text-sm sm:text-base font-bold" style={{ color: C.sand }}>
                       {srv.title}
                     </span>
-                    <span
-                      className="text-[11px] leading-tight text-white/80"
-                    >
+                    <span className="text-[11px] leading-tight text-white/80">
                       {srv.desc}
                     </span>
                   </motion.div>
@@ -467,30 +463,28 @@ export default function ContactAboutPage() {
               </motion.div>
             </motion.div>
 
-            <div className="h-4" />
+            <div className="h-2 lg:h-4" />
           </motion.div>
         </section>
 
         {/* ── Divider ── */}
-        <div className="relative flex flex-col items-center self-stretch my-8">
+        <div className="flex lg:flex-col items-center justify-center mx-5 sm:mx-8 lg:mx-0 lg:my-8 my-0">
           <motion.div
-            className="flex-1 w-px"
+            className="lg:flex-1 lg:w-px w-full h-px lg:h-auto"
             style={{
-              background: `linear-gradient(to bottom, transparent, ${C.sand}50, transparent)`,
+              background: `linear-gradient(to right, transparent, ${C.sand}50, transparent)`,
             }}
-            initial={{ scaleY: 0, opacity: 0 }}
-            animate={{ scaleY: 1, opacity: 1 }}
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           />
         </div>
 
-        {/* ══════════════════════════
-            RIGHT — CONTACT
-        ══════════════════════════ */}
-        <section className="flex-[0.52] flex items-center justify-center px-12 overflow-y-auto scrollbar-hide py-6">
+        {/* ══ RIGHT — CONTACT ══ */}
+        <section className="w-full lg:flex-[0.52] flex items-center justify-center
+                            px-5 sm:px-8 lg:px-12 py-8 lg:py-6 lg:overflow-y-auto lg:scrollbar-hide">
           <AnimatePresence mode="wait">
 
-            {/* ── Success State ── */}
             {sent ? (
               <motion.div
                 key="success"
@@ -498,28 +492,25 @@ export default function ContactAboutPage() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.90, y: -10 }}
                 transition={{ type: "spring", stiffness: 200, damping: 22 }}
-                className="flex flex-col items-center gap-5 text-center"
+                className="flex flex-col items-center gap-5 text-center py-12"
               >
                 <motion.div
                   initial={{ scale: 0, rotate: -30 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.15 }}
-                  className="text-7xl"
+                  className="text-6xl sm:text-7xl"
                 >
                   ✅
                 </motion.div>
-
-                {/* Celebration ring */}
                 <motion.div
-                  className="absolute w-32 h-32 rounded-full"
+                  className="absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full"
                   style={{ border: `4px solid ${C.border}40` }}
                   initial={{ scale: 0.5, opacity: 0.8 }}
                   animate={{ scale: 2.5, opacity: 0 }}
                   transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
                 />
-
                 <motion.h2
-                  className="text-3xl font-black"
+                  className="text-2xl sm:text-3xl font-black"
                   style={{ color: C.sand }}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -528,7 +519,7 @@ export default function ContactAboutPage() {
                   تم الإرسال!
                 </motion.h2>
                 <motion.p
-                  className="text-base"
+                  className="text-sm sm:text-base"
                   style={{ color: C.border }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -536,50 +527,24 @@ export default function ContactAboutPage() {
                 >
                   سنرد عليك في أقرب وقت ممكن
                 </motion.p>
-                <motion.button
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.55 }}
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => { setSent(false); setFormStep(0); setSubject(""); }}
-                  className="mt-2 px-6 py-3 rounded-xl text-base font-bold"
-                  style={{
-                    background: C.sand,
-                    color: C.bg,
-                  }}
-                >
-                  إرسال رسالة أخرى
-                </motion.button>
               </motion.div>
 
             ) : (
 
-              /* ── Form State ── */
               <motion.div
                 key="form"
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
                 exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
-                className="w-full max-w-lg flex flex-col gap-6"
+                className="w-full max-w-[480px] lg:max-w-lg flex flex-col gap-5 sm:gap-6"
               >
-                {/* Header + Step Dots */}
-                <motion.div
-                  variants={itemVariants}
-                  className="flex items-end justify-between"
-                >
+                <motion.div variants={itemVariants} className="flex items-end justify-between">
                   <div>
-                    <h1
-                      className="text-4xl font-black"
-                      style={{ color: C.sand }}
-                    >
+                    <h1 className="text-3xl sm:text-4xl font-black" style={{ color: C.sand }}>
                       تواصل معنا
                     </h1>
-                    <p
-                      className="text-base pt-4 pr-2"
-                      style={{ color: C.border }}
-                    >
+                    <p className="text-sm sm:text-base pt-3 pr-2" style={{ color: C.border }}>
                       خلنا نسمع منك
                     </p>
                   </div>
@@ -588,20 +553,29 @@ export default function ContactAboutPage() {
                   </div>
                 </motion.div>
 
-                <form onSubmit={handleSend} className="flex flex-col gap-4">
+                <form onSubmit={handleSend} className="flex flex-col gap-3 sm:gap-4">
 
-                  {/* Name + Email */}
-                  <motion.div variants={itemVariants} className="grid grid-cols-2 gap-4">
-                    <FloatingInput label="الاسم" onFocus={() => setFormStep(0)} />
-                    <FloatingInput label="البريد الإلكتروني" type="email" onFocus={() => setFormStep(0)} />
+                  <motion.div
+                    variants={itemVariants}
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"
+                  >
+                    <FloatingInput
+                      label="الاسم"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      onFocus={() => setFormStep(0)}
+                    />
+                    <FloatingInput
+                      label="البريد الإلكتروني"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      onFocus={() => setFormStep(0)}
+                    />
                   </motion.div>
 
-                  {/* Subject Chips */}
                   <motion.div variants={itemVariants} className="flex flex-col gap-2">
-                    <span
-                      className="text-xs pr-1"
-                      style={{ color: C.border }}
-                    >
+                    <span className="text-xs pr-1" style={{ color: C.border }}>
                       الموضوع
                     </span>
                     <motion.div
@@ -624,7 +598,6 @@ export default function ContactAboutPage() {
                     </motion.div>
                   </motion.div>
 
-                  {/* Custom Subject */}
                   <AnimatePresence>
                     {subject === "أخرى" && (
                       <motion.div
@@ -644,43 +617,47 @@ export default function ContactAboutPage() {
                     )}
                   </AnimatePresence>
 
-                  {/* Message */}
                   <motion.div variants={itemVariants}>
-                    <FloatingTextarea label="الرسالة" onFocus={() => setFormStep(2)} />
+                    <FloatingTextarea
+                      label="الرسالة"
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      onFocus={() => setFormStep(2)}
+                    />
                   </motion.div>
 
-                  {/* Submit */}
+                  {error && (
+                    <p className="text-sm text-center" style={{ color: '#e57373' }}>{error}</p>
+                  )}
+
                   <motion.div variants={itemVariants}>
                     <motion.button
                       type="submit"
-                      whileHover={{
-                        scale: 1.02,
-                        boxShadow: `0 12px 40px rgba(210,193,182,0.2)`,
-                      }}
+                      disabled={loading}
+                      whileHover={{ scale: loading ? 1 : 1.02, boxShadow: `0 12px 40px rgba(210,193,182,0.2)` }}
                       whileTap={{ scale: 0.97 }}
                       transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                      className="w-full py-4 rounded-xl text-base font-bold shadow-lg relative overflow-hidden group"
+                      className="w-full py-3.5 sm:py-4 rounded-xl text-sm sm:text-base font-bold shadow-lg relative overflow-hidden group"
                       style={{
                         background: C.sand,
                         color: C.bg,
+                        opacity: loading ? 0.7 : 1,
                       }}
                     >
-                      <span className="relative z-10">إرسال الرسالة</span>
-                      {/* Hover shimmer — slightly darker sand */}
+                      <span className="relative z-10">
+                        {loading ? 'جارٍ الإرسال...' : 'إرسال الرسالة'}
+                      </span>
                       <motion.div
                         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                        style={{
-                          background: `linear-gradient(to left, #C4B3A8, #D2C1B6)`,
-                        }}
+                        style={{ background: `linear-gradient(to left, #C4B3A8, #D2C1B6)` }}
                       />
                     </motion.button>
                   </motion.div>
                 </form>
 
-                {/* Social Links */}
                 <motion.div
                   variants={itemVariants}
-                  className="flex gap-3 justify-center"
+                  className="flex gap-2 sm:gap-3 justify-center flex-wrap"
                 >
                   {[
                     { label: "Twitter", icon: "𝕏" },
@@ -701,11 +678,9 @@ export default function ContactAboutPage() {
                       whileTap={{ scale: 0.93 }}
                       onHoverStart={() => setHoveredSocial(s.label)}
                       onHoverEnd={() => setHoveredSocial(null)}
-                      className="px-5 py-2.5 text-xs font-bold rounded-full transition-all"
+                      className="px-4 sm:px-5 py-2 sm:py-2.5 text-xs font-bold rounded-full transition-all"
                       style={{
-                        background: hoveredSocial === s.label
-                          ? `${C.card}EE`
-                          : `${C.card}88`,
+                        background: hoveredSocial === s.label ? `${C.card}EE` : `${C.card}88`,
                         color: C.sand,
                         border: `1.5px solid ${hoveredSocial === s.label ? C.border + 'AA' : C.border + '45'}`,
                         backdropFilter: 'blur(8px)',

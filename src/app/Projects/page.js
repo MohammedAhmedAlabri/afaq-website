@@ -408,7 +408,8 @@ function GameCard({ game }) {
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
     >
-<Link href={`/Projects/${game.id}`} className="absolute inset-0">        <Image
+<Link href={`/Projects/${game.slug}`} className="absolute inset-0">
+<Image
           width={500}
           height={500}
           src={game.Cardbackground}

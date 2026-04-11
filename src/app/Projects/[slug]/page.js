@@ -79,6 +79,7 @@ const itemVariants = {
 
 export default function GamePage() {
   const { id } = useParams();
+  const { slug } = useParams();
   const [game, setGame]       = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState(null);
@@ -92,7 +93,7 @@ export default function GamePage() {
   useEffect(() => {
     const fetchGame = async () => {
       const supabase = createClient();
-      const { data, error } = await supabase.from("Projects").select("*").eq("id", id).single();
+      const { data, error } = await supabase.from("Projects").select("*").eq("slug", slug).single();
       if (error) setError(error.message);
       else setGame(data);
       setLoading(false);
