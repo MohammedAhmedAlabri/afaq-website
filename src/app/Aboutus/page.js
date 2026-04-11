@@ -519,8 +519,7 @@ export default function ContactAboutPage() {
                   تم الإرسال!
                 </motion.h2>
                 <motion.p
-                  className="text-sm sm:text-base"
-                  style={{ color: C.border }}
+                  className="text-sm sm:text-base text-white/80"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.45 }}

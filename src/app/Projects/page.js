@@ -7,7 +7,8 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSearchParams } from 'next/navigation';
 import { createClient } from '@/utils/Superbase/client';
 import Image from "next/image";
-// ─── Palette ─────────────────────────────────────────────────────────────────
+
+// ─── Palette ──────────────────────────────────────────────────────────────────
 const C = {
   bg:     '#1B3C53',
   card:   '#234C6A',
@@ -93,56 +94,92 @@ const paginationVariant = {
 // ─── Skeleton Card ─────────────────────────────────────────────────────────────
 function SkeletonCard() {
   return (
-    <div
-      className="w-full h-full rounded-2xl overflow-hidden animate-pulse"
-      style={{ background: C.card, border: `1px solid ${C.border}35` }}
-    >
-      <div className="w-full h-3/4" style={{ background: `${C.border}30` }} />
-      <div className="p-3 flex flex-col gap-2">
-        <div className="h-3 rounded-full w-2/3" style={{ background: `${C.border}40` }} />
-        <div className="h-2 rounded-full w-1/3" style={{ background: `${C.border}30` }} />
+    <>
+      <style>{`
+        @keyframes skeletonShimmer {
+          0%   { background-position: -200% 0; }
+          100% { background-position:  200% 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .skeleton-shimmer { animation: none !important; }
+        }
+      `}</style>
+
+      <div
+        className="relative w-[300px] aspect-square rounded-2xl overflow-hidden"
+        style={{ background: C.card, border: `1px solid ${C.border}35` }}
+      >
+        {/* Shimmer sweep */}
+        <div
+          className="skeleton-shimmer absolute inset-0 z-10"
+          style={{
+            background: `linear-gradient(
+              105deg,
+              transparent 35%,
+              ${C.border}22 50%,
+              transparent 65%
+            )`,
+            backgroundSize: '200% 100%',
+            animation: 'skeletonShimmer 1.6s ease-in-out infinite',
+          }}
+        />
+
+        {/* Image zone — mirrors real card's ~75% height */}
+        <div
+          className="absolute inset-x-0 top-0 h-3/4"
+          style={{ background: `${C.border}25` }}
+        />
+
+        {/* Info panel — mirrors real card bottom */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-1/4 p-3 flex flex-col justify-center gap-2"
+          style={{
+            background: `linear-gradient(to top, ${C.card} 0%, ${C.card}EE 60%, transparent 100%)`,
+          }}
+        >
+          <div className="h-3 rounded-full w-3/5" style={{ background: `${C.border}35` }} />
+          <div className="flex justify-between items-center gap-2">
+            <div className="h-2 rounded-full w-1/4" style={{ background: `${C.border}28` }} />
+            <div className="h-2 rounded-full w-1/5" style={{ background: `${C.border}28` }} />
+          </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
 // ─── Inner Content ─────────────────────────────────────────────────────────────
 function GamesPageContent() {
-  const [search, setSearch] = useState("");
-  const [games, setGames] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const searchParams = useSearchParams();
+  const [search, setSearch]             = useState("");
+  const [games, setGames]               = useState([]);
+  const [loading, setLoading]           = useState(true);
+  const [error, setError]               = useState(null);
+  const searchParams                    = useSearchParams();
   const [activeFilter, setActiveFilter] = useState("الكل");
-  const [page, setPage] = useState(1);
-  const shouldReduceMotion = useReducedMotion();
+  const [page, setPage]                 = useState(1);
+  const shouldReduceMotion              = useReducedMotion();
 
-// ── Fetch from Supabase ──
-useEffect(() => {
-  const fetchProjects = async () => {
-    setLoading(true);
-    const supabase = createClient();
+  // ── Fetch from Supabase ──
+  useEffect(() => {
+    const fetchProjects = async () => {
+      setLoading(true);
+      const supabase = createClient();
 
-    const { data, error, status, statusText } = await supabase
-      .from("Projects")
-      .select("*")
-      .order('ReleaseDate', { ascending: false }); // ← add this line
+      const { data, error } = await supabase
+        .from("Projects")
+        .select("*")
+        .order('ReleaseDate', { ascending: false });
 
-    console.log("data:",       data);
-    console.log("error:",      error);
-    console.log("status:",     status);
-    console.log("statusText:", statusText);
+      if (error) {
+        setError(error.message);
+      } else {
+        setGames(data ?? []);
+      }
+      setLoading(false);
+    };
 
-    if (error) {
-      setError(error.message);
-    } else {
-      setGames(data ?? []);
-    }
-    setLoading(false);
-  };
-
-  fetchProjects();
-}, []);
+    fetchProjects();
+  }, []);
 
   // ── Sync filter from URL param ──
   useEffect(() => {
@@ -161,8 +198,7 @@ useEffect(() => {
     return matchesSearch && matchesFilter;
   });
 
-  const totalPages = Math.max(1, Math.ceil(filteredGames.length / ITEMS_PER_PAGE));
-
+  const totalPages     = Math.max(1, Math.ceil(filteredGames.length / ITEMS_PER_PAGE));
   const paginatedGames = filteredGames.slice(
     (page - 1) * ITEMS_PER_PAGE,
     page * ITEMS_PER_PAGE
@@ -176,9 +212,9 @@ useEffect(() => {
   const gridKey = `${activeFilter}__${search}__${page}`;
 
   return (
-    <main className="relative z-10 flex flex-1 min-h-0 p-8">
+    <main className="relative z-10 flex flex-1 min-h-0 p-4 sm:p-6 md:p-8 overflow-y-auto">
       <motion.div
-        className="flex flex-col flex-1 min-h-0 min-w-0 px-8 py-6 gap-6"
+        className="flex flex-col flex-1 min-h-0 min-w-0 gap-5 md:gap-6"
         dir="rtl"
         variants={pageVariants}
         initial="hidden"
@@ -187,8 +223,8 @@ useEffect(() => {
         {/* ── Search Bar ── */}
         <motion.div className="relative shrink-0" variants={slideDown}>
           <svg
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4"
-            style={{ color: `${C.border}` }}
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
+            style={{ color: C.border }}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -253,7 +289,7 @@ useEffect(() => {
         {error && (
           <div
             className="text-center text-sm py-4 rounded-xl"
-            style={{ color: '#e57373', background: `${C.card}`, border: `1px solid #e5737340` }}
+            style={{ color: '#e57373', background: C.card, border: `1px solid #e5737340` }}
           >
             حدث خطأ أثناء تحميل البيانات: {error}
           </div>
@@ -263,17 +299,16 @@ useEffect(() => {
         <AnimatePresence mode="wait">
           <motion.div
             key={loading ? "loading" : gridKey}
-  className="grid gap-3 overflow-y-auto justify-items-center" // ← justify-items-center
-  style={{ gridTemplateColumns: "repeat(auto-fill, 300px)" }} // ← matches card width
+            className="grid grid-cols-2 justify-items-center gap-3"
+            style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(300px, calc(50% - 6px)), 1fr))" }}
             variants={gridVariants}
             initial="hidden"
             animate="show"
             exit="exit"
           >
             {loading ? (
-              // ── Skeleton placeholders ──
               Array.from({ length: 12 }).map((_, i) => (
-                <motion.div key={i} variants={cardVariant} className="w-full h-full">
+                <motion.div key={i} variants={cardVariant} className="w-full flex justify-center">
                   <SkeletonCard />
                 </motion.div>
               ))
@@ -282,15 +317,15 @@ useEffect(() => {
                 <motion.div
                   key={`${game.id}-${index}`}
                   variants={cardVariant}
-                  className="w-full h-full"
+                  className="w-full flex justify-center"
                 >
                   <GameCard game={game} />
                 </motion.div>
               ))
             ) : (
               <motion.p
-                className="col-span-4 text-center mt-10 text-sm"
-                style={{ color: `${C.border}` }}
+                className="col-span-full text-center mt-10 text-sm"
+                style={{ color: C.border }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -306,7 +341,7 @@ useEffect(() => {
         <AnimatePresence>
           {totalPages > 1 && (
             <motion.div
-              className="flex items-center justify-center gap-2 shrink-0 pt-2 pb-1"
+              className="flex flex-wrap items-center justify-center gap-2 shrink-0 pt-2 pb-1"
               variants={paginationVariant}
               initial="hidden"
               animate="show"
@@ -317,6 +352,7 @@ useEffect(() => {
                 whileTap={shouldReduceMotion  ? {} : { scale: 0.88 }}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
+                aria-label="الصفحة السابقة"
                 className="w-8 h-8 flex items-center justify-center rounded-full text-sm font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                 style={{ color: C.sand, border: `2px solid ${C.border}55`, background: 'transparent' }}
                 onMouseEnter={(e) => { if (page !== 1) e.currentTarget.style.borderColor = `${C.border}CC`; }}
@@ -349,6 +385,7 @@ useEffect(() => {
                 whileTap={shouldReduceMotion  ? {} : { scale: 0.88 }}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
+                aria-label="الصفحة التالية"
                 className="w-8 h-8 flex items-center justify-center rounded-full text-sm font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                 style={{ color: C.sand, border: `2px solid ${C.border}55`, background: 'transparent' }}
                 onMouseEnter={(e) => { if (page !== totalPages) e.currentTarget.style.borderColor = `${C.border}CC`; }}
@@ -394,7 +431,7 @@ function GameCard({ game }) {
 
   return (
     <motion.div
-      className="relative w-full aspect-square rounded-2xl overflow-hidden cursor-pointer group" // ← added aspect-square, removed h-full
+      className="relative w-[300px] aspect-square rounded-2xl overflow-hidden cursor-pointer group"
       style={{
         background: C.card,
         border: `1px solid ${hovered ? C.border + '80' : C.border + '35'}`,
@@ -408,13 +445,13 @@ function GameCard({ game }) {
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
     >
-<Link href={`/Projects/${game.slug}`} className="absolute inset-0">
-<Image
+      <Link href={`/Projects/${game.slug}`} className="absolute inset-0">
+        <Image
           width={500}
           height={500}
           src={game.Cardbackground}
-          alt={game.EnName}
-          className="absolute inset-0 w-full h-full object-cover grayscale-[0.4] group-hover:grayscale-0 transition-all duration-700" // ← h-full instead of h-fit
+          alt={game.EnName || "game cover"}
+          className="absolute inset-0 w-full h-full object-cover grayscale-[0.4] group-hover:grayscale-0 transition-all duration-700"
         />
 
         {/* Navy tint overlay */}
@@ -422,11 +459,10 @@ function GameCard({ game }) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background: `linear-gradient(to top, ${C.bg}CC 0%, ${C.bg}44 50%, transparent 100%)`,
-            transition: 'opacity 400ms ease',
           }}
         />
 
-        {/* Logo Overlay */}
+        {/* Logo overlay */}
         <motion.div
           className="absolute inset-0 flex items-center justify-center backdrop-blur-[2px]"
           style={{ background: `${C.bg}70` }}
@@ -463,7 +499,7 @@ function GameCard({ game }) {
           animate={{ y: hovered ? "100%" : "0%" }}
           transition={{ type: "spring", damping: 30, stiffness: 260 }}
         >
-                    <h3
+          <h3
             className="text-sm font-black leading-tight truncate mt-1"
             style={{ color: C.sand }}
           >
@@ -471,7 +507,7 @@ function GameCard({ game }) {
           </h3>
           <div className="flex justify-between items-center mt-1">
             <span className="text-[12px] font-bold uppercase text-white/80">
-              {game.genre}
+              {game.Genre}
             </span>
             <span className="text-[12px] font-bold text-white/80">
               {game.ReleaseDate}

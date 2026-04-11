@@ -12,7 +12,6 @@ export async function POST(req) {
       );
     }
 
-    // ← transporter created inside the function
     const transporter = nodemailer.createTransport({
       host: 'smtp.gmail.com',
       port: 465,
@@ -30,14 +29,14 @@ export async function POST(req) {
       from: `"${name}" <${process.env.GMAIL_USER}>`,
       to: process.env.RECEIVER_EMAIL,
       replyTo: email,
-      subject: `[تواصل معنا] ${subject || 'رسالة جديدة'}`,
+      subject: `${subject || 'رسالة جديدة'}`,
       html: `
         <div dir="rtl" style="font-family: sans-serif; line-height: 1.8;">
           <h2>رسالة جديدة من صفحة التواصل</h2>
           <p><strong>الاسم:</strong> ${name}</p>
           <p><strong>البريد:</strong> ${email}</p>
           <p><strong>الموضوع:</strong> ${subject}</p>
-          <hr/>
+          <br/>
           <p><strong>الرسالة:</strong></p>
           <p>${message}</p>
         </div>
@@ -47,8 +46,6 @@ export async function POST(req) {
     return NextResponse.json({ success: true });
 
   } catch (err) {
-    // ← log the full error so you can see exactly what's wrong
-    console.error('Gmail SMTP error:', JSON.stringify(err, null, 2));
     return NextResponse.json(
       { error: err.message || 'فشل إرسال الرسالة' },
       { status: 500 }
