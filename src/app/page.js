@@ -45,9 +45,7 @@ export default function Homepage() {
         initial="hidden"
         animate="visible"
       >
-        {/* ══ LEFT PANEL (Bento + Browse) ══
-            Mobile:  order-last  → appears BELOW the team card
-            Desktop: lg:order-first → back to left side      */}
+        {/* ══ LEFT PANEL (Bento + Browse) ══   */}
         <motion.div
           variants={sectionVariant}
           className="order-last lg:order-first flex-[3] flex flex-col gap-3 min-w-0 p-2 lg:p-4 lg:pr-2 lg:min-h-0"
@@ -95,10 +93,6 @@ export default function Homepage() {
             <BrowseCard />
           </div>
         </motion.div>
-
-        {/* ══ RIGHT PANEL (Team + Support) ══
-            Mobile:  order-first → appears ABOVE the bento grid
-            Desktop: lg:order-last  → back to right side      */}
         <motion.div
           variants={sectionVariant}
           className="order-first lg:order-last flex-[2] flex flex-col gap-3 lg:min-h-0 min-w-0 p-2 lg:p-4 lg:pr-2"
@@ -123,11 +117,6 @@ function useCardToggle() {
   const bind = (id) => ({
     onMouseEnter: () => setActive(id),
     onMouseLeave: () => setActive(null),
-    /*
-     * CHANGE 7 — Touch toggle
-     *   Before : one-way (tap to open, no way to close)
-     *   After  : tap again to close — better mobile UX
-     */
     onTouchStart: (e) => {
       if (active === id) {
         setActive(null);

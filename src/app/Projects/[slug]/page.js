@@ -99,7 +99,7 @@ export default function GamePage() {
       setLoading(false);
     };
     fetchGame();
-  }, [id]);
+  }, [slug]);
 const [isMobile, setIsMobile] = useState(false);
 
 useEffect(() => {
