@@ -17,11 +17,11 @@ const C = {
 
 
 const FEATURED = [
-  { id: 2, className: 'row-span-2' },
-  { id: 4, className: '' },
-  { id: 5, className: '' },
-  { id: 1, className: 'col-span-2' },
-  { id: 3, className: 'col-span-2' },
+  { id: 7, className: 'row-span-2' },
+  { id: 12, className: '' },
+  { id: 13, className: '' },
+  { id: 17, className: 'col-span-2' },
+  { id: 8, className: 'col-span-2' },
 ];
 
 // ─── Page-level variants ──────────────────────────────────────────────────────
