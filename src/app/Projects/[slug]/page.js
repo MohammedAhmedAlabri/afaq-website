@@ -52,16 +52,13 @@ function PageSkeleton() {
           <div className="px-4 pb-4 flex justify-center"><Skeleton className="h-9 w-32 rounded-full" /></div>
         </div>
       </div>
-      <div className="flex flex-col md:flex-row gap-4 px-4 md:px-8 pt-2 pb-4 shrink-0">
+      {/* Bottom skeleton — only shown at 1920px+ */}
+      <div className="hidden min-[1920px]:flex flex-col md:flex-row gap-4 px-4 md:px-8 pt-2 pb-4 shrink-0">
         <div className="flex-1 rounded-xl flex flex-col" style={{ background: C.card, border: `1px solid ${C.border}50` }}>
           <div className="px-6 py-3 shrink-0" style={{ borderBottom: `1px solid ${C.border}30` }}><Skeleton className="h-5 w-36" /></div>
-          <div className="px-6 py-4 grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4">
+          <div className="px-6 py-4 grid grid-cols-3 gap-x-8 gap-y-4">
             {[...Array(6)].map((_, i) => <div key={i} className="flex flex-col gap-2"><Skeleton className="h-3 w-14" /><Skeleton className="h-4 w-20" /></div>)}
           </div>
-        </div>
-        <div className="w-full md:w-[340px] rounded-xl flex flex-col items-center shrink-0" style={{ background: C.card, border: `1px solid ${C.border}50` }}>
-          <div className="px-6 py-3 w-full text-center shrink-0" style={{ borderBottom: `1px solid ${C.border}30` }}><Skeleton className="h-6 w-32 mx-auto" /></div>
-          <div className="flex items-center justify-center gap-3 py-6"><Skeleton className="h-10 w-28 rounded-lg" /><Skeleton className="h-10 w-28 rounded-lg" /></div>
         </div>
       </div>
     </motion.div>
@@ -100,14 +97,16 @@ export default function GamePage() {
     };
     fetchGame();
   }, [slug]);
-const [isMobile, setIsMobile] = useState(false);
 
-useEffect(() => {
-  const check = () => setIsMobile(window.innerWidth < 768);
-  check();
-  window.addEventListener('resize', check);
-  return () => window.removeEventListener('resize', check);
-}, []);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
   const screenshots       = Array.isArray(game?.Screenshot)        ? game.Screenshot        : game?.Screenshot        ? [game.Screenshot]        : [];
   const credit_type       = Array.isArray(game?.credit_type)       ? game.credit_type       : game?.credit_type       ? [game.credit_type]       : [];
   const creditee          = Array.isArray(game?.Creditee)          ? game.Creditee          : game?.Creditee          ? [game.Creditee]          : [];
@@ -130,7 +129,7 @@ useEffect(() => {
       <Navbar />
 
       {/* Scrollable on mobile, overflow-hidden on desktop */}
-      <div className="flex flex-col flex-1 min-h-0 overflow-y-auto md:overflow-hidden">
+      <div className="flex flex-col flex-1 min-h-0 overflow-y-auto md:overflow-hidden mb-4">
 
         {error && (
           <div className="flex-1 flex items-center justify-center text-sm px-4 text-center" style={{ color: '#e57373' }}>
@@ -173,28 +172,29 @@ useEffect(() => {
                   animate={{
                     flexGrow: (!isMobile && expanded) ? 0 : 1,
                     maxWidth: (!isMobile && expanded) ? 0 : "100%",
-    opacity:  (!isMobile && expanded) ? 0 : 1,
-  }}
-  transition={{ duration, ease }}
-  className="relative flex flex-col rounded-xl overflow-hidden grain min-w-0 min-h-0 h-full w-full"
->
-  <GameGallery GAME={GAME} />
-</motion.div>
+                    opacity:  (!isMobile && expanded) ? 0 : 1,
+                  }}
+                  transition={{ duration, ease }}
+                  className="relative flex flex-col rounded-xl overflow-hidden grain min-w-0 min-h-0 h-full w-full"
+                >
+                  <GameGallery GAME={GAME} />
+                </motion.div>
 
-                {/* Info panel */}
-<motion.div
-  dir="rtl"
-  initial={false}
-animate={{
-  flex: expanded ? "1 0" : "1 400px"
-}}
-  transition={{ duration, ease }}
-  className="relative flex flex-col rounded-xl min-w-0 overflow-hidden grain"
-  style={{ background: C.card, border: `1px solid ${C.border}50` }}
+                {/* Info panel — now includes download at the bottom */}
+                <motion.div
+                  dir="rtl"
+                  initial={false}
+                  animate={{
+                    flex: expanded ? "1 0" : "1 400px"
+                  }}
+                  transition={{ duration, ease }}
+                  className="relative flex flex-col rounded-xl min-w-0 overflow-hidden grain"
+                  style={{ background: C.card, border: `1px solid ${C.border}50` }}
                   onMouseEnter={() => setIsHovered(true)}
                   onMouseLeave={() => setIsHovered(false)}
                 >
-                  <div className="px-3 py-3 shrink-0 text-center">
+                  {/* Panel header */}
+                  <div className="px-3 py-3 shrink-0 text-center" style={{ borderBottom: `1px solid ${C.border}30` }}>
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.span
                         key={expanded ? "exp" : "col"}
@@ -208,6 +208,7 @@ animate={{
                     </AnimatePresence>
                   </div>
 
+                  {/* Scrollable credits / article */}
                   <div className="flex-1 overflow-y-auto p-4 md:p-5 flex flex-col gap-4 scrollbar-hide">
                     <AnimatePresence initial={false}>
                       {!expanded && (
@@ -239,7 +240,7 @@ animate={{
                           style={{ borderTop: `1px solid ${C.border}40` }}
                         >
                           {GAME.article
-                            ? <p className="text-sm md:text-base leading-loose whitespace-pre-wrap text-white/80">{GAME.article} </p>
+                            ? <p className="text-sm md:text-base leading-loose whitespace-pre-wrap text-white/80">{GAME.article}</p>
                             : <p className="text-sm text-white/40 text-center pt-4">لا يوجد مقال لهذا المشروع</p>
                           }
                         </motion.div>
@@ -251,7 +252,7 @@ animate={{
                   <div className="relative shrink-0">
                     <div className="absolute -top-10 left-0 right-0 h-10 pointer-events-none"
                       style={{ background: `linear-gradient(to top, ${C.card}, transparent)` }} />
-                    <div className="px-4 pb-3 pt-2 flex justify-center">
+                    <div className="px-4 pt-2 pb-2 flex justify-center">
                       <motion.button
                         onClick={() => setExpanded(p => !p)}
                         className="relative flex items-center gap-2.5 px-5 py-2 rounded-full overflow-hidden cursor-pointer select-none"
@@ -285,42 +286,12 @@ animate={{
                       </motion.button>
                     </div>
                   </div>
-                </motion.div>
-              </motion.div>
 
-              {/* Bottom row */}
-              <motion.div
-                variants={itemVariants}
-                className="flex flex-col md:flex-row gap-4 px-4 md:px-8 pt-2 pb-4 shrink-0 md:h-[210px]"
-              >
-                <div className="relative flex flex-col rounded-xl overflow-hidden grain flex-1 hidden md:block" style={{ background: C.card, border: `1px solid ${C.border}50` }}>
-                  <div className="px-4 md:px-6 py-2 md:py-3 shrink-0" style={{ borderBottom: `1px solid ${C.border}30` }} dir="rtl">
-                    <span className="text-base md:text-xl tracking-[0.2em] uppercase" style={{ color: C.sand }}>معلومات إضافية</span>
-                  </div>
-                  <div className=" overflow-y-auto px-4 md:px-6 py-3 flex items-center flex-1" dir="rtl">
-                    <div className=" grid grid-cols-2 sm:grid-cols-3 gap-x-6 md:gap-x-8 gap-y-3 md:gap-y-4 w-full">
-                      {[
-                        { label: "المنصة",   value: GAME.platform },
-                        { label: "الإصدار",  value: GAME.version  },
-                        { label: "الحجم",    value: GAME.size     },
-                        { label: "الحالة",   value: GAME.status   },
-                        { label: "السنة",    value: GAME.year     },
-                        { label: "عمل عليه", value: GAME.team     },
-                      ].map(({ label, value }) => (
-                        <div key={label} className="flex flex-col gap-1 md:gap-1.5">
-                          <span className="text-[10px] md:text-xs uppercase tracking-widest opacity-60">{label}</span>
-                          <span className="text-xs md:text-sm font-bold text-white/80">{value}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="relative flex flex-col rounded-xl items-center overflow-hidden grain w-full md:w-[340px] shrink-0" style={{ background: C.card, border: `1px solid ${C.border}50` }}>
-                  <div className="px-6 py-2 md:py-3 shrink-0 text-center w-full" style={{ borderBottom: `1px solid ${C.border}30` }} dir="rtl">
-                    <span className="text-xl md:text-2xl tracking-[0.2em] uppercase" style={{ color: C.sand }}>تحميل التعريب</span>
-                  </div>
-                  <div className="flex-1 flex items-center gap-3 px-5 py-3 md:py-0" dir="rtl">
+                  {/* ── Download — merged into info panel ── */}
+                  <div
+                    className="shrink-0 px-4 pb-4 pt-3 flex items-center justify-center gap-3"
+                    style={{ borderTop: `1px solid ${C.border}30` }}
+                  >
                     {GAME.DownloadLink.length > 0 ? (
                       <>
                         <motion.button
@@ -330,13 +301,18 @@ animate={{
                           transition={{ type: "spring", stiffness: 340, damping: 22 }}
                           className="text-sm md:text-base font-bold px-5 md:px-6 py-2 md:py-2.5 rounded-lg flex items-center gap-2 whitespace-nowrap"
                           style={{ background: C.sand, color: C.bg }}
-                          
                           onMouseEnter={e => e.currentTarget.style.background = "#C4B3A8"}
                           onMouseLeave={e => e.currentTarget.style.background = C.sand}
                         >
-                          <span>⬇</span><span>تحميل</span>
+                          <span>⬇</span><span>تحميل التعريب</span>
                         </motion.button>
-                        <DownloadModal open={downloadOpen} onClose={() => setDownloadOpen(false)} platforms={GAME.Download_Platform} links={GAME.DownloadLink} C={C} />
+                        <DownloadModal
+                          open={downloadOpen}
+                          onClose={() => setDownloadOpen(false)}
+                          platforms={GAME.Download_Platform}
+                          links={GAME.DownloadLink}
+                          C={C}
+                        />
                       </>
                     ) : (
                       <span className="text-sm text-white/40">رابط التحميل غير متوفر</span>
@@ -355,8 +331,41 @@ animate={{
                       </Link>
                     )}
                   </div>
+                </motion.div>
+              </motion.div>
+
+              {/* ── Bottom row — extra info only, visible at 1920px+ ── */}
+              <motion.div
+                variants={itemVariants}
+                className="hidden min-[1920px]:flex flex-row gap-4 px-8 pt-2 pb-4 shrink-0 h-[210px]"
+              >
+                <div
+                  className="relative flex flex-col rounded-xl overflow-hidden grain flex-1"
+                  style={{ background: C.card, border: `1px solid ${C.border}50` }}
+                >
+                  <div className="px-6 py-3 shrink-0" style={{ borderBottom: `1px solid ${C.border}30` }} dir="rtl">
+                    <span className="text-xl tracking-[0.2em] uppercase" style={{ color: C.sand }}>معلومات إضافية</span>
+                  </div>
+                  <div className="overflow-y-auto px-6 py-3 flex items-center flex-1" dir="rtl">
+                    <div className="grid grid-cols-3 gap-x-8 gap-y-4 w-full">
+                      {[
+                        { label: "المنصة",   value: GAME.platform },
+                        { label: "الإصدار",  value: GAME.version  },
+                        { label: "الحجم",    value: GAME.size     },
+                        { label: "الحالة",   value: GAME.status   },
+                        { label: "السنة",    value: GAME.year     },
+                        { label: "عمل عليه", value: GAME.team     },
+                      ].map(({ label, value }) => (
+                        <div key={label} className="flex flex-col gap-1.5">
+                          <span className="text-xs uppercase tracking-widest opacity-60">{label}</span>
+                          <span className="text-sm font-bold text-white/80">{value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </motion.div>
+
             </motion.div>
           )}
         </AnimatePresence>
