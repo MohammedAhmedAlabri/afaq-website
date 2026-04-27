@@ -17,9 +17,9 @@ const C = {
 
 
 const FEATURED = [
-  { id: 7, className: 'row-span-2' },
+  { id: 2, className: 'row-span-2' },
   { id: 12, className: '' },
-  { id: 13, className: '' },
+  { id: 18, className: '' },
   { id: 17, className: 'col-span-2' },
   { id: 8, className: 'col-span-2' },
 ];
@@ -167,15 +167,6 @@ const LINKS = [
     ),
   },
   {
-    sub: 'تعريبات', label: 'كلاسيكية', href: '/Projects?filter=كلاسيكي',
-    color: '#D2C1B6', bg: '#1B3C53',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-      </svg>
-    ),
-  },
-  {
     sub: 'تعريبات', label: 'هاوية', href: '/Projects?filter=هاوي',
     color: '#D2C1B6', bg: '#1B3C53',
     icon: (
@@ -314,13 +305,14 @@ function BrowseCard() {
   const active = isActive('browse');
 
   return (
-    <div
+ <div
       className="relative rounded-xl overflow-hidden h-full w-full cursor-pointer"
-      style={{ background: C.card, border: `1px solid ${C.border}40`, WebkitTapHighlightColor: 'transparent' }}
-      {...bind('browse')}
+      style={{ background: C.card, border: `1px solid ${C.border}40`, WebkitTapHighlightColor: "transparent" }}
+      {...bind("browse")}
       dir="rtl"
     >
       <div className="absolute top-0 inset-x-0 h-[1px]" style={{ background: `linear-gradient(90deg, transparent, ${C.border}90, transparent)` }} />
+
       <div className="hidden sm:block">
         <Layer visible={!active}>
           <div className="flex items-center gap-[clamp(10px,3cqi,20px)]">
@@ -334,15 +326,29 @@ function BrowseCard() {
           </div>
         </Layer>
       </div>
-      <div className={`absolute inset-0 grid grid-cols-2 sm:grid-cols-4 transition-all duration-[260ms] ease-in-out pointer-events-auto ${!active ? 'opacity-100 scale-100 sm:opacity-0 sm:scale-[0.94] sm:pointer-events-none' : 'opacity-100 scale-100'}`}>
+
+      {/* 3-column grid on sm, 2-column on mobile */}
+      <div className={`absolute inset-0 grid grid-cols-2 sm:grid-cols-3 transition-all duration-[260ms] ease-in-out pointer-events-auto ${
+        !active
+          ? "opacity-100 scale-100 sm:opacity-0 sm:scale-[0.94] sm:pointer-events-none"
+          : "opacity-100 scale-100"
+      }`}>
         {LINKS.map((item, idx) => (
           <Link
             key={idx}
             href={item.href}
             className="flex flex-col items-center justify-center no-underline relative overflow-hidden gap-[clamp(2px,0.8cqi,5px)] p-[clamp(6px,2cqi,10px)] transition-[background] duration-200"
-            style={{ borderRight: idx % 2 === 0 ? `1px solid ${C.border}40` : 'none', borderBottom: idx < 2 ? `1px solid ${C.border}40` : 'none', WebkitTapHighlightColor: 'transparent' }}
+            style={{
+              // Right border: not on mobile col-2 (odd), not on sm last item (idx 2)
+              borderRight: idx % 2 !== 1 && idx !== 2
+                ? `1px solid ${C.border}40`
+                : "none",
+              // Bottom border: mobile only, top row only (idx < 2); single row on sm → no bottom border
+              borderBottom: idx < 2 ? `1px solid ${C.border}40` : "none",
+              WebkitTapHighlightColor: "transparent",
+            }}
             onMouseEnter={(e) => (e.currentTarget.style.background = item.bg)}
-            onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+            onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
           >
             <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: item.color }} />
             <div className="w-[clamp(22px,5cqi,32px)] aspect-square shrink-0" style={{ color: item.color }}>{item.icon}</div>
@@ -354,7 +360,7 @@ function BrowseCard() {
         ))}
       </div>
     </div>
-  );
+  )
 }
 
 // ─── SupportCard ──────────────────────────────────────────────────────────────
@@ -381,7 +387,7 @@ function SupportCard() {
           </div>
         </div>
       </Layer>
-      <Layer visible={isActive('support')} style={{ background: `linear-gradient(135deg, ${C.bg} 0%, ${C.card} 100%)` }}>
+      <Layer visible={isActive('support')} style={{ background: `linear-gradient(135deg, ${C.bg} 0%` }}>
         <div className="flex items-center gap-[clamp(12px,3cqi,22px)]">
           <div className="w-[clamp(32px,8cqi,46px)] aspect-square rounded-full shrink-0 flex items-center justify-center" style={{ border: '2px solid rgba(236,72,153,0.45)', background: 'rgba(236,72,153,0.1)' }}>
             <svg className="w-1/2 h-1/2 text-pink-400" fill="currentColor" viewBox="0 0 24 24">

@@ -6,6 +6,10 @@ const nextConfig = {
         protocol: 'https',
         hostname: '8upload.com',
       },
+            {
+        protocol: "https",
+        hostname: "img.youtube.com",
+      },
     ],
   },
 }

@@ -113,12 +113,13 @@ export default function GamePage() {
   const DownloadLink      = Array.isArray(game?.DownloadLink)      ? game.DownloadLink      : game?.DownloadLink      ? [game.DownloadLink]      : [];
   const Download_Platform = Array.isArray(game?.Download_Platform) ? game.Download_Platform : game?.Download_Platform ? [game.Download_Platform] : [];
 
-  const GAME = game ? {
+const GAME = game ? {
     name: game.EnName, nameAr: game.ArName,
     version: game.Status ?? "—", year: game.Year ?? "—", platform: game.Platform ?? "—",
     status: game.Status ?? "—", size: game.Size ?? "—", team: game.Team ?? "—",
     description: game.Description ?? "", article: game.Article ?? "",
     screenshots, credit_type, creditee, DownloadLink, Download_Platform,
+    youtubeId: game.youtubeId ?? null,  // ← just pass the ID directly
   } : null;
 
   return (
@@ -194,7 +195,7 @@ export default function GamePage() {
                   onMouseLeave={() => setIsHovered(false)}
                 >
                   {/* Panel header */}
-                  <div className="px-3 py-3 shrink-0 text-center" style={{ borderBottom: `1px solid ${C.border}30` }}>
+                  <div className="px-3 py-3 shrink-0 text-center">
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.span
                         key={expanded ? "exp" : "col"}
@@ -231,6 +232,7 @@ export default function GamePage() {
                     </AnimatePresence>
 
                     <AnimatePresence initial={false}>
+                      
                       {expanded && (
                         <motion.div
                           key="article"
@@ -239,8 +241,16 @@ export default function GamePage() {
                           className="pt-4 flex flex-col gap-3"
                           style={{ borderTop: `1px solid ${C.border}40` }}
                         >
+                                                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3">
+                            {GAME.credit_type.map((type, i) => (
+                              <div key={i} className="flex flex-col-1 gap-4">
+                                <p className="text-sm md:text-base lg:text-lg leading-relaxed text-white/60">{type}:</p>
+                                <p className="text-sm md:text-base lg:text-lg leading-relaxed text-white/80 font-medium">{GAME.creditee[i]}</p>
+                              </div>
+                            ))}
+                          </div>
                           {GAME.article
-                            ? <p className="text-sm md:text-base leading-loose whitespace-pre-wrap text-white/80">{GAME.article}</p>
+                            ? <p className="text-base md:text-lg font-medium leading-loose whitespace-pre-wrap text-white/80">{GAME.article}</p>
                             : <p className="text-sm text-white/40 text-center pt-4">لا يوجد مقال لهذا المشروع</p>
                           }
                         </motion.div>

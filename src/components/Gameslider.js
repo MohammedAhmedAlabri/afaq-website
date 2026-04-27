@@ -9,49 +9,74 @@ import "swiper/css/effect-fade"
 
 export default function GameGallery({ GAME }) {
   const [activeIndex, setActiveIndex] = useState(0)
+  const [videoPlaying, setVideoPlaying] = useState(false)
   const swiperRef = useRef(null)
   const activeThumbRef = useRef(null)
 
+  // ── Build unified slide list: video first (if present), then screenshots ──
+  const hasVideo = !!GAME.youtubeId
+  const slides = [
+    ...GAME.screenshots.map((src) => ({ type: "image", src })),
+        ...(hasVideo ? [{ type: "video", youtubeId: GAME.youtubeId }] : []),
+
+  ]
+const VIDEO_IDX = hasVideo ? slides.length - 1 : -1 // video is last if it exists
   useEffect(() => {
     activeThumbRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
   }, [activeIndex])
 
-  if (!GAME.screenshots.length) {
+  // ── Pause autoplay on video slide; resume + reset video on any other slide ──
+  useEffect(() => {
+    const swiper = swiperRef.current
+    if (!swiper) return
+    if (activeIndex === VIDEO_IDX) {
+      swiper.autoplay.stop()
+    } else {
+      setVideoPlaying(false) // unmounts iframe → video stops
+      swiper.autoplay.start()
+    }
+  }, [activeIndex]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!slides.length) {
     return (
-      <div className="w-full h-full flex items-center justify-center" style={{ color: "rgba(255,255,255,0.3)", fontSize: 14 }}>
+      <div
+        className="w-full h-full flex items-center justify-center"
+        style={{ color: "rgba(255,255,255,0.3)", fontSize: 14 }}
+      >
         لا توجد لقطات شاشة
       </div>
     )
   }
 
   return (
-<div
-  className="relative w-full h-[300px] md:h-full md:min-h-[400px] flex"
-  dir="rtl"
-  style={{
-    background: "#1B3C53",
-    boxShadow: "0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06)",
-  }}
->
-{/* ── Thumbnail strip ── */}
-<div
-  className="hidden md:flex flex-col gap-2 overflow-y-auto py-2 px-1.5 shrink-0"
-  style={{
-    width: 120,                              // 90 → 120
-    background: "rgba(0,0,0,0.4)",
-    borderLeft: "1px solid rgba(255,255,255,0.07)",  // subtle divider
-    scrollbarWidth: "none",
-    msOverflowStyle: "none",
-    minHeight: 0,                            // lets flexbox shrink it correctly
-  }}
->
-        {GAME.screenshots.map((src, i) => (
+    <div
+      className="relative w-full h-[300px] md:h-full md:min-h-[400px] flex"
+      dir="rtl"
+      style={{
+        background: "#1B3C53",
+        boxShadow: "0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06)",
+      }}
+    >
+      {/* ── Thumbnail strip ── */}
+      <div
+        className="hidden md:flex flex-col gap-2 overflow-y-auto py-2 px-1.5 shrink-0"
+        style={{
+          width: 120,
+          background: "rgba(0,0,0,0.4)",
+          borderLeft: "1px solid rgba(255,255,255,0.07)",
+          scrollbarWidth: "none",
+          msOverflowStyle: "none",
+          minHeight: 0,
+        }}
+      >
+        {slides.map((slide, i) => (
           <button
             key={i}
             ref={activeIndex === i ? activeThumbRef : null}
             onClick={() => {
-              swiperRef.current?.slideTo(i)
-              swiperRef.current?.autoplay.start() // restart timer on manual click
+              // slideToLoop uses real index — correct for loop mode
+              swiperRef.current?.slideToLoop(i)
+              if (i !== VIDEO_IDX) swiperRef.current?.autoplay.start()
             }}
             className="relative shrink-0 rounded overflow-hidden"
             style={{
@@ -66,35 +91,70 @@ export default function GameGallery({ GAME }) {
               transition: "all 0.25s ease",
             }}
           >
-            <Image
-              src={src}
-              alt={`Thumbnail ${i + 1}`}
-              fill
-              sizes="90px"
-              className="object-cover"
-            />
-
-            {/* Progress bar on active thumbnail */}
-            {activeIndex === i && (
-              <div
-                className="absolute bottom-0 left-0 right-0"
-                style={{ height: 2, background: "rgba(255,255,255,0.15)" }}
-              >
-                <div
-                  key={activeIndex} // re-mounts to restart animation
-                  style={{
-                    height: "100%",
-                    background: "white",
-                    animation: "thumbProgress 5s linear forwards",
-                  }}
+            {/* ── Video thumbnail ── */}
+            {slide.type === "video" ? (
+              <>
+                <Image
+                  src={`https://img.youtube.com/vi/${slide.youtubeId}/mqdefault.jpg`}
+                  alt="YouTube video"
+                  fill
+                  sizes="120px"
+                  className="object-cover"
                 />
-              </div>
+                {/* YouTube badge */}
+                <div
+                  className="absolute inset-0 flex items-center justify-center"
+                  style={{ background: "rgba(0,0,0,0.4)" }}
+                >
+                  <div
+                    style={{
+                      background: "#FF0000",
+                      borderRadius: 4,
+                      width: 28,
+                      height: 20,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="white">
+                      <path d="M3 2l5 3-5 3V2z" />
+                    </svg>
+                  </div>
+                </div>
+              </>
+            ) : (
+              /* ── Image thumbnail ── */
+              <>
+                <Image
+                  src={slide.src}
+                  alt={`Thumbnail ${i + 1}`}
+                  fill
+                  sizes="120px"
+                  className="object-cover"
+                />
+                {/* Progress bar — only on active image slides */}
+                {activeIndex === i && (
+                  <div
+                    className="absolute bottom-0 left-0 right-0"
+                    style={{ height: 2, background: "rgba(255,255,255,0.15)" }}
+                  >
+                    <div
+                      key={activeIndex}
+                      style={{
+                        height: "100%",
+                        background: "white",
+                        animation: "thumbProgress 5s linear forwards",
+                      }}
+                    />
+                  </div>
+                )}
+              </>
             )}
           </button>
         ))}
       </div>
 
-      {/* Mobile progress dots */}
       <style>{`
         @keyframes thumbProgress { from { width: 0% } to { width: 100% } }
       `}</style>
@@ -108,42 +168,124 @@ export default function GameGallery({ GAME }) {
           fadeEffect={{ crossFade: true }}
           loop={true}
           autoplay={{ delay: 5000, disableOnInteraction: false }}
-          onSwiper={(swiper) => { swiperRef.current = swiper }}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper
+            // If video is the very first slide, stop autoplay immediately on mount
+            if (hasVideo && VIDEO_IDX === 0) swiper.autoplay.stop()
+          }}
           onSlideChange={(s) => setActiveIndex(s.realIndex)}
           style={{ width: "100%", height: "100%" }}
         >
-          {GAME.screenshots.map((src, i) => (
+          {slides.map((slide, i) => (
             <SwiperSlide key={i} className="!w-full !h-full">
-              <div className="relative w-full h-full">
-                <Image
-                  src={src}
-                  alt={`Screenshot ${i + 1}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 80vw"
-                  className="object-contain"
-                  priority={i === 0}
-                />
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%)",
-                  }}
-                />
-              </div>
+              {slide.type === "video" ? (
+                /* ── Video slide ── */
+                <div className="relative w-full h-full" style={{ background: "#000" }}>
+                  {videoPlaying ? (
+                    /* Actual YouTube embed — loads only after user clicks play */
+                    <iframe
+                      src={`https://www.youtube.com/embed/${slide.youtubeId}?autoplay=1&rel=0&modestbranding=1&color=white`}
+                      title="YouTube video player"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      className="absolute inset-0 w-full h-full"
+                      style={{ border: "none" }}
+                    />
+                  ) : (
+                    /* Click-to-play poster */
+                    <button
+                      className="relative w-full h-full group"
+                      onClick={() => {
+                        setVideoPlaying(true)
+                        swiperRef.current?.autoplay.stop()
+                      }}
+                      aria-label="تشغيل الفيديو"
+                    >
+                      {/* Poster image — tries maxresdefault, falls back silently */}
+                      <Image
+                        src={`https://img.youtube.com/vi/${slide.youtubeId}/maxresdefault.jpg`}
+                        alt="YouTube video poster"
+                        fill
+                        className="object-cover"
+                      />
+
+                      {/* Dark scrim */}
+                      <div
+                        className="absolute inset-0"
+                        style={{ background: "rgba(0,0,0,0.45)" }}
+                      />
+
+                      {/* Play button */}
+                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                        <div
+                          className="group-hover:scale-110 transition-transform duration-200"
+                          style={{
+                            width: 80,
+                            height: 56,
+                            background: "#FF0000",
+                            borderRadius: 14,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            boxShadow: "0 6px 24px rgba(0,0,0,0.5)",
+                          }}
+                        >
+                          <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </div>
+                        <span
+                          style={{
+                            color: "rgba(255,255,255,0.75)",
+                            fontSize: 13,
+                            letterSpacing: "0.04em",
+                          }}
+                        >
+                          شاهد الفيديو
+                        </span>
+                      </div>
+                    </button>
+                  )}
+                </div>
+              ) : (
+                /* ── Screenshot slide ── */
+                <div className="relative w-full h-full">
+                  <Image
+                    src={slide.src}
+                    alt={`Screenshot ${i + 1}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 80vw"
+                    className="object-contain"
+                    priority={i === 0}
+                  />
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%)",
+                    }}
+                  />
+                </div>
+              )}
             </SwiperSlide>
           ))}
         </Swiper>
 
-        {/* Mobile dots */}
+        {/* Mobile dots — video dot tinted red */}
         <div className="absolute bottom-3 left-0 right-0 z-10 flex md:hidden justify-center gap-1.5 pointer-events-none">
-          {GAME.screenshots.map((_, i) => (
+          {slides.map((slide, i) => (
             <div
               key={i}
               className="rounded-full transition-all duration-300"
               style={{
                 width: activeIndex === i ? "20px" : "6px",
                 height: "4px",
-                background: activeIndex === i ? "white" : "rgba(255,255,255,0.25)",
+                background:
+                  activeIndex === i
+                    ? slide.type === "video"
+                      ? "#FF4444"
+                      : "white"
+                    : "rgba(255,255,255,0.25)",
               }}
             />
           ))}

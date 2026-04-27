@@ -1,4 +1,7 @@
-import Link from "next/link";
+"use client"
+
+import { useState } from "react"
+import LegalModal from "@/components/LegalModal" // adjust path
 
 const SOCIALS = [
   {
@@ -28,55 +31,62 @@ const SOCIALS = [
 ];
 
 const LEGAL_LINKS = [
-  { label: "إخلاء المسؤولية", href: "/disclaimer" },
-  { label: "إشعار الخصوصية", href: "/privacy" },
-  { label: "سياسة المحتوى", href: "/content-policy" },
-];
+  { label: "إخلاء المسؤولية",  type: "disclaimer"      },
+  { label: "إشعار الخصوصية",   type: "privacy"         },
+  { label: "سياسة المحتوى",    type: "content-policy"  },
+]
 
 export default function Footer() {
+  const [activeModal, setActiveModal] = useState(null)
+
   return (
-    <footer
-      dir="rtl"
-      className="mt-auto bg-[#234C6A]"
-    >
-      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-10">
-        {/* Single compact row */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3">
+    <>
+      <footer dir="rtl" className="mt-auto bg-[#234C6A]">
+        <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3">
 
-          {/* Social icons */}
-          <div className="flex items-center gap-1">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-400 transition hover:bg-[#234C6A] hover:text-[#D2C1B6] focus:outline-none focus:ring-2 focus:ring-gray-300"
-              >
-                {s.icon}
-              </a>
-            ))}
-          </div>
-
-          {/* Legal links */}
-          <nav aria-label="روابط قانونية">
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
-              {LEGAL_LINKS.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-xs text-gray-400 transition hover:text-[#D2C1B6]"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
+            {/* Social icons — unchanged */}
+            <div className="flex items-center gap-1">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-400 transition hover:bg-[#234C6A] hover:text-[#D2C1B6] focus:outline-none focus:ring-2 focus:ring-gray-300"
+                >
+                  {s.icon}
+                </a>
               ))}
-            </ul>
-          </nav>
+            </div>
 
+            {/* Legal links — same look, modal behavior */}
+            <nav aria-label="روابط قانونية">
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                {LEGAL_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <button
+                      onClick={() => setActiveModal(link.type)}
+                      className="text-xs text-gray-400 transition hover:text-[#D2C1B6] bg-transparent border-none p-0 cursor-pointer"
+                    >
+                      {link.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+          </div>
         </div>
-      </div>
-    </footer>
-  );
+      </footer>
+
+      {/* Single modal instance, swaps content via `type` */}
+      <LegalModal
+        open={activeModal !== null}
+        onClose={() => setActiveModal(null)}
+        type={activeModal}
+      />
+    </>
+  )
 }
