@@ -328,7 +328,7 @@ function BrowseCard() {
       </div>
 
       {/* 3-column grid on sm, 2-column on mobile */}
-      <div className={`absolute inset-0 grid grid-cols-2 sm:grid-cols-3 transition-all duration-[260ms] ease-in-out pointer-events-auto ${
+      <div className={`absolute inset-0 grid grid-cols-3 sm:grid-cols-3 transition-all duration-[260ms] ease-in-out pointer-events-auto ${
         !active
           ? "opacity-100 scale-100 sm:opacity-0 sm:scale-[0.94] sm:pointer-events-none"
           : "opacity-100 scale-100"

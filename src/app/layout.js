@@ -1,11 +1,25 @@
 import "./globals.css";
-const navigationLinks = [
-  { name: 'الصفحة الرئيسية', href: '/', current: true },
-  { name: 'مشاريعنا', href: '/', current: false },
-  { name: 'من نحن', href: '/', current: false },
-  { name: 'تواصل معنا', href: '/', current: false }
-]
-import Splashscreen from "@/components/Splashscreen";
+export const metadata = {
+  title: 'فريق آفاق التعريب',
+  description: 'Arabic game localization team',
+  keywords: ['تعريب', 'ألعاب', 'Arabic games'],
+  openGraph: {
+    title: 'فريق آفاق التعريب',
+    description: 'Arabic game localization team',
+    url: 'https://your-site.com',
+    siteName: 'Afaq',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: 'ar_SA',
+    type: 'website',
+  },
+};
+
 export default function Layout({ children }) {
   return (
     <html>

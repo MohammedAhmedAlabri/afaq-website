@@ -10,6 +10,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import DownloadModal from "@/components/DownloadModal";
 
+
 const C = {
   bg:     '#1B3C53',
   card:   '#234C6A',
@@ -74,7 +75,7 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.4, 0, 0.2, 1] } },
 };
 
-export default function GamePage() {
+export default function GamePage({ params }) {
   const { id } = useParams();
   const { slug } = useParams();
   const [game, setGame]       = useState(null);
@@ -385,3 +386,4 @@ const GAME = game ? {
     </div>
   );
 }
+
