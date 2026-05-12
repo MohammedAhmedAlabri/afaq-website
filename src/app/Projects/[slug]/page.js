@@ -328,19 +328,6 @@ const GAME = game ? {
                     ) : (
                       <span className="text-sm text-white/40">رابط التحميل غير متوفر</span>
                     )}
-                    {game.DownloadLink && (
-                      <Link href="https://www.youtube.com/watch?v=LjyijG9vDz8" target="_blank" rel="noopener noreferrer">
-                        <motion.button
-                          whileHover={{ scale: 1.04, borderColor: C.sand, color: C.sand }}
-                          whileTap={{ scale: 0.96 }}
-                          transition={{ type: "spring", stiffness: 340, damping: 22 }}
-                          className="text-sm md:text-base px-3 md:px-4 py-2 rounded-lg whitespace-nowrap transition-all"
-                          style={{ border: `1px solid ${C.border}80`, color: C.sand, background: 'transparent' }}
-                        >
-                          لكيفية التثبيت
-                        </motion.button>
-                      </Link>
-                    )}
                   </div>
                 </motion.div>
               </motion.div>
