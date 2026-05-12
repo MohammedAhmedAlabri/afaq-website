@@ -15,16 +15,13 @@ const navigation = [
 
 const SPRING = { type: 'spring', stiffness: 340, damping: 30 }
 
-// Heights (px) ─────────────────────────────────────────────────────────────
-const DESKTOP_COLLAPSED = 46
-const DESKTOP_EXPANDED  = 72   // scrolled uses 64
-const MOBILE_H          = 64
+const DESKTOP_H = 64   // single fixed desktop height
+const MOBILE_H  = 64
 
 export default function Navbar() {
-  const [desktopExpanded, setDesktopExpanded] = useState(false)
-  const [mobileOpen,      setMobileOpen]      = useState(false)
-  const [scrolled,        setScrolled]        = useState(false)
-  const [isDesktop,       setIsDesktop]       = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled,   setScrolled]   = useState(false)
+  const [isDesktop,  setIsDesktop]  = useState(false)
 
   const mobilePillRef = useRef(null)
   const pathname      = usePathname()
@@ -41,7 +38,6 @@ export default function Navbar() {
   // Close menus on navigation
   useEffect(() => {
     setMobileOpen(false)
-    setDesktopExpanded(false)
   }, [pathname])
 
   // Scroll detection
@@ -66,25 +62,15 @@ export default function Navbar() {
   const isActive = (href) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href)
 
-  // ── Computed header height ────────────────────────────────────────────────
-  const headerH = isDesktop
-    ? desktopExpanded
-      ? scrolled ? 64 : DESKTOP_EXPANDED
-      : DESKTOP_COLLAPSED
-    : MOBILE_H
-
-  // ── Whether desktop content is interactive ────────────────────────────────
-  const navVisible = isDesktop ? desktopExpanded : true
+  const headerH = isDesktop ? DESKTOP_H : MOBILE_H
 
   return (
     <div dir="rtl" className="relative z-50">
 
-      {/* ─── Animated Header ────────────────────────────────────────────── */}
+      {/* ─── Header ─────────────────────────────────────────────────────── */}
       <motion.header
         animate={{ height: headerH }}
         transition={SPRING}
-        onMouseEnter={() => isDesktop && setDesktopExpanded(true)}
-        onMouseLeave={() => isDesktop && setDesktopExpanded(false)}
         className={[
           'fixed top-0 inset-x-0 z-50 overflow-hidden',
           'transition-[background-color,box-shadow] duration-300 ease-in-out',
@@ -99,38 +85,24 @@ export default function Navbar() {
           {/* ── Left slot: desktop nav OR mobile pill ─────────────────── */}
           <div className="flex items-center flex-1 justify-start">
 
-            {/* Desktop nav links */}
-            <motion.div
-              animate={{
-                opacity: navVisible ? 1 : 0,
-                y:       navVisible ? 0 : -10,
-              }}
-              transition={{ duration: 0.22, delay: navVisible ? 0.07 : 0 }}
-              aria-hidden={!navVisible}
-              className="hidden lg:flex items-center gap-1"
-            >
-              {navigation.map((item, i) => (
-                <motion.div
+            {/* Desktop nav links — always visible */}
+            <div className="hidden lg:flex items-center gap-1">
+              {navigation.map((item) => (
+                <Link
                   key={item.name}
-                  animate={{ opacity: navVisible ? 1 : 0, y: navVisible ? 0 : -6 }}
-                  transition={{ duration: 0.2, delay: navVisible ? 0.08 + i * 0.055 : 0 }}
+                  href={item.href}
+                  className={[
+                    'block px-4 py-2 rounded-full font-medium text-sm xl:text-base',
+                    'transition-all duration-200 active:scale-95',
+                    isActive(item.href)
+                      ? 'text-white bg-white/15'
+                      : 'text-white/80 hover:text-white hover:bg-white/10',
+                  ].join(' ')}
                 >
-                  <Link
-                    href={item.href}
-                    tabIndex={navVisible ? 0 : -1}
-                    className={[
-                      'block px-4 py-2 rounded-full font-medium text-sm xl:text-base',
-                      'transition-all duration-200 active:scale-95',
-                      isActive(item.href)
-                        ? 'text-white bg-white/15'
-                        : 'text-white/80 hover:text-white hover:bg-white/10',
-                    ].join(' ')}
-                  >
-                    {item.name}
-                  </Link>
-                </motion.div>
+                  {item.name}
+                </Link>
               ))}
-            </motion.div>
+            </div>
 
             {/* Mobile pill */}
             <div ref={mobilePillRef} className="flex lg:hidden">
@@ -160,8 +132,8 @@ export default function Navbar() {
                       className="flex"
                     >
                       {mobileOpen
-                        ? <XMarkIcon   className="w-[18px] h-[18px]" aria-hidden="true" />
-                        : <Bars3Icon   className="w-[18px] h-[18px]" aria-hidden="true" />
+                        ? <XMarkIcon className="w-[18px] h-[18px]" aria-hidden="true" />
+                        : <Bars3Icon className="w-[18px] h-[18px]" aria-hidden="true" />
                       }
                     </motion.span>
                   </AnimatePresence>
@@ -211,80 +183,51 @@ export default function Navbar() {
 
           </div>
 
-          {/* ── Center: Logo ──────────────────────────────────────────── */}
+          {/* ── Center: Logo ─────────────────────────────────────────── */}
           <div className="flex-shrink-0 px-6 sm:px-10 lg:px-14">
             <Link
               href="/"
               aria-label="الصفحة الرئيسية"
               className="group block outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg"
             >
-              <motion.div
-                animate={{ scale: desktopExpanded ? 1 : 0.78 }}
-                transition={SPRING}
-              >
-                <Image
-                  src={logo}
-                  alt="شعار الشركة"
-                  priority
-                  className="h-8 sm:h-9 lg:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                />
-              </motion.div>
+              <Image
+                src={logo}
+                alt="شعار الشركة"
+                priority
+                className="h-8 sm:h-9 lg:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
             </Link>
           </div>
 
-          {/* ── Right slot: CTA ───────────────────────────────────────── */}
+          {/* ── Right slot: CTA ──────────────────────────────────────── */}
           <div className="flex items-center flex-1 justify-end">
-            <motion.div
-              animate={{
-                opacity: navVisible ? 1 : 0,
-                y:       navVisible ? 0 : -10,
-              }}
-              transition={{ duration: 0.22, delay: navVisible ? 0.13 : 0 }}
-              aria-hidden={!navVisible}
+            <Link
+              href="/Aboutus#contact"
+              className={[
+                'hidden sm:inline-flex items-center gap-2',
+                'px-4 py-2 rounded-full font-medium border border-white/25',
+                'text-white/90 hover:bg-white hover:text-[#234C6A] hover:border-transparent',
+                'transition-all duration-200 active:scale-95 text-sm lg:text-base',
+              ].join(' ')}
             >
-              <Link
-                href="/Aboutus#contact"
-                tabIndex={navVisible ? 0 : -1}
-                className={[
-                  'hidden sm:inline-flex items-center gap-2',
-                  'px-4 py-2 rounded-full font-medium border border-white/25',
-                  'text-white/90 hover:bg-white hover:text-[#234C6A] hover:border-transparent',
-                  'transition-all duration-200 active:scale-95 text-sm lg:text-base',
-                ].join(' ')}
+              <span>تواصل معنا</span>
+              <svg
+                className="w-4 h-4 rotate-180"
+                fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" strokeWidth={2}
+                aria-hidden="true"
               >
-                <span>تواصل معنا</span>
-                <svg
-                  className="w-4 h-4 rotate-180"
-                  fill="none" viewBox="0 0 24 24"
-                  stroke="currentColor" strokeWidth={2}
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </Link>
-            </motion.div>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </Link>
           </div>
 
         </div>
-
-        {/* ── Hover hint line (collapsed state only) ────────────────── */}
-        <AnimatePresence>
-          {isDesktop && !desktopExpanded && (
-            <motion.div
-              key="hint"
-              initial={{ scaleX: 0, opacity: 0 }}
-              animate={{ scaleX: 1, opacity: 1 }}
-              exit={{    scaleX: 0, opacity: 0 }}
-              transition={{ duration: 0.4, ease: 'easeOut' }}
-              className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent origin-center"
-            />
-          )}
-        </AnimatePresence>
       </motion.header>
 
-      {/* ─── Spacer: uses collapsed height on desktop so content sits close ── */}
+      {/* ─── Spacer ──────────────────────────────────────────────────── */}
       <div
-        style={{ height: isDesktop ? DESKTOP_COLLAPSED : MOBILE_H }}
+        style={{ height: isDesktop ? DESKTOP_H : MOBILE_H }}
         aria-hidden="true"
       />
     </div>

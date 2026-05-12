@@ -1,9 +1,103 @@
-
 "use client"
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 
-// ─── Pay Button ─────────────────────────────────────────────
+// ─── Shimmer Keyframe ─────────────────────────────────────────
+const shimmerStyle = `
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.10) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+`
+
+function SkeletonBlock({ className = "", style = {} }) {
+  return <div className={`skeleton ${className}`} style={style} />
+}
+
+// ─── Skeleton layout ──────────────────────────────────────────
+function ModalSkeleton({ C }) {
+  return (
+    <div
+      className="relative w-full max-w-4xl rounded-2xl overflow-hidden flex flex-col sm:flex-row"
+      style={{
+        background: C.card,
+        border: `1px solid ${C.border}50`,
+        boxShadow: "0 32px 80px rgba(0,0,0,0.7)",
+        maxHeight: "calc(100dvh - 2rem)",
+      }}
+    >
+      {/* LEFT column */}
+      <div dir="rtl" className="flex flex-col flex-1 min-w-0">
+        <div
+          className="px-5 py-4 flex items-center justify-between shrink-0"
+          style={{ borderBottom: `1px solid ${C.border}30`, background: C.card }}
+        >
+          <SkeletonBlock style={{ width: 110, height: 18 }} />
+        </div>
+        <div className="flex flex-col gap-2 p-4">
+          {[1, 2, 3].map((i) => (
+            <div
+              key={i}
+              className="flex items-center gap-3 px-4 py-3 rounded-xl"
+              style={{ background: `${C.border}18`, border: `1px solid ${C.border}28` }}
+            >
+              <SkeletonBlock style={{ flex: 1, height: 14 }} />
+              <SkeletonBlock style={{ width: 14, height: 14, borderRadius: "0.25rem" }} />
+            </div>
+          ))}
+        </div>
+        <div className="mt-auto mx-4 mb-4 p-4 flex flex-col items-center gap-3">
+          <SkeletonBlock style={{ width: 200, height: 13 }} />
+          <div className="flex gap-2">
+            <SkeletonBlock style={{ width: 88, height: 36, borderRadius: "0.75rem" }} />
+            <SkeletonBlock style={{ width: 88, height: 36, borderRadius: "0.75rem" }} />
+          </div>
+        </div>
+      </div>
+
+      {/* Divider */}
+      <div
+        className="shrink-0 sm:w-px sm:h-auto h-px w-auto self-stretch"
+        style={{ background: `${C.border}22` }}
+      />
+
+      {/* RIGHT column */}
+      <div className="flex flex-col sm:w-[540px] shrink-0 w-full">
+        <div
+          className="px-4 py-4 flex items-center gap-2 shrink-0"
+          style={{ borderBottom: `1px solid ${C.border}30` }}
+        >
+          <SkeletonBlock style={{ width: 120, height: 18 }} />
+        </div>
+        <div className="relative flex-1 min-h-0 hidden sm:block" style={{ minHeight: 480 }}>
+          <SkeletonBlock style={{ position: "absolute", inset: 0, borderRadius: 0 }} />
+          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="10 8 16 12 10 16 10 8" fill="rgba(255,255,255,0.15)" stroke="none" />
+            </svg>
+          </div>
+        </div>
+        <div className="sm:hidden relative w-full" style={{ paddingBottom: "56.25%" }}>
+          <SkeletonBlock style={{ position: "absolute", inset: 0, borderRadius: 0 }} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ─── Pay Button ───────────────────────────────────────────────
 function PayBtn({ href, bg, icon, children }) {
   return (
     <motion.a
@@ -22,21 +116,17 @@ function PayBtn({ href, bg, icon, children }) {
   )
 }
 
-// ─── Support Section ────────────────────────────────────────
+// ─── Support Section ──────────────────────────────────────────
 function SupportSection({ C }) {
   return (
-    <div
-      className="mx-4 mb-4 rounded-2xl overflow-hidden"
-    >
+    <div className="mx-4 mb-4 rounded-2xl overflow-hidden">
       <div className="h-px w-full" />
-
       <div className="p-4 flex flex-col items-center text-center" dir="rtl">
         <div className="flex items-center gap-3 mb-3">
-          <div>
-            <p className="text-sm mt-0.5" style={{ color: "rgba(255,255,255,0.55)" }}>دعمك يساعدنا على الاستمرار والتطور</p>
-          </div>
+          <p className="text-sm mt-0.5" style={{ color: "rgba(255,255,255,0.55)" }}>
+            دعمك يساعدنا على الاستمرار والتطور
+          </p>
         </div>
-
         <div className="flex gap-2 flex-wrap justify-center">
           <PayBtn
             href="https://ko-fi.com"
@@ -47,7 +137,6 @@ function SupportSection({ C }) {
               </svg>
             }
           >Ko-fi</PayBtn>
-
           <PayBtn
             href="https://paypal.com"
             bg="linear-gradient(135deg, #009cde, #003087)"
@@ -64,142 +153,167 @@ function SupportSection({ C }) {
   )
 }
 
-// ─── Download Modal ─────────────────────────────────────────
+// ─── Download Modal ───────────────────────────────────────────
 export default function DownloadModal({ open, onClose, platforms, links, C }) {
+  const [iframeLoaded, setIframeLoaded] = useState(false)
+  const iframeRef = useRef(null)
+
+  // Reset iframe loaded state every time modal opens
+  useEffect(() => {
+    if (open) {
+      setIframeLoaded(false)
+    }
+  }, [open])
+
   return (
-    <AnimatePresence>
-      {open && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            key="backdrop"
-            className="fixed inset-0 z-50"
-            style={{ background: "rgba(0,0,0,0.72)", backdropFilter: "blur(8px)" }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            onClick={onClose}
-          />
+    <>
+      <style>{shimmerStyle}</style>
 
-          {/* Modal wrapper — full viewport, scrollable on small screens */}
-          <motion.div
-            key="modal"
-            className="fixed z-50 inset-0 flex items-center justify-center p-4 sm:p-6"
-            initial={{ opacity: 0, scale: 0.93, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.93, y: 18 }}
-            transition={{ type: "spring", stiffness: 340, damping: 26 }}
-            onClick={onClose}
-          >
-            <div
-              className="relative w-full max-w-4xl rounded-2xl overflow-hidden
-                          flex flex-col sm:flex-row"
-              style={{
-                background: C.card,
-                border: `1px solid ${C.border}50`,
-                boxShadow: "0 32px 80px rgba(0,0,0,0.7)",
-                maxHeight: "calc(100dvh - 2rem)",
-                overflowY: "auto",
-              }}
-              onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {open && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              key="backdrop"
+              className="fixed inset-0 z-50"
+              style={{ background: "rgba(0,0,0,0.72)", backdropFilter: "blur(8px)" }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={onClose}
+            />
+
+            {/* Modal wrapper */}
+            <motion.div
+              key="modal"
+              className="fixed z-50 inset-0 flex items-center justify-center p-4 sm:p-6"
+              initial={{ opacity: 0, scale: 0.93, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.93, y: 18 }}
+              transition={{ type: "spring", stiffness: 340, damping: 26 }}
+              onClick={onClose}
             >
+              {/* ── Skeleton overlays the modal until iframe is ready ── */}
+              <AnimatePresence>
+                {!iframeLoaded && (
+                  <motion.div
+                    key="skeleton"
+                    className="absolute inset-0 flex items-center justify-center p-4 sm:p-6 z-10"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <ModalSkeleton C={C} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-              {/* ══ LEFT / TOP column: header + download links + support ══ */}
-              <div dir="rtl" className="flex flex-col flex-1 min-w-0">
-
-                {/* Header */}
-                <div
-                  className="px-5 py-4 flex items-center justify-between shrink-0 sticky top-0 z-10"
-                  style={{
-                    borderBottom: `1px solid ${C.border}30`,
-                    background: C.card,
-                  }}
-                >
-                  
-                  <span className="text-base font-semibold tracking-wide" style={{ color: C.sand }}>
-                    روابط التحميل
-                  </span>
-
-                </div>
-
-                {/* Download links */}
-                <div className="flex flex-col gap-2 p-4">
-                  {platforms.map((platform, i) => (
-                    <motion.a
-                      key={i}
-                      href={links[i]}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 px-4 py-3 rounded-xl"
-                      style={{
-                        background: `${C.border}18`,
-                        border: `1px solid ${C.border}28`,
-                      }}
-                      whileHover={{ scale: 1.02, background: `${C.border}38` }}
-                      whileTap={{ scale: 0.97 }}
-                      transition={{ type: "spring", stiffness: 340, damping: 22 }}
-                    >
-                      <span className="flex-1 text-sm font-medium text-white/80">{platform}</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7" />
-                        <polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </motion.a>
-                  ))}
-                </div>
-
-                {/* Support — pinned to bottom on desktop, natural flow on mobile */}
-                <div className="mt-auto">
-                  <SupportSection C={C} />
-                </div>
-              </div>
-
-              {/* ══ Divider: vertical on desktop, horizontal on mobile ══ */}
+              {/* ── Real modal (always mounted so iframe starts loading immediately) ── */}
               <div
-                className="shrink-0 sm:w-px sm:h-auto h-px w-auto self-stretch"
-                style={{ background: `${C.border}22` }}
-              />
-<div className="flex flex-col sm:w-[540px] shrink-0 w-full">
-                {/* Video header */}
+                className="relative w-full max-w-4xl rounded-2xl overflow-hidden flex flex-col sm:flex-row"
+                style={{
+                  background: C.card,
+                  border: `1px solid ${C.border}50`,
+                  boxShadow: "0 32px 80px rgba(0,0,0,0.7)",
+                  maxHeight: "calc(100dvh - 2rem)",
+                  overflowY: "auto",
+                  // Invisible until iframe fires onLoad
+                  opacity: iframeLoaded ? 1 : 0,
+                  transition: "opacity 0.3s ease",
+                  pointerEvents: iframeLoaded ? "auto" : "none",
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* LEFT column */}
+                <div dir="rtl" className="flex flex-col flex-1 min-w-0">
+                  <div
+                    className="px-5 py-4 flex items-center justify-between shrink-0 sticky top-0 z-10"
+                    style={{ borderBottom: `1px solid ${C.border}30`, background: C.card }}
+                  >
+                    <span className="text-base font-semibold tracking-wide" style={{ color: C.sand }}>
+                      روابط التحميل
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col gap-2 p-4">
+                    {platforms.map((platform, i) => (
+                      <motion.a
+                        key={i}
+                        href={links[i]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 px-4 py-3 rounded-xl"
+                        style={{ background: `${C.border}18`, border: `1px solid ${C.border}28` }}
+                        whileHover={{ scale: 1.02, background: `${C.border}38` }}
+                        whileTap={{ scale: 0.97 }}
+                        transition={{ type: "spring", stiffness: 340, damping: 22 }}
+                      >
+                        <span className="flex-1 text-sm font-medium text-white/80">{platform}</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          <line x1="7" y1="17" x2="17" y2="7" />
+                          <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                      </motion.a>
+                    ))}
+                  </div>
+
+                  <div className="mt-auto">
+                    <SupportSection C={C} />
+                  </div>
+                </div>
+
+                {/* Divider */}
                 <div
-                  className="px-4 py-4 flex items-center gap-2 shrink-0"
-                  style={{ borderBottom: `1px solid ${C.border}30` }}
-                >
-                  <span className="text-base font-semibold tracking-wide" style={{ color: C.sand }}>
-                    طريقة التثبيت
-                  </span>
-                
-                </div>
+                  className="shrink-0 sm:w-px sm:h-auto h-px w-auto self-stretch"
+                  style={{ background: `${C.border}22` }}
+                />
 
-                <div className="relative flex-1 min-h-0 hidden sm:block" style={{ minHeight: "480px"   }}>
-                  <iframe
-                    src="https://www.youtube.com/embed/LjyijG9vDz8"
-                    title="طريقة التثبيت"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="absolute inset-0 w-full h-full"
-                    style={{ display: "block", border: "none" }}
-                  />
-                </div>
+                {/* RIGHT column */}
+                <div className="flex flex-col sm:w-[540px] shrink-0 w-full">
+                  <div
+                    className="px-4 py-4 flex items-center gap-2 shrink-0"
+                    style={{ borderBottom: `1px solid ${C.border}30` }}
+                  >
+                    <span className="text-base font-semibold tracking-wide" style={{ color: C.sand }}>
+                      طريقة التثبيت
+                    </span>
+                  </div>
 
-                {/* Mobile-only: 16:9 aspect ratio iframe */}
-                <div className="sm:hidden relative w-full" style={{ paddingBottom: "56.25%" }}>
-                  <iframe
-                    src="https://www.youtube.com/embed/LjyijG9vDz8"
-                    title="طريقة التثبيت"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="absolute inset-0 w-full h-full"
-                    style={{ display: "block", border: "none" }}
-                  />
-                </div>
+                  {/* Desktop iframe */}
+                  <div className="relative flex-1 min-h-0 hidden sm:block" style={{ minHeight: "480px" }}>
+                    <iframe
+                      ref={iframeRef}
+                      src="https://www.youtube.com/embed/LjyijG9vDz8"
+                      title="طريقة التثبيت"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="absolute inset-0 w-full h-full"
+                      style={{ display: "block", border: "none" }}
+                      onLoad={() => setIframeLoaded(true)}
+                    />
+                  </div>
 
+                  {/* Mobile iframe */}
+                  <div className="sm:hidden relative w-full" style={{ paddingBottom: "56.25%" }}>
+                    <iframe
+                      src="https://www.youtube.com/embed/LjyijG9vDz8"
+                      title="طريقة التثبيت"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="absolute inset-0 w-full h-full"
+                      style={{ display: "block", border: "none" }}
+                      onLoad={() => setIframeLoaded(true)}
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
   )
 }
