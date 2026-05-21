@@ -19,11 +19,11 @@ export async function generateMetadata({ params }) {
     }
 
     return {
-      title: `${game.ArName} | آفاق التعريب`,
+      title: `${game.ArName}`,
       description: game.Description | `تعرف على ${game.ArName}`,
       keywords: [game.ArName, game.EnName, game.Platform, "ألعاب", "تعريب"].filter(Boolean),
       openGraph: {
-        title: game.ArName,
+        title: game.ArName && game.ArName.length > 0 ? game.ArName : `مشروع ${game.EnName || 'غير معروف'}`,
         description: game.Description || `مشروع ${game.ArName}`,
         type: "website",
         images: game.Screenshot && game.Screenshot.length > 0 
