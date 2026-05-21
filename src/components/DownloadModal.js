@@ -156,8 +156,7 @@ function SupportSection({ C }) {
 }
 
 // ─── Download Modal ───────────────────────────────────────────
-export default function DownloadModal({ open, onClose, platforms, links, projectId, C }) {
-  const [iframeLoaded, setIframeLoaded] = useState(false)
+export default function DownloadModal({ open, onClose, platforms, links, projectId, gameName, C }) {  const [iframeLoaded, setIframeLoaded] = useState(false)
   const iframeRef = useRef(null)
 
   // Reset iframe loaded state every time modal opens
