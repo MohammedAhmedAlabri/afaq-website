@@ -9,7 +9,7 @@ export const metadata = {
     siteName: 'Afaq',
     images: [
       {
-        url: '../../../public/pics/banner.png',
+        url: 'https://res.cloudinary.com/dwq2ww9oc/image/upload/v1779386166/banner_ntyzdg.webp',
         width: 1200,
         height: 630,
       },
