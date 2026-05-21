@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/Superbase/client';
 
 export async function generateMetadata({ params }) {
-  const { slug } = params;
+  const { slug } = await params;
   
   try {
     const supabase = createClient();
@@ -19,14 +19,18 @@ export async function generateMetadata({ params }) {
     }
 
     return {
-      title: `${game.ArName}`,
-      description: game.Description | `تعرف على ${game.ArName}`,
+      title: game.ArName,
+      description: game.Description || `تعرف على ${game.ArName}`,
+      icons: {
+        icon: game.Logo,          // browser tab favicon
+        apple: game.Logo,         // iOS home screen icon
+      },
       keywords: [game.ArName, game.EnName, game.Platform, "ألعاب", "تعريب"].filter(Boolean),
       openGraph: {
-        title: game.ArName && game.ArName.length > 0 ? game.ArName : `مشروع ${game.EnName || 'غير معروف'}`,
+        title: game.ArName && game.Name,
         description: game.Description || `مشروع ${game.ArName}`,
         type: "website",
-        images: game.Screenshot && game.Screenshot.length > 0 
+        images: game.Cardbackground && game.Cardbackground.length > 0 
           ? [{ url: Array.isArray(game.Screenshot) ? game.Screenshot[0] : game.Screenshot }]
           : [],
       },
