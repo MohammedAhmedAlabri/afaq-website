@@ -18,33 +18,35 @@ export async function generateMetadata({ params }) {
       };
     }
 
-    return {
+return {
   title: game.ArName,
   description: game.Description || `تعرف على ${game.ArName}`,
   icons: {
-    icon: game.Logo,
-    apple: game.Logo,
+    icon: Array.isArray(game.Logo) ? game.Logo[0] : game.Logo,
+    apple: Array.isArray(game.Logo) ? game.Logo[0] : game.Logo,
   },
   keywords: [game.ArName, game.EnName, game.Platform, "ألعاب", "تعريب"].filter(Boolean),
   openGraph: {
-    title: `${game.ArName} | ${game.EnName}`,   // ← both names
+    title: `${game.ArName} | ${game.EnName}`,
     description: game.Description || `مشروع ${game.ArName}`,
     type: "website",
-    images: game.Cardbackground
-      ? [{
-          url: Array.isArray(game.Cardbackground) ? game.Cardbackground[0] : game.Cardbackground,
-          width: 1200,
-          height: 630,
-          alt: `${game.ArName} | ${game.EnName}`,
-        }]
+    images: game.Logo
+      ? [
+          {
+            url: Array.isArray(game.Logo) ? game.Logo[0] : game.Logo,
+            width: 1200,
+            height: 630,
+            alt: `${game.ArName} | ${game.EnName}`,
+          },
+        ]
       : [],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${game.ArName} | ${game.EnName}`,   // ← both names
-    description: game.Description,
-    images: game.Cardbackground
-      ? [Array.isArray(game.Cardbackground) ? game.Cardbackground[0] : game.Cardbackground]
+    title: `${game.ArName} | ${game.EnName}`,
+    description: game.Description || `مشروع ${game.ArName}`,
+    images: game.Logo
+      ? [Array.isArray(game.Logo) ? game.Logo[0] : game.Logo]
       : [],
   },
 }
