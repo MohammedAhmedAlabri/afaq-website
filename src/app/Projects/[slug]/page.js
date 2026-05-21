@@ -323,7 +323,7 @@ const GAME = game ? {
                           onClose={() => setDownloadOpen(false)}
                           platforms={GAME.Download_Platform}
                           links={GAME.DownloadLink}
-                           gameName={GAME.EnName} 
+                           gameName={GAME.name} 
                           C={C}
                         />
                       </>

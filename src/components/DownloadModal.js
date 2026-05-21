@@ -24,9 +24,7 @@ const shimmerStyle = `
 function SkeletonBlock({ className = "", style = {} }) {
   return <div className={`skeleton ${className}`} style={style} />
 }
-  async function handleDownloadClick(index) {
-    await trackDownload(projectId, platforms[index])
-  }
+
 // ─── Skeleton layout ──────────────────────────────────────────
 function ModalSkeleton({ C }) {
   return (
@@ -158,7 +156,9 @@ function SupportSection({ C }) {
 // ─── Download Modal ───────────────────────────────────────────
 export default function DownloadModal({ open, onClose, platforms, links, projectId, gameName, C }) {  const [iframeLoaded, setIframeLoaded] = useState(false)
   const iframeRef = useRef(null)
-
+  async function handleDownloadClick(index) {
+await trackDownload(projectId, platforms[index], gameName)
+  }
   // Reset iframe loaded state every time modal opens
   useEffect(() => {
     if (open) {
@@ -246,7 +246,7 @@ export default function DownloadModal({ open, onClose, platforms, links, project
                         href={links[i]}
                         target="_blank"
                         rel="noopener noreferrer"
-                          onClick={() => trackDownload(projectId, platforms[i])}  // ← add this
+onClick={() => handleDownloadClick(i)}
                         className="flex items-center gap-3 px-4 py-3 rounded-xl"
                         style={{ background: `${C.border}18`, border: `1px solid ${C.border}28` }}
                         whileHover={{ scale: 1.02, background: `${C.border}38` }}
