@@ -19,27 +19,35 @@ export async function generateMetadata({ params }) {
     }
 
     return {
-      title: game.ArName,
-      description: game.Description || `تعرف على ${game.ArName}`,
-      icons: {
-        icon: game.Logo,          // browser tab favicon
-        apple: game.Logo,         // iOS home screen icon
-      },
-      keywords: [game.ArName, game.EnName, game.Platform, "ألعاب", "تعريب"].filter(Boolean),
-      openGraph: {
-        title: game.ArName && game.Name,
-        description: game.Description || `مشروع ${game.ArName}`,
-        type: "website",
-        images: game.Cardbackground && game.Cardbackground.length > 0 
-          ? [{ url: Array.isArray(game.Screenshot) ? game.Screenshot[0] : game.Screenshot }]
-          : [],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: game.ArName,
-        description: game.Description,
-      },
-    };
+  title: game.ArName,
+  description: game.Description || `تعرف على ${game.ArName}`,
+  icons: {
+    icon: game.Logo,
+    apple: game.Logo,
+  },
+  keywords: [game.ArName, game.EnName, game.Platform, "ألعاب", "تعريب"].filter(Boolean),
+  openGraph: {
+    title: `${game.ArName} | ${game.EnName}`,   // ← both names
+    description: game.Description || `مشروع ${game.ArName}`,
+    type: "website",
+    images: game.Cardbackground
+      ? [{
+          url: Array.isArray(game.Cardbackground) ? game.Cardbackground[0] : game.Cardbackground,
+          width: 1200,
+          height: 630,
+          alt: `${game.ArName} | ${game.EnName}`,
+        }]
+      : [],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${game.ArName} | ${game.EnName}`,   // ← both names
+    description: game.Description,
+    images: game.Cardbackground
+      ? [Array.isArray(game.Cardbackground) ? game.Cardbackground[0] : game.Cardbackground]
+      : [],
+  },
+}
   } catch (error) {
     return {
       title: "خطأ في التحميل",
