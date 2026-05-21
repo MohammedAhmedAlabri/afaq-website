@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
 
     return {
       title: `${game.ArName} | آفاق التعريب`,
-      description: game.Description || `تعرف على ${game.ArName}`,
+      description: game.Description | `تعرف على ${game.ArName}`,
       keywords: [game.ArName, game.EnName, game.Platform, "ألعاب", "تعريب"].filter(Boolean),
       openGraph: {
         title: game.ArName,

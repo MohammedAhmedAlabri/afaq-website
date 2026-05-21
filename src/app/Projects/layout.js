@@ -1,15 +1,15 @@
 export const metadata = {
-  title: 'فريق آفاق التعريب || المشاريع',
-  description: 'Arabic game localization team',
+  title: 'فريق آفاق التعريب | المشاريع',
+  description: 'فريق تعريب ألعاب محترف',
   keywords: ['تعريب', 'ألعاب', 'Arabic games'],
   openGraph: {
     title: 'فريق آفاق التعريب',
-    description: 'Arabic game localization team',
+    description: 'فريق تعريب ألعاب محترف',
     url: 'https://your-site.com',
     siteName: 'Afaq',
     images: [
       {
-        url: '/og-image.png',
+        url: '../../../public/pics/banner.png',
         width: 1200,
         height: 630,
       },

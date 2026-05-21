@@ -10,7 +10,7 @@ export const metadata = {
     siteName: 'Afaq',
     images: [
       {
-        url: '/og-image.png',
+        url: '/public/pics/banner.png',
         width: 1200,
         height: 630,
       },
