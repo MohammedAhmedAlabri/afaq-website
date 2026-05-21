@@ -318,6 +318,7 @@ const GAME = game ? {
                           <span>⬇</span><span>تحميل التعريب</span>
                         </motion.button>
                         <DownloadModal
+                            projectId={game.id}  
                           open={downloadOpen}
                           onClose={() => setDownloadOpen(false)}
                           platforms={GAME.Download_Platform}

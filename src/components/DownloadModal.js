@@ -1,7 +1,7 @@
 "use client"
 import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-
+import { trackDownload } from '@/utils/Superbase/trackDownload'
 // ─── Shimmer Keyframe ─────────────────────────────────────────
 const shimmerStyle = `
 @keyframes shimmer {
@@ -24,7 +24,9 @@ const shimmerStyle = `
 function SkeletonBlock({ className = "", style = {} }) {
   return <div className={`skeleton ${className}`} style={style} />
 }
-
+  async function handleDownloadClick(index) {
+    await trackDownload(projectId, platforms[index])
+  }
 // ─── Skeleton layout ──────────────────────────────────────────
 function ModalSkeleton({ C }) {
   return (
@@ -154,7 +156,7 @@ function SupportSection({ C }) {
 }
 
 // ─── Download Modal ───────────────────────────────────────────
-export default function DownloadModal({ open, onClose, platforms, links, C }) {
+export default function DownloadModal({ open, onClose, platforms, links, projectId, C }) {
   const [iframeLoaded, setIframeLoaded] = useState(false)
   const iframeRef = useRef(null)
 
@@ -245,6 +247,7 @@ export default function DownloadModal({ open, onClose, platforms, links, C }) {
                         href={links[i]}
                         target="_blank"
                         rel="noopener noreferrer"
+                          onClick={() => trackDownload(projectId, platforms[i])}  // ← add this
                         className="flex items-center gap-3 px-4 py-3 rounded-xl"
                         style={{ background: `${C.border}18`, border: `1px solid ${C.border}28` }}
                         whileHover={{ scale: 1.02, background: `${C.border}38` }}
