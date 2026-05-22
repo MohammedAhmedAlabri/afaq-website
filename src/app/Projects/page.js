@@ -18,15 +18,15 @@ const C = {
 
 const FILTERS = ["الكل", "هاوي", "رسمي"];
 
-// Show 12 on large screens (4×3), 8 on medium (4×2), 6 on small (3×2)
+// ─── useItemsPerPage (restored) ───────────────────────────────────────────────
 function useItemsPerPage() {
   const [items, setItems] = useState(12);
   useEffect(() => {
     const update = () => {
       const w = window.innerWidth;
-      if (w > 1920)      setItems(12); // xl: 4×3
-      else if (w >= 900)  setItems(8);  // md: 4×2
-      else                setItems(6);  // sm: 3×2
+      if (w >= 1920)     setItems(12); // xl:  4 cols × 3 rows
+      else if (w >= 900) setItems(8);  // md:  4 cols × 2 rows
+      else               setItems(6);  // sm:  3 cols × 2 rows
     };
     update();
     window.addEventListener('resize', update);
@@ -34,7 +34,6 @@ function useItemsPerPage() {
   }, []);
   return items;
 }
-
 // ─── Variants ─────────────────────────────────────────────────────────────────
 const pageVariants = {
   hidden: { opacity: 0 },
@@ -174,9 +173,11 @@ function GameCard({ game }) {
               : 'opacity 200ms ease, transform 200ms ease',
           }}
         >
-          <img
+          <Image
             src={game.Logo}
             className="w-2/3 object-contain"
+            width={300}
+            height={150}
             alt="logo"
             style={{
               maxHeight: '55%',
@@ -199,13 +200,9 @@ function GameCard({ game }) {
             transition: 'transform 360ms cubic-bezier(0.25,0.46,0.45,0.94)',
           }}
         >
-          <h3 className="text-sm font-black leading-tight truncate mt-1" style={{ color: C.sand }}>
+          <h3 className="text-sm font-black leading-tight mt-1" style={{ color: C.sand }} dir="ltr">
             {game.EnName}
           </h3>
-          <div className="flex justify-between items-center mt-1">
-            <span className="text-[12px] font-bold uppercase text-white/80">{game.Genre}</span>
-            <span className="text-[12px] font-bold text-white/80">{game.ReleaseDate}</span>
-          </div>
         </div>
       </Link>
     </motion.div>
@@ -258,14 +255,14 @@ function GamesPageContent() {
   const handleSearchChange = (e) => { setSearch(e.target.value); setPage(1); };
   const gridKey = `${activeFilter}__${search}__${page}`;
 
-  // Determine column count to match useItemsPerPage breakpoints
-  const cols = itemsPerPage === 12 ? 4 : itemsPerPage === 8 ? 4 : 3;
-  const rows = itemsPerPage / cols; // always an integer
+// ─── cols/rows derivation (fix the ternary too) ───────────────────────────────
+const cols = itemsPerPage === 6 ? 3 : 4;   // 6→3cols, 8/12→4cols
+const rows = itemsPerPage / cols;            // 6→2, 8→2, 12→3
 
   return (
     // KEY CHANGE: flex-1 + min-h-0 + overflow-hidden so this panel
     // fills the remaining viewport without creating a scrollbar
-    <main className="relative z-10 flex flex-1 min-h-0 overflow-hidden p-3 sm:p-4 md:p-5">
+    <main className="relative z-10 flex flex-1 min-h-0 overflow-hidden p-3 sm:p-4 md:p-5 md:pr-24 md:pl-24">
       <motion.div
         className="flex flex-col flex-1 min-h-0 min-w-0 gap-3"
         dir="rtl"
@@ -316,7 +313,7 @@ function GamesPageContent() {
       whileHover={shouldReduceMotion ? {} : { scale: 1.06 }}
       whileTap={shouldReduceMotion  ? {} : { scale: 0.94 }}
       onClick={() => { setActiveFilter(f); setPage(1); }}
-      className="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all whitespace-nowrap"
+      className="shrink-0 px-3 py-1.5 rounded-full text-sm font-bold transition-all whitespace-nowrap"
       style={{
         background: activeFilter === f ? C.sand : 'transparent',
         color:      activeFilter === f ? C.bg   : C.sand,
@@ -345,12 +342,15 @@ function GamesPageContent() {
           <motion.div
             key={loading ? "loading" : gridKey}
             className="flex-1 min-h-0"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: `repeat(${cols}, 1fr)`,
-              gridTemplateRows: `repeat(${rows}, 1fr)`,
-              gap: '8px',
-            }}
+// ─── Grid style (remove hardcoded values + duplicate display) ─────────────────
+style={{
+  display: 'grid',
+  gridTemplateColumns: `repeat(${cols}, 1fr)`,
+  gridTemplateRows:    `repeat(${rows}, 1fr)`,
+  flex: 1,
+  minHeight: 0,
+  gap: '8px',
+}}
             variants={gridVariants}
             initial="hidden"
             animate="show"
