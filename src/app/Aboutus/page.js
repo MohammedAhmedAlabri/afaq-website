@@ -283,11 +283,11 @@ export default function ContactAboutPage() {
   }
 
   return (
-    <div
-      className="relative w-full flex flex-col font-main"
-      style={{ background: C.bg, color: C.sand, height: '100dvh', overflow: 'hidden' }}
-      dir="rtl"
-    >
+<div
+  className="relative w-full flex flex-col font-main min-h-dvh lg:h-dvh lg:overflow-hidden"
+  style={{ background: C.bg, color: C.sand }}
+  dir="rtl"
+>
       <div
         className="absolute inset-0 pointer-events-none"
         style={{

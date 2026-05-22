@@ -7,6 +7,7 @@ import Logo from '../../public/pics/logo.png';
 import Image from 'next/image';
 import { createClient } from '@/utils/Superbase/client';
 
+
 // ─── Palette ──────────────────────────────────────────────────────────────────
 const C = {
   bg:     '#1B3C53',
@@ -16,13 +17,14 @@ const C = {
 };
 
 
+// ─── Featured IDs — edit this array to change which 4 games appear ────────────
 const FEATURED = [
-  { id: 2, className: 'row-span-2' },
-  { id: 12, className: '' },
-  { id: 18, className: '' },
-  { id: 17, className: 'col-span-2' },
-  { id: 8, className: 'col-span-2' },
+  { id: 2  },
+  { id: 12 },
+  { id: 13 },
+  { id: 5 },
 ];
+
 
 // ─── Page-level variants ──────────────────────────────────────────────────────
 const pageVariants = {
@@ -35,15 +37,17 @@ const sectionVariant = {
   visible:  { opacity: 1, y: 0, transition: { type: 'spring', damping: 28, stiffness: 180 } },
 };
 
+
 // ─── Skeleton BentoCard ───────────────────────────────────────────────────────
-function BentoSkeleton({ className = '' }) {
+function BentoSkeleton() {
   return (
     <div
-      className={`relative rounded-2xl overflow-hidden animate-pulse ${className}`}
+      className="relative rounded-2xl overflow-hidden animate-pulse"
       style={{ background: `${C.border}25`, border: `1px solid ${C.border}35` }}
     />
   );
 }
+
 
 // ─── Homepage ─────────────────────────────────────────────────────────────────
 export default function Homepage() {
@@ -55,13 +59,12 @@ export default function Homepage() {
       const supabase = createClient();
       const ids = FEATURED.map((f) => f.id);
 
-const { data, error } = await supabase
-  .from('Projects')
-  .select('id, EnName, ArName, Cardbackground, ReleaseDate, Logo, slug')
-  .in('id', ids);
+      const { data, error } = await supabase
+        .from('Projects')
+        .select('id, EnName, ArName, Cardbackground, ReleaseDate, Logo, slug')
+        .in('id', ids);
 
       if (!error && data) {
-        // Merge Supabase data with the className config, preserving FEATURED order
         const merged = FEATURED.map((slot) => ({
           ...slot,
           game: data.find((g) => g.id === slot.id) ?? null,
@@ -92,19 +95,19 @@ const { data, error } = await supabase
           variants={sectionVariant}
           className="order-last lg:order-first flex-[3] flex flex-col gap-3 min-w-0 p-2 lg:p-4 lg:pr-2 lg:min-h-0"
         >
+          {/* ── 2×2 uniform grid ── */}
           <div
-            className="grid grid-cols-2 gap-2 min-h-[560px] lg:flex-1 lg:min-h-0"
-            style={{ gridTemplateRows: '1fr 1fr 1fr 1fr' }}
+            className="grid grid-cols-2 gap-2 flex-1 min-h-[400px] lg:min-h-0"
+            style={{ gridTemplateRows: '1fr 1fr' }}
           >
             {loading
               ? FEATURED.map((slot) => (
-                  <BentoSkeleton key={slot.id} className={slot.className} />
+                  <BentoSkeleton key={slot.id} />
                 ))
               : featuredGames.map((slot) =>
                   slot.game ? (
                     <BentoCard
                       key={slot.id}
-                      className={slot.className}
                       img={slot.game.Cardbackground}
                       logo={slot.game.Logo ?? ''}
                       title={slot.game.ArName}
@@ -112,7 +115,7 @@ const { data, error } = await supabase
                       href={`/Projects/${slot.game.slug}`}
                     />
                   ) : (
-                    <BentoSkeleton key={slot.id} className={slot.className} />
+                    <BentoSkeleton key={slot.id} />
                   )
                 )}
           </div>
@@ -141,6 +144,7 @@ const { data, error } = await supabase
     </div>
   );
 }
+
 
 // ─── useCardToggle ─────────────────────────────────────────────────────────────
 function useCardToggle() {
@@ -186,6 +190,7 @@ const LINKS = [
     ),
   },
 ];
+
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 function Layer({ visible, children, style = {} }) {
@@ -247,6 +252,7 @@ function PayBtn({ href, bg, children }) {
   );
 }
 
+
 // ─── TeamCard ─────────────────────────────────────────────────────────────────
 function TeamCard() {
   const NAV_ITEMS = [
@@ -299,13 +305,14 @@ function TeamCard() {
   );
 }
 
+
 // ─── BrowseCard ───────────────────────────────────────────────────────────────
 function BrowseCard() {
   const { bind, isActive } = useCardToggle();
   const active = isActive('browse');
 
   return (
- <div
+    <div
       className="relative rounded-xl overflow-hidden h-full w-full cursor-pointer"
       style={{ background: C.card, border: `1px solid ${C.border}40`, WebkitTapHighlightColor: "transparent" }}
       {...bind("browse")}
@@ -327,7 +334,6 @@ function BrowseCard() {
         </Layer>
       </div>
 
-      {/* 3-column grid on sm, 2-column on mobile */}
       <div className={`absolute inset-0 grid grid-cols-3 sm:grid-cols-3 transition-all duration-[260ms] ease-in-out pointer-events-auto ${
         !active
           ? "opacity-100 scale-100 sm:opacity-0 sm:scale-[0.94] sm:pointer-events-none"
@@ -339,11 +345,7 @@ function BrowseCard() {
             href={item.href}
             className="flex flex-col items-center justify-center no-underline relative overflow-hidden gap-[clamp(2px,0.8cqi,5px)] p-[clamp(6px,2cqi,10px)] transition-[background] duration-200"
             style={{
-              // Right border: not on mobile col-2 (odd), not on sm last item (idx 2)
-              borderRight: idx % 2 !== 1 && idx !== 2
-                ? `1px solid ${C.border}40`
-                : "none",
-              // Bottom border: mobile only, top row only (idx < 2); single row on sm → no bottom border
+              borderRight: idx % 2 !== 1 && idx !== 2 ? `1px solid ${C.border}40` : "none",
               borderBottom: idx < 2 ? `1px solid ${C.border}40` : "none",
               WebkitTapHighlightColor: "transparent",
             }}
@@ -360,8 +362,9 @@ function BrowseCard() {
         ))}
       </div>
     </div>
-  )
+  );
 }
+
 
 // ─── SupportCard ──────────────────────────────────────────────────────────────
 function SupportCard() {
@@ -404,13 +407,14 @@ function SupportCard() {
   );
 }
 
+
 // ─── BentoCard ────────────────────────────────────────────────────────────────
-function BentoCard({ img, logo, title, date, href, className = '' }) {
+function BentoCard({ img, logo, title, date, href }) {
   const [hovered, setHovered] = useState(false);
 
   return (
     <div
-      className={`relative rounded-2xl overflow-hidden cursor-pointer ${className}`}
+      className="relative rounded-2xl overflow-hidden cursor-pointer"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onTouchStart={() => setHovered(true)}
