@@ -2,7 +2,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import { motion, AnimatePresence } from 'framer-motion'
-import logo from '../../public/pics/logo.png'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -12,7 +11,8 @@ const navigation = [
   { name: 'المشاريع',         href: '/Projects' },
   { name: 'من نحن',           href: '/Aboutus'  },
 ]
-
+const logo =
+  "https://res.cloudinary.com/dwq2ww9oc/image/upload/v1784372373/logo_cwu7ky.png";
 const SPRING = { type: 'spring', stiffness: 340, damping: 30 }
 
 const DESKTOP_H = 64   // single fixed desktop height
@@ -194,6 +194,9 @@ export default function Navbar() {
                 src={logo}
                 alt="شعار الشركة"
                 priority
+                width={48}
+                height={48}
+                quality={100}
                 className="h-8 sm:h-9 lg:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>

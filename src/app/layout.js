@@ -1,6 +1,6 @@
 import "./globals.css";
 export const metadata = {
-  title: 'فريق آفاق التعريب',
+  title: ' آفاق التعريب',
   description: 'فريق تعريب ألعاب محترف',
   keywords: ["تعريب", "آفاق التعريب", "عربي","آفاق","تعريب ألعاب","Afaq","Arabization Horizons","تعريب The wolf among us"],
   openGraph: {

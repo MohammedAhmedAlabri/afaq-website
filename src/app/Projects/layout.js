@@ -1,11 +1,11 @@
 export const metadata = {
-  title: 'فريق آفاق التعريب | المشاريع',
+  title: 'آفاق التعريب | المشاريع',
   description: 'فريق تعريب ألعاب محترف',
-  keywords: ['تعريب', 'ألعاب', 'Arabic games'],
+  keywords: ["تعريب", "آفاق التعريب", "عربي","آفاق","تعريب ألعاب","Afaq","Arabization Horizons","تعريب The wolf among us"],
   openGraph: {
     title: 'فريق آفاق التعريب',
     description: 'فريق تعريب ألعاب محترف',
-    url: 'https://your-site.com',
+    url: 'https://arhorizons.com/',
     siteName: 'Afaq',
     images: [
       {
