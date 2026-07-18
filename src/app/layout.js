@@ -2,18 +2,18 @@ import "./globals.css";
 export const metadata = {
   title: 'فريق آفاق التعريب',
   description: 'فريق تعريب ألعاب محترف',
-  keywords: ['تعريب', 'ألعاب', 'Arabic games'],
+  keywords: ["تعريب", "آفاق التعريب", "عربي","آفاق","تعريب ألعاب","Afaq","Arabization Horizons","تعريب The wolf among us"],
   openGraph: {
-    title: 'فريق آفاق التعريب',
+    title: ' آفاق التعريب',
     description: 'فريق تعريب ألعاب محترف',
-    url: 'https://your-site.com',
+    url: 'https://arhorizons.com/',
     siteName: 'Afaq',
 images: [
   {
     url: 'https://res.cloudinary.com/dwq2ww9oc/image/upload/w_1200,h_630,c_fill/v1779386166/banner_ntyzdg.webp',
     width: 1200,
     height: 630,
-    alt: 'فريق آفاق التعريب',  // ← also add alt
+    alt: 'فريق آفاق التعريب', 
   },
 ],
     locale: 'ar_SA',
