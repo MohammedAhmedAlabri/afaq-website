@@ -22,7 +22,7 @@ const FEATURED = [
   { id: 2  },
   { id: 12 },
   { id: 13 },
-  { id: 5 },
+  { id: 1 },
 ];
 
 

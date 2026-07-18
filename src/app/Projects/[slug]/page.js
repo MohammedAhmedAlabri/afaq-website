@@ -202,7 +202,7 @@ const GAME = game ? {
                         key={expanded ? "exp" : "col"}
                         initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -2 }}
                         transition={{ duration: 0.2, ease }}
-                        className="tracking-[0.2em] text-base md:text-xl"
+                        className="tracking-[0.2em] text-base font-semibold md:text-xl"
                         style={{ color: C.sand }}
                       >
                         {expanded ? "مقال المشروع" : "عمل على المشروع"}
@@ -220,13 +220,8 @@ const GAME = game ? {
                           transition={{ duration: 0.3, ease }}
                           className="flex flex-col gap-4 overflow-hidden"
                         >
-                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3">
-                            {GAME.credit_type.map((type, i) => (
-                              <div key={i} className="flex flex-col gap-0.5">
-                                <p className="text-sm md:text-base lg:text-lg leading-relaxed text-white/60">{type}</p>
-                                <p className="text-sm md:text-base lg:text-lg leading-relaxed text-white/80 font-medium">{GAME.creditee[i]}</p>
-                              </div>
-                            ))}
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3 leading-loose">
+                            {GAME.description}
                           </div>
                         </motion.div>
                       )}
@@ -289,11 +284,6 @@ const GAME = game ? {
                             {expanded ? "عرض أقل" : "عرض المزيد"}
                           </motion.span>
                         </AnimatePresence>
-                        <motion.span
-                          className="relative z-10 text-xs leading-none"
-                          animate={{ rotate: expanded ? 180 : 0, color: expanded ? C.sand : C.bg }}
-                          transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-                        >↑</motion.span>
                       </motion.button>
                     </div>
                   </div>
