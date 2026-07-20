@@ -46,7 +46,7 @@ const SOCIALS = [
   { id: "discord", label: "Discord", href: "https://discord.gg/vVk86U7Yjk" },
 ];
 
-const CONTACT_EMAIL = " ";
+const CONTACT_EMAIL = "arhorizonscontact@gmail.com";
 
 // ─── Shared Variants ────────────────────────────────────────────────────────────
 const containerVariants = {

@@ -237,7 +237,13 @@ const GAME = game ? {
                           className="pt-4 flex flex-col gap-3"
                           style={{ borderTop: `1px solid ${C.border}40` }}
                         >
+                                                    {GAME.article
+                            ? <p className="text-base md:text-lg font-medium leading-loose whitespace-pre-wrap text-white/80">{GAME.article}</p>
+                            : <p className="text-sm text-white/40 text-center pt-4">لا يوجد مقال لهذا المشروع</p>
+                          }
                                                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3">
+                               <p className="text-xl md:text-xl lg:text-xl leading-relaxed text-white mt-4">عمل على المشروع</p>
+
                             {GAME.credit_type.map((type, i) => (
                               <div key={i} className="flex flex-col-1 gap-4">
                                 <p className="text-sm md:text-base lg:text-lg leading-relaxed text-white/60">{type}:</p>
@@ -245,10 +251,7 @@ const GAME = game ? {
                               </div>
                             ))}
                           </div>
-                          {GAME.article
-                            ? <p className="text-base md:text-lg font-medium leading-loose whitespace-pre-wrap text-white/80">{GAME.article}</p>
-                            : <p className="text-sm text-white/40 text-center pt-4">لا يوجد مقال لهذا المشروع</p>
-                          }
+
                         </motion.div>
                       )}
                     </AnimatePresence>
