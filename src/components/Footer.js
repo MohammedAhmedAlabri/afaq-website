@@ -6,7 +6,7 @@ import LegalModal from "@/components/LegalModal" // adjust path
 const SOCIALS = [
   {
     label: "YouTube",
-    href: "https://youtube.com",
+    href: "https://www.youtube.com/@Arabization-Horizons",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 fill-current">
         <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58Z" />
@@ -16,12 +16,12 @@ const SOCIALS = [
   },
   {
     label: "X",
-    href: "https://x.com",
+    href: "https://x.com/ArabizaHorizons",
     icon: <span aria-hidden="true" className="text-xs font-semibold leading-none">𝕏</span>,
   },
   {
     label: "Facebook",
-    href: "https://facebook.com",
+    href: "https://www.facebook.com/people/%D8%A2%D9%81%D8%A7%D9%82-%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-Arabization-Horizons/61560317938219/",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 fill-current">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3V2Z" />

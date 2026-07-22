@@ -153,18 +153,82 @@ function SupportSection({ C }) {
   )
 }
 
+// ─── Guided Steps (text-based install instructions from DB) ──
+function GuideSteps({ steps, C }) {
+  return (
+    <div
+      className="flex-1 min-h-0 overflow-y-auto p-4 flex flex-col gap-3"
+      dir="rtl"
+      style={{ minHeight: 480 }}
+    >
+      {steps.map((step, i) => (
+        <div
+          key={i}
+          className="flex gap-3 p-3 rounded-xl"
+          style={{ background: `${C.border}18`, border: `1px solid ${C.border}28` }}
+        >
+          <span
+            className="flex items-center justify-center shrink-0 rounded-full text-xs font-bold"
+            style={{
+              width: 24,
+              height: 24,
+              background: C.sand,
+              color: C.card,
+            }}
+          >
+            {i + 1}
+          </span>
+          <div className="flex flex-col gap-1 min-w-0">
+            {step.title && (
+              <span className="text-sm font-semibold text-white/85">{step.title}</span>
+            )}
+            {step.text && (
+              <span className="text-sm text-white/60 leading-relaxed">{step.text}</span>
+            )}
+            {step.image && (
+              <img
+                src={step.image}
+                alt={step.title || `خطوة ${i + 1}`}
+                className="mt-2 rounded-lg w-full object-cover"
+                style={{ border: `1px solid ${C.border}28` }}
+              />
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 // ─── Download Modal ───────────────────────────────────────────
-export default function DownloadModal({ open, onClose, platforms, links, projectId, gameName, C }) {  const [iframeLoaded, setIframeLoaded] = useState(false)
+export default function DownloadModal({
+  open,
+  onClose,
+  platforms,
+  links,
+  projectId,
+  gameName,
+  C,
+  installMethod = "video", // "video" | "guide" — comes from the project's DB row
+  videoUrl,                // used when installMethod === "video"
+  guideSteps = [],         // used when installMethod === "guide": [{ title, text, image }]
+}) {
+  const isVideo = installMethod === "video"
+  const [iframeLoaded, setIframeLoaded] = useState(!isVideo)
   const iframeRef = useRef(null)
+
   async function handleDownloadClick(index) {
-await trackDownload(projectId, platforms[index], gameName)
+    await trackDownload(projectId, platforms[index], gameName)
   }
-  // Reset iframe loaded state every time modal opens
+
+  // Reset load state every time modal opens
   useEffect(() => {
     if (open) {
-      setIframeLoaded(false)
+      setIframeLoaded(!isVideo)
     }
-  }, [open])
+  }, [open, isVideo])
+
+  const embedSrc = videoUrl || "https://www.youtube.com/embed/LjyijG9vDz8"
 
   return (
     <>
@@ -195,7 +259,7 @@ await trackDownload(projectId, platforms[index], gameName)
               transition={{ type: "spring", stiffness: 340, damping: 26 }}
               onClick={onClose}
             >
-              {/* ── Skeleton overlays the modal until iframe is ready ── */}
+              {/* ── Skeleton overlays the modal until content is ready ── */}
               <AnimatePresence>
                 {!iframeLoaded && (
                   <motion.div
@@ -212,7 +276,7 @@ await trackDownload(projectId, platforms[index], gameName)
                 )}
               </AnimatePresence>
 
-              {/* ── Real modal (always mounted so iframe starts loading immediately) ── */}
+              {/* ── Real modal ── */}
               <div
                 className="relative w-full max-w-4xl rounded-2xl overflow-hidden flex flex-col sm:flex-row"
                 style={{
@@ -221,7 +285,6 @@ await trackDownload(projectId, platforms[index], gameName)
                   boxShadow: "0 32px 80px rgba(0,0,0,0.7)",
                   maxHeight: "calc(100dvh - 2rem)",
                   overflowY: "auto",
-                  // Invisible until iframe fires onLoad
                   opacity: iframeLoaded ? 1 : 0,
                   transition: "opacity 0.3s ease",
                   pointerEvents: iframeLoaded ? "auto" : "none",
@@ -246,7 +309,7 @@ await trackDownload(projectId, platforms[index], gameName)
                         href={links[i]}
                         target="_blank"
                         rel="noopener noreferrer"
-onClick={() => handleDownloadClick(i)}
+                        onClick={() => handleDownloadClick(i)}
                         className="flex items-center gap-3 px-4 py-3 rounded-xl"
                         style={{ background: `${C.border}18`, border: `1px solid ${C.border}28` }}
                         whileHover={{ scale: 1.02, background: `${C.border}38` }}
@@ -284,32 +347,38 @@ onClick={() => handleDownloadClick(i)}
                     </span>
                   </div>
 
-                  {/* Desktop iframe */}
-                  <div className="relative flex-1 min-h-0 hidden sm:block" style={{ minHeight: "480px" }}>
-                    <iframe
-                      ref={iframeRef}
-                      src="https://www.youtube.com/embed/LjyijG9vDz8"
-                      title="طريقة التثبيت"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="absolute inset-0 w-full h-full"
-                      style={{ display: "block", border: "none" }}
-                      onLoad={() => setIframeLoaded(true)}
-                    />
-                  </div>
+                  {isVideo ? (
+                    <>
+                      {/* Desktop iframe */}
+                      <div className="relative flex-1 min-h-0 hidden sm:block" style={{ minHeight: "480px" }}>
+                        <iframe
+                          ref={iframeRef}
+                          src={embedSrc}
+                          title="طريقة التثبيت"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          className="absolute inset-0 w-full h-full"
+                          style={{ display: "block", border: "none" }}
+                          onLoad={() => setIframeLoaded(true)}
+                        />
+                      </div>
 
-                  {/* Mobile iframe */}
-                  <div className="sm:hidden relative w-full" style={{ paddingBottom: "56.25%" }}>
-                    <iframe
-                      src="https://www.youtube.com/embed/LjyijG9vDz8"
-                      title="طريقة التثبيت"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="absolute inset-0 w-full h-full"
-                      style={{ display: "block", border: "none" }}
-                      onLoad={() => setIframeLoaded(true)}
-                    />
-                  </div>
+                      {/* Mobile iframe */}
+                      <div className="sm:hidden relative w-full" style={{ paddingBottom: "56.25%" }}>
+                        <iframe
+                          src={embedSrc}
+                          title="طريقة التثبيت"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          className="absolute inset-0 w-full h-full"
+                          style={{ display: "block", border: "none" }}
+                          onLoad={() => setIframeLoaded(true)}
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <GuideSteps steps={guideSteps} C={C} />
+                  )}
                 </div>
               </div>
             </motion.div>

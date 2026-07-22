@@ -6,7 +6,6 @@ import { createClient } from '@/utils/Superbase/client';
 import Navbar from "@/components/navigation";
 import Footer from "@/components/Footer";
 import GameGallery from "@/components/Gameslider";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import DownloadModal from "@/components/DownloadModal";
 
@@ -76,6 +75,25 @@ const itemVariants = {
 };
 
 export default function GamePage({ params }) {
+  const sampleGuideSteps = [
+  {
+    title: "تحميل الملف",
+    text: "اضغط على أحد روابط التحميل في الأعلى وانتظر حتى ينتهي التحميل بالكامل.",
+  },
+  {
+    title: "فك الضغط",
+    text: "بعد التحميل، اضغط بزر الفأرة الأيمن على الملف واختر 'استخراج هنا' باستخدام برنامج WinRAR أو 7-Zip.",
+  },
+  {
+    title: "تشغيل المثبت",
+    text: "افتح المجلد الناتج وشغّل ملف Setup.exe، ثم اتبع خطوات التثبيت.",
+    image: "https://your-supabase-bucket.supabase.co/storage/v1/object/public/guides/step3.png",
+  },
+  {
+    title: "نسخ ملف التعريب",
+    text: "انسخ محتويات مجلد 'Arabic Patch' إلى مجلد اللعبة الأساسي، واستبدل الملفات عند الطلب.",
+  },
+]
   const { id } = useParams();
   const { slug } = useParams();
   const [game, setGame]       = useState(null);
@@ -121,6 +139,9 @@ const GAME = game ? {
     description: game.Description ?? "", article: game.Article ?? "",
     screenshots, credit_type, creditee, DownloadLink, Download_Platform,
     youtubeId: game.youtubeId ?? null,  // ← just pass the ID directly
+        releaseDate: game.ReleaseDate ?? "—",
+        installMethod: game.InstallMethod,
+          guideSteps: game.guideSteps 
   } : null;
 
   return (
@@ -205,7 +226,7 @@ const GAME = game ? {
                         className="tracking-[0.2em] text-base font-semibold md:text-xl"
                         style={{ color: C.sand }}
                       >
-                        {expanded ? "مقال المشروع" : "عمل على المشروع"}
+                        {expanded ? "مقال المشروع" : "وصف المشروع"}
                       </motion.span>
                     </AnimatePresence>
                   </div>
@@ -239,7 +260,9 @@ const GAME = game ? {
                         >
                                                     {GAME.article
                             ? <p className="text-base md:text-lg font-medium leading-loose whitespace-pre-wrap text-white/80">{GAME.article}</p>
-                            : <p className="text-sm text-white/40 text-center pt-4">لا يوجد مقال لهذا المشروع</p>
+                            : <p className="text-sm text-white/40 text-center pt-4">لا يوجد
+                             مقال لهذا المشروع
+                            </p>
                           }
                                                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3">
                                <p className="text-xl md:text-xl lg:text-xl leading-relaxed text-white mt-4">عمل على المشروع</p>
@@ -310,15 +333,17 @@ const GAME = game ? {
                         >
                           <span>⬇</span><span>تحميل التعريب</span>
                         </motion.button>
-                        <DownloadModal
-                            projectId={game.id}  
-                          open={downloadOpen}
-                          onClose={() => setDownloadOpen(false)}
-                          platforms={GAME.Download_Platform}
-                          links={GAME.DownloadLink}
-                           gameName={GAME.name} 
-                          C={C}
-                        />
+<DownloadModal
+  projectId={game.id}
+  open={downloadOpen}
+  onClose={() => setDownloadOpen(false)}
+  platforms={GAME.Download_Platform}
+  links={GAME.DownloadLink}
+  gameName={GAME.name}
+  C={C}
+  installMethod={game.installMethod}
+  guideSteps={game.guideSteps}
+/>
                       </>
                     ) : (
                       <span className="text-sm text-white/40">رابط التحميل غير متوفر</span>
@@ -343,7 +368,7 @@ const GAME = game ? {
                     <div className="grid grid-cols-3 gap-x-8 gap-y-4 w-full">
                       {[
                         { label: "المنصة",   value: GAME.platform },
-                        { label: "الإصدار",  value: GAME.version  },
+                        { label: "الإصدار",  value: GAME.releaseDate  },
                         { label: "الحجم",    value: GAME.size     },
                         { label: "الحالة",   value: GAME.status   },
                         { label: "السنة",    value: GAME.year     },
