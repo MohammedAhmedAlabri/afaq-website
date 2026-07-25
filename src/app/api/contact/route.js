@@ -2,7 +2,15 @@ import nodemailer from 'nodemailer';
 import { NextResponse } from 'next/server';
 
 export async function POST(req) {
-  try {
+  try {    if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
+      return NextResponse.json({
+        error: 'DEBUG',
+        gmailUserExists: !!process.env.GMAIL_USER,
+        gmailPassExists: !!process.env.GMAIL_APP_PASSWORD,
+        allEnvKeysWithGmail: Object.keys(process.env).filter(k => k.includes('GMAIL')),
+      }, { status: 500 });
+    }
+
     const { name, email, subject, message } = await req.json();
 
     if (!name || !email || !message) {
