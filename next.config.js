@@ -5,6 +5,9 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: '8upload.com',
+      },      {
+        protocol: 'https',
+        hostname: 'i.8upload.com',
       },
             {
         protocol: "https",
