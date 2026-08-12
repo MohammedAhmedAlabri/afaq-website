@@ -12,7 +12,7 @@ const navigation = [
   { name: 'من نحن',           href: '/Aboutus'  },
 ]
 const logo =
-  "https://res.cloudinary.com/dwq2ww9oc/image/upload/v1784372373/logo_cwu7ky.png";
+  "https://i.8upload.com/image/40cdad2de09de665/untitled.webp";
 const SPRING = { type: 'spring', stiffness: 340, damping: 30 }
 
 const DESKTOP_H = 64   // single fixed desktop height
