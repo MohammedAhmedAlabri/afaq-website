@@ -343,6 +343,7 @@ const GAME = game ? {
   C={C}
   installMethod={game.installMethod}
   guideSteps={game.guideSteps}
+  videoUrl={game.videourl}
 />
                       </>
                     ) : (
