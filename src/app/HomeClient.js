@@ -1,11 +1,10 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Footer from '@/components/Footer';
 import Logo from '../../public/pics/logo.png';
 import Image from 'next/image';
-import { createClient } from '@/utils/Superbase/client';
 
 
 // ─── Palette ──────────────────────────────────────────────────────────────────
@@ -15,15 +14,6 @@ const C = {
   border: '#456882',
   sand:   '#D2C1B6',
 };
-
-
-// ─── Featured IDs — edit this array to change which 4 games appear ────────────
-const FEATURED = [
-  { id: 2  },
-  { id: 12 },
-  { id: 13 },
-  { id: 1 },
-];
 
 
 // ─── Page-level variants ──────────────────────────────────────────────────────
@@ -50,32 +40,8 @@ function BentoSkeleton() {
 
 
 // ─── Homepage ─────────────────────────────────────────────────────────────────
-export default function Homepage() {
-  const [featuredGames, setFeaturedGames] = useState([]);
-  const [loading, setLoading]             = useState(true);
-
-  useEffect(() => {
-    const fetchFeatured = async () => {
-      const supabase = createClient();
-      const ids = FEATURED.map((f) => f.id);
-
-      const { data, error } = await supabase
-        .from('Projects')
-        .select('id, EnName, ArName, Cardbackground, ReleaseDate, Logo, slug')
-        .in('id', ids);
-
-      if (!error && data) {
-        const merged = FEATURED.map((slot) => ({
-          ...slot,
-          game: data.find((g) => g.id === slot.id) ?? null,
-        }));
-        setFeaturedGames(merged);
-      }
-      setLoading(false);
-    };
-    fetchFeatured();
-  }, []);
-
+// `featuredGames` is fetched on the server (see page.js) so the cards are in the initial HTML.
+export default function Homepage({ featuredGames = [] }) {
   return (
     <div
       className="w-full font-main min-h-screen lg:h-screen lg:overflow-hidden flex flex-col"
@@ -95,29 +61,28 @@ export default function Homepage() {
           variants={sectionVariant}
           className="order-last lg:order-first flex-[3] flex flex-col gap-3 min-w-0 p-2 lg:p-4 lg:pr-2 lg:min-h-0"
         >
+          <h2 className="sr-only">أحدث تعريباتنا</h2>
+
           {/* ── 2×2 uniform grid ── */}
           <div
             className="grid grid-cols-2 gap-2 flex-1 min-h-[400px] lg:min-h-0"
             style={{ gridTemplateRows: '1fr 1fr' }}
           >
-            {loading
-              ? FEATURED.map((slot) => (
-                  <BentoSkeleton key={slot.id} />
-                ))
-              : featuredGames.map((slot) =>
-                  slot.game ? (
-                    <BentoCard
-                      key={slot.id}
-                      img={slot.game.Cardbackground}
-                      logo={slot.game.Logo ?? ''}
-                      title={slot.game.ArName}
-                      date={slot.game.ReleaseDate ?? ''}
-                      href={`/Projects/${slot.game.slug}`}
-                    />
-                  ) : (
-                    <BentoSkeleton key={slot.id} />
-                  )
-                )}
+            {featuredGames.map((slot, i) =>
+              slot.game ? (
+                <BentoCard
+                  key={slot.id}
+                  img={slot.game.Cardbackground}
+                  logo={slot.game.Logo ?? ''}
+                  title={slot.game.ArName}
+                  date={slot.game.ReleaseDate ?? ''}
+                  href={`/Projects/${slot.game.slug}`}
+                  priority={i < 2}
+                />
+              ) : (
+                <BentoSkeleton key={slot.id} />
+              )
+            )}
           </div>
 
           <div className="shrink-0 h-[130px] sm:h-[120px]">
@@ -278,11 +243,11 @@ function TeamCard() {
           transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           whileHover={{ scale: 1.08, rotate: 2 }}
         >
-          <Image src={Logo} alt="Logo" fill className="object-contain" />
+          <Image src={Logo} alt="شعار فريق آفاق التعريب" fill sizes="140px" priority className="object-contain" />
         </motion.div>
 
         <div className="text-center">
-          <p className="text-2xl sm:text-4xl font-extrabold" style={{ color: C.sand }}>فريق آفاق التعريب</p>
+          <h1 className="text-2xl sm:text-4xl font-extrabold" style={{ color: C.sand }}>فريق آفاق التعريب</h1>
           <p className="text-base sm:text-xl mt-2 sm:mt-4 mb-2 text-white/80">حيث تتحدث الألعاب لغتك</p>
         </div>
 
@@ -409,7 +374,7 @@ function SupportCard() {
 
 
 // ─── BentoCard ────────────────────────────────────────────────────────────────
-function BentoCard({ img, logo, title, date, href }) {
+function BentoCard({ img, logo, title, date, href, priority = false }) {
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -429,10 +394,13 @@ function BentoCard({ img, logo, title, date, href }) {
     >
       <Link href={href} className="block w-full h-full absolute inset-0">
         {img ? (
-          <img
+          <Image
             src={img}
-            alt={title}
-            className="absolute inset-0 w-full h-full object-cover"
+            alt={`تعريب ${title}`}
+            fill
+            sizes="(min-width: 1024px) 30vw, 50vw"
+            priority={priority}
+            className="object-cover"
             style={{ transform: hovered ? 'scale(1.09)' : 'scale(1)', transition: 'transform 700ms cubic-bezier(0.25,0.46,0.45,0.94)' }}
           />
         ) : (
@@ -460,10 +428,13 @@ function BentoCard({ img, logo, title, date, href }) {
                 : 'opacity 200ms ease, transform 200ms ease',
             }}
           >
-            <img
+            <Image
               src={logo}
+              width={500}
+              height={250}
+              sizes="(min-width: 1024px) 20vw, 40vw"
               className="object-contain w-125"
-              alt="logo"
+              alt={`شعار ${title}`}
               style={{ maxHeight: '55%', height: 'auto', filter: 'drop-shadow(0 6px 20px rgba(0,0,0,0.6))' }}
             />
           </div>

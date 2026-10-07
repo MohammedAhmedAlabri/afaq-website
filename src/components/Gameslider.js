@@ -96,7 +96,7 @@ const VIDEO_IDX = hasVideo ? slides.length - 1 : -1 // video is last if it exist
               <>
                 <Image
                   src={`https://img.youtube.com/vi/${slide.youtubeId}/mqdefault.jpg`}
-                  alt="YouTube video"
+                  alt={`فيديو تعريب ${GAME.nameAr ?? GAME.name}`}
                   fill
                   sizes="120px"
                   className="object-cover"
@@ -128,7 +128,7 @@ const VIDEO_IDX = hasVideo ? slides.length - 1 : -1 // video is last if it exist
               <>
                 <Image
                   src={slide.src}
-                  alt={`Thumbnail ${i + 1}`}
+                  alt={`مصغّرة لقطة الشاشة ${i + 1} من ${GAME.name}`}
                   fill
                   sizes="120px"
                   className="object-cover"
@@ -204,7 +204,7 @@ const VIDEO_IDX = hasVideo ? slides.length - 1 : -1 // video is last if it exist
                       {/* Poster image — tries maxresdefault, falls back silently */}
                       <Image
                         src={`https://img.youtube.com/vi/${slide.youtubeId}/maxresdefault.jpg`}
-                        alt="YouTube video poster"
+                        alt={`فيديو تعريب ${GAME.nameAr ?? GAME.name}`}
                         fill
                         className="object-cover"
                       />
@@ -252,7 +252,7 @@ const VIDEO_IDX = hasVideo ? slides.length - 1 : -1 // video is last if it exist
                 <div className="relative w-full h-full">
                   <Image
                     src={slide.src}
-                    alt={`Screenshot ${i + 1}`}
+                    alt={`لقطة شاشة ${i + 1} من تعريب ${GAME.nameAr ?? GAME.name} - ${GAME.name}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 80vw"
                     className="object-contain"

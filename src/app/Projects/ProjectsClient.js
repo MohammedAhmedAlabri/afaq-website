@@ -1,11 +1,9 @@
 'use client'
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { useSearchParams } from 'next/navigation';
-import { createClient } from '@/utils/Superbase/client';
 import Image from "next/image";
 
 // ─── Palette ──────────────────────────────────────────────────────────────────
@@ -76,49 +74,8 @@ const paginationVariant = {
   exit:   { opacity: 0, y: 6, transition: { duration: 0.15 } },
 };
 
-// ─── Skeleton Card ─────────────────────────────────────────────────────────────
-function SkeletonCard() {
-  return (
-    <>
-      <style>{`
-        @keyframes skeletonShimmer {
-          0%   { background-position: -200% 0; }
-          100% { background-position:  200% 0; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .skeleton-shimmer { animation: none !important; }
-        }
-      `}</style>
-      <div
-        className="relative w-full h-full rounded-2xl overflow-hidden"
-        style={{ background: C.card, border: `1px solid ${C.border}35` }}
-      >
-        <div
-          className="skeleton-shimmer absolute inset-0 z-10"
-          style={{
-            background: `linear-gradient(105deg, transparent 35%, ${C.border}22 50%, transparent 65%)`,
-            backgroundSize: '200% 100%',
-            animation: 'skeletonShimmer 1.6s ease-in-out infinite',
-          }}
-        />
-        <div className="absolute inset-x-0 top-0 h-3/4" style={{ background: `${C.border}25` }} />
-        <div
-          className="absolute inset-x-0 bottom-0 h-1/4 p-3 flex flex-col justify-center gap-2"
-          style={{ background: `linear-gradient(to top, ${C.card} 0%, ${C.card}EE 60%, transparent 100%)` }}
-        >
-          <div className="h-3 rounded-full w-3/5" style={{ background: `${C.border}35` }} />
-          <div className="flex justify-between items-center gap-2">
-            <div className="h-2 rounded-full w-1/4" style={{ background: `${C.border}28` }} />
-            <div className="h-2 rounded-full w-1/5" style={{ background: `${C.border}28` }} />
-          </div>
-        </div>
-      </div>
-    </>
-  );
-}
-
 // ─── GameCard ─────────────────────────────────────────────────────────────────
-function GameCard({ game }) {
+function GameCard({ game, priority = false }) {
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -141,7 +98,9 @@ function GameCard({ game }) {
         <Image
           fill
           src={game.Cardbackground}
-          alt={game.EnName || "game cover"}
+          alt={`تعريب ${game.ArName ? `${game.ArName} | ` : ''}${game.EnName ?? ''}`.trim()}
+          sizes="(min-width: 1920px) 22vw, (min-width: 900px) 20vw, 30vw"
+          priority={priority}
           className="object-cover"
           style={{
             transform: hovered ? 'scale(1.09)' : 'scale(1)',
@@ -178,7 +137,7 @@ function GameCard({ game }) {
             className="w-2/3 object-contain"
             width={300}
             height={150}
-            alt="logo"
+            alt={`شعار ${game.EnName ?? ''}`.trim()}
             style={{
               maxHeight: '55%',
               height: 'auto',
@@ -200,9 +159,9 @@ function GameCard({ game }) {
             transition: 'transform 360ms cubic-bezier(0.25,0.46,0.45,0.94)',
           }}
         >
-          <h3 className="text-sm font-black leading-tight mt-1" style={{ color: C.sand }} dir="ltr">
+          <h2 className="text-sm font-black leading-tight mt-1" style={{ color: C.sand }} dir="ltr">
             {game.EnName}
-          </h3>
+          </h2>
         </div>
       </Link>
     </motion.div>
@@ -210,36 +169,20 @@ function GameCard({ game }) {
 }
 
 // ─── Inner Content ─────────────────────────────────────────────────────────────
-function GamesPageContent() {
+// `games` arrives pre-fetched from the server (see page.js), so the grid is in the initial HTML.
+function GamesPageContent({ games }) {
   const [search, setSearch]             = useState("");
-  const [games, setGames]               = useState([]);
-  const [loading, setLoading]           = useState(true);
-  const [error, setError]               = useState(null);
-  const searchParams                    = useSearchParams();
   const [activeFilter, setActiveFilter] = useState("الكل");
   const [page, setPage]                 = useState(1);
   const shouldReduceMotion              = useReducedMotion();
   const itemsPerPage                    = useItemsPerPage();
 
+  // Read ?filter= after mount. useSearchParams would force the whole grid out of the
+  // static HTML (CSR bailout), which is exactly what crawlers need to see.
   useEffect(() => {
-    const fetchProjects = async () => {
-      setLoading(true);
-      const supabase = createClient();
-      const { data, error } = await supabase
-        .from("Projects")
-        .select("*")
-        .order('ReleaseDate', { ascending: false });
-      if (error) setError(error.message);
-      else setGames(data ?? []);
-      setLoading(false);
-    };
-    fetchProjects();
+    const filter = new URLSearchParams(window.location.search).get("filter");
+    if (filter && FILTERS.includes(filter)) { setActiveFilter(filter); setPage(1); }
   }, []);
-
-  useEffect(() => {
-    const filter = searchParams.get("filter");
-    if (filter) { setActiveFilter(filter); setPage(1); }
-  }, [searchParams]);
 
   const filteredGames = games.filter((game) => {
     const matchesSearch =
@@ -263,6 +206,7 @@ const rows = itemsPerPage / cols;            // 6→2, 8→2, 12→3
     // KEY CHANGE: flex-1 + min-h-0 + overflow-hidden so this panel
     // fills the remaining viewport without creating a scrollbar
     <main className="relative z-10 flex flex-1 min-h-0 overflow-hidden p-3 sm:p-4 md:p-5 md:pr-24 md:pl-24">
+      <h1 className="sr-only">مشاريع تعريب الألعاب - آفاق التعريب</h1>
       <motion.div
         className="flex flex-col flex-1 min-h-0 min-w-0 gap-3"
         dir="rtl"
@@ -327,20 +271,10 @@ const rows = itemsPerPage / cols;            // 6→2, 8→2, 12→3
   ))}
 </motion.div>
 
-        {/* ── Error State ── */}
-        {error && (
-          <div
-            className="text-center text-sm py-3 rounded-xl shrink-0"
-            style={{ color: '#e57373', background: C.card, border: `1px solid #e5737340` }}
-          >
-            حدث خطأ أثناء تحميل البيانات: {error}
-          </div>
-        )}
-
         {/* ── Card Grid ── KEY: flex-1 min-h-0 so it stretches to fill remaining space */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={loading ? "loading" : gridKey}
+            key={gridKey}
             className="flex-1 min-h-0"
 // ─── Grid style (remove hardcoded values + duplicate display) ─────────────────
 style={{
@@ -356,20 +290,14 @@ style={{
             animate="show"
             exit="exit"
           >
-            {loading ? (
-              Array.from({ length: itemsPerPage }).map((_, i) => (
-                <motion.div key={i} variants={cardVariant} style={{ minHeight: 0 }}>
-                  <SkeletonCard />
-                </motion.div>
-              ))
-            ) : paginatedGames.length > 0 ? (
+            {paginatedGames.length > 0 ? (
               paginatedGames.map((game, index) => (
                 <motion.div
                   key={`${game.id}-${index}`}
                   variants={cardVariant}
                   style={{ minHeight: 0 }}
                 >
-                  <GameCard game={game} />
+                  <GameCard game={game} priority={page === 1 && index < 4} />
                 </motion.div>
               ))
             ) : (
@@ -441,22 +369,14 @@ style={{
 }
 
 // ─── Page Export ──────────────────────────────────────────────────────────────
-export default function GamesPage() {
+export default function GamesPage({ games = [] }) {
   return (
     <div
       className="h-screen w-screen overflow-hidden flex flex-col font-main"
       style={{ background: C.bg, color: C.sand }}
     >
       <Navbar />
-      <Suspense
-        fallback={
-          <main className="flex flex-1 items-center justify-center">
-            <span className="text-sm animate-pulse" style={{ color: C.border }}>جاري التحميل...</span>
-          </main>
-        }
-      >
-        <GamesPageContent />
-      </Suspense>
+      <GamesPageContent games={games} />
       <Footer />
     </div>
   );

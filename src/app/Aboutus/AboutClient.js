@@ -534,7 +534,7 @@ export default function ContactAboutPage() {
         </div>
 
         {/* ══ RIGHT — CONTACT ══ */}
-        <section className="w-full lg:flex-[0.52] flex items-center justify-center
+        <section id="contact" className="w-full lg:flex-[0.52] flex items-center justify-center
                             px-5 sm:px-8 lg:px-12 py-8 lg:py-[1.6vh] lg:min-h-0 lg:overflow-hidden">
           <AnimatePresence mode="wait">
 
@@ -593,9 +593,9 @@ export default function ContactAboutPage() {
               >
                 <motion.div variants={itemVariants} className="flex items-end justify-between">
                   <div>
-                    <h1 className="text-3xl sm:text-4xl lg:text-[clamp(1.8rem,3.6vh,2.6rem)] font-black" style={{ color: C.sand }}>
+                    <h2 className="text-3xl sm:text-4xl lg:text-[clamp(1.8rem,3.6vh,2.6rem)] font-black" style={{ color: C.sand }}>
                       تواصل معنا
-                    </h1>
+                    </h2>
                     <p className="text-sm sm:text-base lg:text-[clamp(0.9rem,1.8vh,1.05rem)] pt-3 lg:pt-[0.6vh] pr-2" style={{ color: C.border }}>
                       خلنا نسمع منك
                     </p>

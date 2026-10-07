@@ -86,7 +86,7 @@ export default function Navbar() {
           <div className="flex items-center flex-1 justify-start">
 
             {/* Desktop nav links — always visible */}
-            <div className="hidden lg:flex items-center gap-1">
+            <nav aria-label="التنقل الرئيسي" className="hidden lg:flex items-center gap-1">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
@@ -102,7 +102,7 @@ export default function Navbar() {
                   {item.name}
                 </Link>
               ))}
-            </div>
+            </nav>
 
             {/* Mobile pill */}
             <div ref={mobilePillRef} className="flex lg:hidden">
@@ -192,7 +192,7 @@ export default function Navbar() {
             >
               <Image
                 src={logo}
-                alt="شعار الشركة"
+                alt="شعار آفاق التعريب"
                 priority
                 width={48}
                 height={48}

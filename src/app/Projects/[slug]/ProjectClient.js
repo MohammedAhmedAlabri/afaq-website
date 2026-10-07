@@ -1,8 +1,6 @@
 'use client'
 
 import { useState, useEffect } from "react";
-import { useParams } from "next/navigation";
-import { createClient } from '@/utils/Superbase/client';
 import Navbar from "@/components/navigation";
 import Footer from "@/components/Footer";
 import GameGallery from "@/components/Gameslider";
@@ -17,54 +15,6 @@ const C = {
   sand:   '#D2C1B6',
 };
 
-function Skeleton({ className, style }) {
-  return (
-    <div className={`rounded-xl overflow-hidden relative ${className}`} style={{ background: `${C.border}22`, ...style }}>
-      <motion.div
-        className="absolute inset-0"
-        style={{ background: `linear-gradient(105deg, transparent 30%, ${C.border}55 50%, transparent 70%)`, backgroundSize: '200% 100%' }}
-        animate={{ backgroundPositionX: ['200%', '-200%'] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
-      />
-    </div>
-  );
-}
-
-function PageSkeleton() {
-  return (
-    <motion.div className="flex flex-col flex-1 min-h-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-      <div className="flex items-center justify-between px-4 md:px-8 py-4 md:py-6 shrink-0">
-        <Skeleton className="h-4 w-20 md:w-28" />
-        <Skeleton className="h-8 md:h-9 w-36 md:w-52" />
-      </div>
-      <div className="flex flex-col md:flex-row gap-4 px-4 md:px-8 flex-1 min-h-0">
-        <div className="flex-1 rounded-xl overflow-hidden relative flex flex-col" style={{ background: C.card, border: `1px solid ${C.border}50` }}>
-          <Skeleton className="flex-1 rounded-none" />
-          <div className="flex gap-2 p-3 shrink-0">
-            {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-10 md:h-14 flex-1 rounded-lg" />)}
-          </div>
-        </div>
-        <div className="w-full md:w-[340px] rounded-xl flex flex-col shrink-0" style={{ background: C.card, border: `1px solid ${C.border}50` }}>
-          <div className="px-5 py-4 flex justify-center shrink-0" style={{ borderBottom: `1px solid ${C.border}30` }}><Skeleton className="h-5 w-36" /></div>
-          <div className="flex-1 p-5 flex flex-col gap-5">
-            {[...Array(3)].map((_, i) => <div key={i} className="flex flex-col gap-2"><Skeleton className="h-4 w-24" /><Skeleton className="h-4 w-40" /></div>)}
-          </div>
-          <div className="px-4 pb-4 flex justify-center"><Skeleton className="h-9 w-32 rounded-full" /></div>
-        </div>
-      </div>
-      {/* Bottom skeleton — only shown at 1920px+ */}
-      <div className="hidden min-[1920px]:flex flex-col md:flex-row gap-4 px-4 md:px-8 pt-2 pb-4 shrink-0">
-        <div className="flex-1 rounded-xl flex flex-col" style={{ background: C.card, border: `1px solid ${C.border}50` }}>
-          <div className="px-6 py-3 shrink-0" style={{ borderBottom: `1px solid ${C.border}30` }}><Skeleton className="h-5 w-36" /></div>
-          <div className="px-6 py-4 grid grid-cols-3 gap-x-8 gap-y-4">
-            {[...Array(6)].map((_, i) => <div key={i} className="flex flex-col gap-2"><Skeleton className="h-3 w-14" /><Skeleton className="h-4 w-20" /></div>)}
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
 const pageVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
@@ -74,7 +24,8 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.4, 0, 0.2, 1] } },
 };
 
-export default function GamePage({ params }) {
+// `initialGame` is fetched on the server (see page.js) so the content is in the initial HTML.
+export default function GamePage({ initialGame }) {
   const sampleGuideSteps = [
   {
     title: "تحميل الملف",
@@ -94,28 +45,13 @@ export default function GamePage({ params }) {
     text: "انسخ محتويات مجلد 'Arabic Patch' إلى مجلد اللعبة الأساسي، واستبدل الملفات عند الطلب.",
   },
 ]
-  const { id } = useParams();
-  const { slug } = useParams();
-  const [game, setGame]       = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError]     = useState(null);
+  const game = initialGame;
   const [expanded, setExpanded]   = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [downloadOpen, setDownloadOpen] = useState(false);
 
   const ease     = [0.4, 0, 0.2, 1];
   const duration = 0.6;
-
-  useEffect(() => {
-    const fetchGame = async () => {
-      const supabase = createClient();
-      const { data, error } = await supabase.from("Projects").select("*").eq("slug", slug).single();
-      if (error) setError(error.message);
-      else setGame(data);
-      setLoading(false);
-    };
-    fetchGame();
-  }, [slug]);
 
   const [isMobile, setIsMobile] = useState(false);
 
@@ -154,16 +90,8 @@ const GAME = game ? {
       {/* Scrollable on mobile, overflow-hidden on desktop */}
       <div className="flex flex-col flex-1 min-h-0 overflow-y-auto md:overflow-hidden mb-4">
 
-        {error && (
-          <div className="flex-1 flex items-center justify-center text-sm px-4 text-center" style={{ color: '#e57373' }}>
-            حدث خطأ أثناء التحميل: {error}
-          </div>
-        )}
-
         <AnimatePresence mode="wait">
-          {loading ? (
-            <PageSkeleton key="skeleton" />
-          ) : GAME && (
+          {GAME && (
             <motion.div
               key="content"
               className="flex flex-col flex-1 min-h-0"
