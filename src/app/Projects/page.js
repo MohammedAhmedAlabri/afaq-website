@@ -5,7 +5,7 @@ import { SITE, absoluteUrl, socialMeta } from '@/lib/site';
 
 export const revalidate = 3600;
 
-const title = 'مشاريع تعريب الألعاب';
+const title = 'المشاريع ';
 const description =
   'تصفح جميع تعريبات آفاق التعريب: قائمة كاملة بالألعاب المعرّبة مع لقطات الشاشة وروابط التحميل وشرح التثبيت لكل لعبة.';
 

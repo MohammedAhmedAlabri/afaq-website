@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
     return { title: 'مشروع غير موجود', robots: { index: false, follow: false } };
   }
 
-  const title = `تحميل تعريب ${game.EnName} (${game.ArName})`;
+  const title = `${game.EnName} (${game.ArName})`;
   const description = toMetaDescription(
     game.Description || `حمّل تعريب ${game.ArName} (${game.EnName}) من فريق ${SITE.name} مع شرح طريقة التثبيت.`
   );
