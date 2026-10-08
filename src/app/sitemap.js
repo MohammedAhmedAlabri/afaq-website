@@ -1,7 +1,7 @@
 import { getAllProjects } from '@/lib/projects';
 import { absoluteUrl } from '@/lib/site';
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export default async function sitemap() {
   const games = await getAllProjects();

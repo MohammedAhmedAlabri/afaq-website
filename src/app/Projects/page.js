@@ -3,7 +3,7 @@ import JsonLd from '@/components/JsonLd';
 import { getAllProjects } from '@/lib/projects';
 import { SITE, absoluteUrl, socialMeta } from '@/lib/site';
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 const title = 'المشاريع ';
 const description =

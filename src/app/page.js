@@ -1,8 +1,8 @@
 import HomeClient from './HomeClient';
 import { getProjectsByIds } from '@/lib/projects';
 
-// Re-generate at most once an hour; new projects show up without a redeploy.
-export const revalidate = 3600;
+// Re-generate at most once a minute; new projects show up without a redeploy.
+export const revalidate = 60;
 
 // ─── Featured IDs — edit this array to change which 4 games appear ────────────
 const FEATURED_IDS = [2, 12, 13, 1];

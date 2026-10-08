@@ -4,7 +4,7 @@ import JsonLd from '@/components/JsonLd';
 import { getAllProjects, getProjectBySlug, first } from '@/lib/projects';
 import { SITE, absoluteUrl, socialMeta, toMetaDescription } from '@/lib/site';
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 // Pre-render every project at build; new slugs are rendered on first request (dynamicParams default).
 export async function generateStaticParams() {
