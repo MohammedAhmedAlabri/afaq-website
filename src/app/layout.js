@@ -40,6 +40,9 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   },
+    verification: {
+    google: 'IzqU3hnxV4PfdV4iyxx33dvGNgKlAnvoW6ueqe_D4Uc',
+  },
   ...socialMeta({ title: SITE.title, description: SITE.description, path: '/' }),
 };
 
