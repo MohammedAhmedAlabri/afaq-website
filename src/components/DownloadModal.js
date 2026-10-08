@@ -200,6 +200,18 @@ function GuideSteps({ steps, C }) {
   )
 }
 
+// ─── YouTube embed URL ────────────────────────────────────────
+// YouTube refuses to load watch pages inside an iframe, so any link
+// (watch?v=, youtu.be/, shorts/, live/, embed/) or a bare ID becomes /embed/ID.
+function toYouTubeEmbed(url) {
+  const value = url?.trim()
+  if (!value) return null
+  const id =
+    value.match(/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/)?.[1] ??
+    (/^[\w-]{11}$/.test(value) ? value : null)
+  return id ? `https://www.youtube.com/embed/${id}` : value
+}
+
 // ─── Download Modal ───────────────────────────────────────────
 export default function DownloadModal({
   open,
@@ -228,7 +240,7 @@ export default function DownloadModal({
     }
   }, [open, isVideo])
 
-  const embedSrc = videoUrl || "https://www.youtube.com/embed/LjyijG9vDz8"
+  const embedSrc = toYouTubeEmbed(videoUrl) || "https://www.youtube.com/embed/LjyijG9vDz8"
 
   return (
     <>

@@ -76,7 +76,7 @@ const GAME = game ? {
     screenshots, credit_type, creditee, DownloadLink, Download_Platform,
     youtubeId: game.youtubeId ?? null,  // ← just pass the ID directly
         releaseDate: game.ReleaseDate ?? "—",
-        installMethod: game.InstallMethod,
+        installMethod: game.installMethod,
           guideSteps: game.guideSteps 
   } : null;
 
@@ -270,6 +270,7 @@ const GAME = game ? {
   gameName={GAME.name}
   C={C}
   installMethod={game.installMethod}
+  videoUrl={game.videourl}
   guideSteps={game.guideSteps}
 />
                       </>
