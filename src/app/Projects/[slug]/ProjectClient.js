@@ -26,25 +26,6 @@ const itemVariants = {
 
 // `initialGame` is fetched on the server (see page.js) so the content is in the initial HTML.
 export default function GamePage({ initialGame }) {
-  const sampleGuideSteps = [
-  {
-    title: "تحميل الملف",
-    text: "اضغط على أحد روابط التحميل في الأعلى وانتظر حتى ينتهي التحميل بالكامل.",
-  },
-  {
-    title: "فك الضغط",
-    text: "بعد التحميل، اضغط بزر الفأرة الأيمن على الملف واختر 'استخراج هنا' باستخدام برنامج WinRAR أو 7-Zip.",
-  },
-  {
-    title: "تشغيل المثبت",
-    text: "افتح المجلد الناتج وشغّل ملف Setup.exe، ثم اتبع خطوات التثبيت.",
-    image: "https://your-supabase-bucket.supabase.co/storage/v1/object/public/guides/step3.png",
-  },
-  {
-    title: "نسخ ملف التعريب",
-    text: "انسخ محتويات مجلد 'Arabic Patch' إلى مجلد اللعبة الأساسي، واستبدل الملفات عند الطلب.",
-  },
-]
   const game = initialGame;
   const [expanded, setExpanded]   = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -76,8 +57,6 @@ const GAME = game ? {
     screenshots, credit_type, creditee, DownloadLink, Download_Platform,
     youtubeId: game.youtubeId ?? null,  // ← just pass the ID directly
         releaseDate: game.ReleaseDate ?? "—",
-        installMethod: game.installMethod,
-          guideSteps: game.guideSteps 
   } : null;
 
   return (
@@ -269,9 +248,7 @@ const GAME = game ? {
   links={GAME.DownloadLink}
   gameName={GAME.name}
   C={C}
-  installMethod={game.installMethod}
-  videoUrl={game.videourl}
-  guideSteps={game.guideSteps}
+  installGuides={game.installGuides}
 />
                       </>
                     ) : (

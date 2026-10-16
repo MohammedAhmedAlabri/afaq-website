@@ -1,5 +1,5 @@
 "use client"
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, useMemo } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { trackDownload } from '@/utils/Superbase/trackDownload'
 // ─── Shimmer Keyframe ─────────────────────────────────────────
@@ -212,6 +212,30 @@ function toYouTubeEmbed(url) {
   return id ? `https://www.youtube.com/embed/${id}` : value
 }
 
+// ─── Install guides ───────────────────────────────────────────
+// `installGuides` (jsonb) holds one entry per platform:
+//   [{ platform: "PC",  type: "video", videoUrl: "..." },
+//    { platform: "PS4", type: "guide", steps: [{ title, text, image }] }]
+// Projects without it show the default install video.
+function normalizeGuides(installGuides) {
+  let list = installGuides
+  if (typeof list === "string") {
+    try { list = JSON.parse(list) } catch { list = null }
+  }
+  list = Array.isArray(list) ? list.filter(Boolean) : []
+
+  if (!list.length) return [{ type: "video" }]
+
+  return list.map((g) => ({
+    ...g,
+    type: g.type ?? (Array.isArray(g.steps) && !g.videoUrl ? "guide" : "video"),
+    steps: Array.isArray(g.steps) ? g.steps : [],
+  }))
+}
+
+const samePlatform = (a, b) =>
+  typeof a === "string" && typeof b === "string" && a.trim().toLowerCase() === b.trim().toLowerCase()
+
 // ─── Download Modal ───────────────────────────────────────────
 export default function DownloadModal({
   open,
@@ -221,26 +245,33 @@ export default function DownloadModal({
   projectId,
   gameName,
   C,
-  installMethod = "video", // "video" | "guide" — comes from the project's DB row
-  videoUrl,                // used when installMethod === "video"
-  guideSteps = [],         // used when installMethod === "guide": [{ title, text, image }]
+  installGuides, // per-platform guides, see normalizeGuides
 }) {
-  const isVideo = installMethod === "video"
-  const [iframeLoaded, setIframeLoaded] = useState(!isVideo)
+  const guides = useMemo(() => normalizeGuides(installGuides), [installGuides])
+  const [activeIndex, setActiveIndex] = useState(0)
+  const guide = guides[activeIndex] ?? guides[0]
+  const isVideo = guide.type === "video"
+
+  // The skeleton only covers the first paint after opening; switching tabs later doesn't bring it back.
+  const [iframeLoaded, setIframeLoaded] = useState(guides[0].type !== "video")
   const iframeRef = useRef(null)
 
   async function handleDownloadClick(index) {
+    const match = guides.findIndex((g) => samePlatform(g.platform, platforms[index]))
+    if (match !== -1) setActiveIndex(match)
     await trackDownload(projectId, platforms[index], gameName)
   }
 
-  // Reset load state every time modal opens
+  // Reset to the first guide every time modal opens
+  const firstIsVideo = guides[0].type === "video"
   useEffect(() => {
     if (open) {
-      setIframeLoaded(!isVideo)
+      setActiveIndex(0)
+      setIframeLoaded(!firstIsVideo)
     }
-  }, [open, isVideo])
+  }, [open, firstIsVideo])
 
-  const embedSrc = toYouTubeEmbed(videoUrl) || "https://www.youtube.com/embed/LjyijG9vDz8"
+  const embedSrc = toYouTubeEmbed(guide.videoUrl) || "https://www.youtube.com/embed/LjyijG9vDz8"
 
   return (
     <>
@@ -351,19 +382,65 @@ export default function DownloadModal({
                 {/* RIGHT column */}
                 <div className="flex flex-col sm:w-[540px] shrink-0 w-full">
                   <div
-                    className="px-4 py-4 flex items-center gap-2 shrink-0"
-                    style={{ borderBottom: `1px solid ${C.border}30` }}
+                    dir="rtl"
+                    className="px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 shrink-0"
+                    style={{ borderBottom: `1px solid ${C.border}30`, minHeight: 57 }}
                   >
                     <span className="text-base font-semibold tracking-wide" style={{ color: C.sand }}>
                       طريقة التثبيت
                     </span>
+
+                    {/* Single guide: static platform badge */}
+                    {guides.length === 1 && (guide.label || guide.platform) && (
+                      <span
+                        className="px-3 py-1 rounded-full text-xs font-semibold"
+                        style={{ background: C.sand, color: C.card }}
+                      >
+                        {guide.label || guide.platform}
+                      </span>
+                    )}
+
+                    {/* Platform tabs — only when there's more than one guide */}
+                    {guides.length > 1 && (
+                      <div className="flex gap-1.5 flex-wrap">
+                        {guides.map((g, i) => {
+                          const active = i === activeIndex
+                          return (
+                            <button
+                              key={i}
+                              type="button"
+                              onClick={() => setActiveIndex(i)}
+                              className="px-3 py-1 rounded-full text-xs font-semibold cursor-pointer"
+                              style={{
+                                background: active ? C.sand : "transparent",
+                                color: active ? C.card : "rgba(255,255,255,0.65)",
+                                border: `1px solid ${active ? C.sand : `${C.border}70`}`,
+                                transition: "background 0.25s ease, color 0.25s ease, border-color 0.25s ease",
+                              }}
+                            >
+                              {g.label || g.platform || `دليل ${i + 1}`}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    )}
                   </div>
 
+                  <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeIndex}
+                    className="flex flex-col flex-1 min-h-0"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                  >
                   {isVideo ? (
                     <>
                       {/* Desktop iframe */}
                       <div className="relative flex-1 min-h-0 hidden sm:block" style={{ minHeight: "480px" }}>
                         <iframe
+                          key={embedSrc}
                           ref={iframeRef}
                           src={embedSrc}
                           title="طريقة التثبيت"
@@ -378,6 +455,7 @@ export default function DownloadModal({
                       {/* Mobile iframe */}
                       <div className="sm:hidden relative w-full" style={{ paddingBottom: "56.25%" }}>
                         <iframe
+                          key={embedSrc}
                           src={embedSrc}
                           title="طريقة التثبيت"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -389,8 +467,10 @@ export default function DownloadModal({
                       </div>
                     </>
                   ) : (
-                    <GuideSteps steps={guideSteps} C={C} />
+                    <GuideSteps steps={guide.steps} C={C} />
                   )}
+                  </motion.div>
+                  </AnimatePresence>
                 </div>
               </div>
             </motion.div>
